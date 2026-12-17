@@ -228,6 +228,10 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .acb.on{border-color:var(--goldl)}
 .thm{bottom:calc(86px + env(safe-area-inset-bottom));right:10px;top:auto;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
 
+/* vitral de fundo: desenho em linha, quase da cor do fundo */
+#v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.672}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.676}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.64}
+.vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
+
 /* ===== computador ===== */
 .hq{display:none}
 @media(min-width:1024px){
@@ -242,6 +246,9 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .thm{bottom:18px;right:18px}
  .acb{position:fixed;top:10px;right:max(32px,calc((100vw - 1120px)/2 + 32px));z-index:30}
  nav.tabs .in::after{content:"";flex:none;width:118px}
+ .view>*:not(.vit){position:relative;z-index:1}
+ .vit{position:fixed;z-index:0;top:84px;height:calc(100vh - 110px);width:auto;max-width:44vw;right:max(16px,calc((100vw - 1440px)/2));margin:0}
+ #v-hoje .vit{right:auto;left:max(16px,calc((100vw - 1440px)/2))}
  /* topos */
  .band{padding:72px 0 76px}
  .band h1{font-size:clamp(44px,4.6vw,64px);max-width:16ch}
@@ -310,6 +317,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
   <div class="sec s-ter"><h2>Terço de hoje</h2><div class="card" id="h-terco"></div></div>
   <div class="sec jacb"><i class="gem"></i><h2>Jaculatória do dia</h2><p class="jac" id="h-jac"></p></div>
  </div>
+<div class="vit" aria-hidden="true"></div>
 </section>
 
 <!-- BIBLIOTECA -->
@@ -318,6 +326,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
   <div class="wrap"><h1>Livros para crescer na fé</h1><p>Comece pela primeira trilha.</p></div>
  </header>
  <div class="wrap" id="lib"></div>
+<div class="vit" aria-hidden="true"></div>
 </section>
 
 <!-- PLANO -->
@@ -341,6 +350,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
   <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p></div>
   <ul class="days" id="p-days"></ul>
  </div>
+<div class="vit" aria-hidden="true"></div>
 </section>
 
 <!-- ORACAO -->
@@ -365,6 +375,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
   <div id="o-jac" hidden></div>
   <div id="o-hab" hidden></div>
  </div>
+<div class="vit" aria-hidden="true"></div>
 </section>
 
 <!-- GRUPO -->
@@ -380,6 +391,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
    <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
   <p class="note" id="g-note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
  </div>
+<div class="vit" aria-hidden="true"></div>
 </section>
 </main>
 

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruah</title>
+<meta name="description" content="Leitura da Bíblia e do Catecismo em um ano, livros, orações, terço guiado e hábitos. Ruah, grupo de jovens da Paróquia Sant'Ana, Londrina.">
+<meta name="theme-color" content="#116E56">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta property="og:title" content="Ruah">
+<meta property="og:description" content="Leitura do dia, orações, terço guiado e hábitos do grupo de jovens Ruah.">
+<meta property="og:image" content="https://sooorgi.github.io/ruah/img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6EFE3,#14131A);--paper:light-dark(#FCF8F0,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
+--navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F6EFE3;
+--line:light-dark(rgba(33,22,80,.13),rgba(239,231,214,.14));
+--red:#9D352F;--blk:#22232E;--sky:#589AC7;--grn:#116E56;--pur:#593888;--pink:#A84E7C;
+--serif:"Fraunces",ui-serif,serif;--sans:"Outfit",system-ui,sans-serif;--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;font-optical-sizing:auto}
+h1{font-size:clamp(34px,8.5vw,52px)}h2{font-size:clamp(22px,5vw,27px)}h3{font-size:19px}
+p{margin:.4em 0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.view{display:none}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--tab,var(--navy2));color:var(--on,var(--cream));font-weight:500;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.gold{background:var(--goldl);color:#1C1838}
+.muted{color:var(--soft)}
+.small{font-size:14.5px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 11px;border-radius:999px;background:var(--line)}
+.card{background:var(--paper);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:var(--r);padding:22px}
+.sec{margin:36px 0}
+.sec>h2{margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* faixa de topo: cor do ministério da aba + vitral em linha dourada */
+.view{--tab:var(--navy2);--on:var(--cream)}
+#v-hoje{--tab:var(--grn)}#v-biblioteca{--tab:var(--pink)}#v-plano{--tab:var(--pur)}#v-oracao{--tab:var(--sky);--on:var(--navy)}#v-grupo{--tab:var(--red)}
+.band{background:light-dark(var(--tab),color-mix(in oklab,var(--tab) 72%,#14131A));color:var(--on);position:relative;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 0 36px}
+.band .lead{position:absolute;right:-26px;top:50%;transform:translateY(-50%);height:118%;width:auto;color:var(--goldl);opacity:.75;pointer-events:none}
+#v-oracao .band .lead{color:#211650;opacity:.35}
+.band .wrap{position:relative}
+.band .kicker{font-size:14.5px;opacity:.85}
+.band h1{margin:8px 0 10px;max-width:12ch;font-size:clamp(30px,7.5vw,44px)}
+.band p{opacity:.92;max-width:30ch;margin:0}
+@media(min-width:760px){.band p{max-width:44ch}}
+
+/* hero da tela Hoje */
+.hero{background:var(--bg);padding-top:env(safe-area-inset-top)}
+.hero .art{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 30%}
+.hero .wrap{padding-top:22px}
+.hero .kicker{font-size:15px;color:var(--soft)}
+.hero h1{margin:4px 0 8px;color:light-dark(var(--navy2),var(--ink))}
+.hero p{color:var(--soft);max-width:38ch;margin:0}
+@media(min-width:760px){.hero .in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:48px;padding:40px 20px 8px}
+ .hero .art{aspect-ratio:1;border-radius:6px;order:2}
+ .hero .wrap{margin:0;padding:0}}
+
+/* navegação */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--blk);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(204,164,89,.3)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 9px;color:#A9A2C4;text-decoration:none;font-size:12.5px;min-height:60px;position:relative}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a.on{color:var(--cream)}
+nav.tabs a.on svg{color:var(--goldl)}
+nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+
+/* hoje */
+.today{margin-top:24px;position:relative;padding:0;overflow:hidden}
+.today .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px 22px 6px}
+.dn{font-family:var(--serif);text-align:center;line-height:1;color:light-dark(var(--tab),var(--goldl))}
+.dn b{display:block;font-size:76px;font-weight:600;letter-spacing:-.04em}
+.dn small{display:block;font-family:var(--sans);font-size:13px;color:var(--soft);margin-top:4px}
+.today .hd h2{font-size:22px}
+.refs{list-style:none;margin:8px 0 0;padding:0 22px}
+.refs li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.refs li i{width:10px;height:10px;border-radius:2px;transform:rotate(45deg) translateY(-1px)}
+.refs li span{color:var(--soft);font-size:14px}
+.refs li b{font-weight:500;font-size:17px;text-align:right}
+.today .ft{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 22px 22px;border-top:1px solid var(--line)}
+.streak{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft)}
+.streak b{color:var(--ink);font-size:18px}
+.jacb{border-top:1px solid var(--line);padding-top:26px;text-align:center}
+.jacb h2{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+.jac{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.3;font-weight:500;margin:10px auto 8px;max-width:24ch}
+.jacb .gem{display:block;width:10px;height:10px;margin:0 auto 14px;transform:rotate(45deg);background:var(--goldl)}
+.start{background:var(--paper);border-radius:var(--r);padding:22px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.start ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.start li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
+.start li::before{content:counter(s);position:absolute;left:2px;top:-3px;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--gold)}
+.start a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px;display:inline-block;padding:11px 2px;margin:-11px -2px}
+.terc{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.terc ol{list-style:none;margin:6px 0 18px;padding:0;counter-reset:m}
+.terc li{counter-increment:m;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.terc li::before{content:counter(m);font-family:var(--serif);font-weight:600;color:var(--gold)}
+.habits label{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid var(--line);cursor:pointer}
+.habits label:last-of-type{border:0}
+.habits input{width:24px;height:24px;accent-color:light-dark(var(--navy),#CCA459);flex:none}
+.habits .t{font-size:13.5px;color:var(--soft);margin-left:auto;white-space:nowrap}
+
+/* biblioteca */
+.trail{margin:34px 0}
+.trail h2{display:flex;align-items:center;gap:12px}
+.trail h2 svg{width:16px;height:30px;flex:none}
+.trail>p{margin:6px 0 16px;color:var(--soft);max-width:52ch}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.book{flex:0 0 138px;align-self:flex-start;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left}
+.book .bt{display:block;font-size:14.5px;font-weight:500;line-height:1.3;margin-top:10px}
+.book .ba{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
+.cover{display:block;width:100%;aspect-ratio:300/440;height:auto;object-fit:cover;border-radius:3px 6px 6px 3px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(18,14,45,.2),0 14px 24px -14px rgba(18,14,45,.6);transition:transform .2s}
+.book:hover .cover,.book:focus-visible .cover{transform:translateY(-3px)}
+@media(min-width:760px){.shelf{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}.book{flex-basis:150px}}
+
+/* folha do livro */
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(18,14,45,.6)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;animation:up .28s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);font-size:22px;line-height:1}
+.bk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:end;margin-bottom:8px;padding-right:40px}
+.bk h3{font-size:24px;margin:10px 0 4px}
+dl.info{margin:0}
+dl.info dt{font-size:13.5px;color:var(--soft);margin-top:18px;font-weight:500}
+dl.info dd{margin:4px 0 0;font-size:17px}
+
+/* plano */
+.ring{display:grid;grid-template-columns:124px minmax(0,1fr);gap:20px;align-items:center}
+.ring svg{width:124px;height:124px}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent}
+.chip.on{background:var(--tab);color:var(--on);border-color:transparent}
+.days{list-style:none;margin:14px 0 0;padding:0}
+.days li{display:grid;grid-template-columns:46px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.days li.cur{background:color-mix(in srgb,var(--tab) 12%,transparent);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-color:transparent}
+.days .n{font-family:var(--serif);font-weight:600;font-size:20px;text-align:center}
+.days .r{font-size:15px;line-height:1.45}
+.days .r em{font-style:normal;color:var(--soft)}
+.tick{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;display:grid;place-items:center}
+.tick svg{width:20px;height:20px;opacity:0}
+.tick.on{background:var(--tab);border-color:transparent;color:var(--on)}
+.tick.on svg{opacity:1}
+.days li.mon{display:block;font-family:var(--serif);font-size:16px;color:var(--soft);padding:22px 0 6px;border-bottom:1px solid var(--line)}
+
+/* oração */
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:999px;margin:22px 0}
+.seg button{min-height:44px;border:0;border-radius:999px;background:transparent;font-size:14.5px}
+.seg button.on{background:var(--paper);font-weight:600;box-shadow:0 1px 3px rgba(18,14,45,.15)}
+.lvl{margin:30px 0 8px;display:flex;align-items:baseline;gap:10px}
+.lvl small{color:var(--soft);font-size:14.5px}
+details.pr{border-bottom:1px solid var(--line)}
+details.pr summary{list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-weight:500;font-size:17px}
+details.pr summary::-webkit-details-marker{display:none}
+details.pr summary::after{content:"+";font-size:24px;color:var(--gold);font-weight:400}
+details.pr[open] summary::after{content:"–"}
+details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:1.75;max-width:62ch}
+.jl{list-style:none;padding:0;margin:0}
+.jl li{font-family:var(--serif);font-size:20px;line-height:1.35;padding:16px 0;border-bottom:1px solid var(--line)}
+.jl li small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--soft);margin-top:4px}
+.hmsg{background:color-mix(in srgb,var(--goldl) 22%,transparent);border-radius:12px;padding:12px 14px;font-weight:500}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.hb small{grid-column:1;color:var(--soft);font-size:13.5px}
+.hb button{grid-row:1/3;grid-column:2}
+.ex ol{padding-left:20px;margin:8px 0}
+.ex li{margin:8px 0}
+
+/* terço */
+.tp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:720px){.tp{grid-template-columns:320px minmax(0,1fr);align-items:start}.tp .beads{position:sticky;top:20px}}
+.beads{width:100%;max-width:320px;margin:0 auto;display:block;touch-action:manipulation;cursor:pointer}
+.beads .b{fill:var(--bg);stroke:var(--gold);stroke-width:1.6;transition:fill .2s}
+.beads .b.done{fill:var(--gold)}
+.beads .b.now{fill:light-dark(var(--navy2),#F6EFE3);stroke:var(--gold);stroke-width:2.2}
+.beads .halo{color:var(--gold);transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.halo{animation:none!important}.view.on,.sheet .pn{animation:none}.book .cover{transition:none}}
+.beads .cord{fill:none;stroke:var(--gold);stroke-width:1;opacity:.5}
+.say{min-height:200px;background:var(--paper);border-radius:var(--r);padding:20px 22px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.say .st{font-size:14px;color:var(--soft)}
+.say h3{font-size:24px;margin:6px 0 10px}
+.say .tx{white-space:pre-line;font-size:17px;line-height:1.7}
+.tctl{display:flex;gap:10px;margin-top:14px}
+.tctl .btn{flex:1}
+
+/* grupo */
+.min{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.min li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;border-radius:4px 14px 14px 4px;background:var(--c);color:var(--cream);font-weight:500;font-size:17px}
+.min li.lt{color:var(--navy)}
+.min li small{display:block;font-size:13px;font-weight:400;opacity:.85;line-height:1.2}
+
+.min li svg{width:14px;height:28px;flex:none;opacity:.8}
+.addr{font-style:normal;line-height:1.7}
+.note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
+.ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
+.thm{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="rays" fill="none" stroke="currentColor" stroke-width="1.2">
+   <circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="30" stroke-dasharray="2 4"/>
+   <path d="M100 18v30M100 152v30M18 100h30M152 100h30M42 42l21 21M137 137l21 21M158 42l-21 21M63 137l-21 21" stroke-width="1.6"/>
+   <path d="M100 4v40M100 156v40M4 100h40M156 100h40" opacity=".5"/>
+   <path d="M69 26l9 22M131 174l-9-22M26 69l22 9M174 131l-22-9M131 26l-9 22M69 174l9-22M174 69l-22 9M26 131l22-9"/>
+   <path d="M100 86v28M88 97h24" stroke-width="2"/>
+  </g>
+ </defs>
+</svg>
+
+<main>
+<!-- HOJE -->
+<section class="view" id="v-hoje">
+ <header class="hero"><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
+  <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1></div></div>
+ </header>
+ <div class="wrap">
+  <div id="h-start"></div>
+  <div class="card today" id="h-read"></div>
+  <div class="sec"><h2>Meus hábitos de hoje</h2><div class="card habits" id="h-hab"></div></div>
+  <div class="sec"><h2>Terço de hoje</h2><div class="card" id="h-terco"></div></div>
+  <div class="sec jacb"><i class="gem"></i><h2>Jaculatória do dia</h2><p class="jac" id="h-jac"></p></div>
+ </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="view" id="v-biblioteca">
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Comece pela primeira trilha.</p></div>
+ </header>
+ <div class="wrap" id="lib"></div>
+</section>
+
+<!-- PLANO -->
+<section class="view" id="v-plano">
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+  <div class="wrap"><h1>Bíblia e Catecismo em 1 ano</h1><p>Uns 15 minutos por dia.</p></div>
+ </header>
+ <div class="wrap">
+  <div class="sec card" id="p-top"></div>
+  <details class="pr"><summary>Como fazer uma boa leitura</summary><div class="tx">1. Prepare o momento: escolha lugar e hora, sem distrações.
+2. Coloque-se na presença de Deus e entregue a Ele esse tempo.
+3. Peça o que você deseja, com confiança.
+4. Leia, medite e preste atenção no que o texto desperta em você.
+5. Conclua com uma palavra ou imagem que resuma a oração.
+6. Anote o que ficou no coração.
+7. Agradeça a Deus pelo caminho feito.</div></details>
+  <details class="pr"><summary>Como ler as citações</summary><div class="tx">A vírgula separa capítulo de versículo. Gn 3,1 = Gênesis, capítulo 3, versículo 1.
+O hífen indica sequência. Mt 1,18-25 = Mateus 1, versículos 18 a 25.
+Mt 24,45-25,13 = do capítulo 24, versículo 45, até o capítulo 25, versículo 13.
+Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja Católica.</div></details>
+  <ul class="days" id="p-days"></ul>
+  <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p>
+ </div>
+</section>
+
+<!-- ORACAO -->
+<section class="view" id="v-oracao">
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+  <div class="wrap"><h1>Rezar todo dia</h1></div>
+ </header>
+ <div class="wrap">
+  <div class="seg" role="tablist" id="o-seg">
+   <button data-s="terco" class="on">Terço</button><button data-s="oracoes">Orações</button><button data-s="jac">Jaculatórias</button><button data-s="hab">Hábitos</button>
+  </div>
+  <div id="o-terco">
+   <div class="mode" id="t-kind"></div>
+   <div class="tp">
+    <svg class="beads" id="t-svg" viewBox="0 0 320 430" role="img" aria-label="Contas do terço. Toque para avançar."></svg>
+    <div><div class="say" id="t-say" aria-live="polite"></div>
+     <div class="tctl"><button class="btn ghost" id="t-prev">Voltar</button><button class="btn" id="t-next">Próxima conta</button></div>
+     <p class="muted small" style="margin-top:10px">Toque nas contas para avançar.</p></div>
+   </div>
+  </div>
+  <div id="o-oracoes" hidden></div>
+  <div id="o-jac" hidden></div>
+  <div id="o-hab" hidden></div>
+ </div>
+</section>
+
+<!-- GRUPO -->
+<section class="view" id="v-grupo">
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+  <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana, em Londrina.</p></div>
+ </header>
+ <div class="wrap">
+  <div class="sec"><h2>Ministérios</h2><ul class="min" id="g-min"></ul></div>
+  <div class="sec"><h2>Encontros</h2><p><span class="ph">Dia e horário a confirmar</span></p>
+   <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
+  <div class="sec"><h2>Instagram</h2>
+   <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
+  <p class="note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
+ </div>
+</section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="pn"><button class="x" data-close aria-label="Fechar">×</button><div id="sheet-c"></div></div></div>
+
+<button class="thm" id="thm" type="button" title="Botão temporário para comparar os temas">Tema claro</button>
+<nav class="tabs" aria-label="Seções"><div class="in">
+ <a href="#hoje" data-v="hoje" style="--c:var(--grn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Hoje</a>
+ <a href="#biblioteca" data-v="biblioteca" style="--c:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.5-1 3 15-3.5 1z"/></svg>Livros</a>
+ <a href="#plano" data-v="plano" style="--c:var(--pur)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Plano</a>
+ <a href="#oracao" data-v="oracao" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="3" r="1"/><circle cx="6" cy="9" r="1"/><circle cx="18" cy="9" r="1"/><path d="M12 15v3M10 20h4M12 18v4"/></svg>Oração</a>
+ <a href="#grupo" data-v="grupo" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-2 3-5 4-5 8a5 5 0 0010 0c0-4-3-5-5-8z"/><path d="M12 14c-1 1-1.5 2-1 3.5"/></svg>Grupo</a>
+</div></nav>
+
+<script>
+{
+const PLAN="Gn 1|Sl 1|Mt 1,1-17|Intro.;Gn 2|Sl 2|Mt 1,18-25|1-10;Gn 3|Sl 3|Mt 2|11-17;Gn 4|Sl 4|Mt 3|18-25;Gn 5-6,8|Sl 5|Mt 4|26-30;Gn 6,9-7,24|Sl 6|Mt 5,1-20|31-38;Gn 8-9|Sl 7|Mt 5,21-48|39-49;Gn 10-11|Sl 8|Mt 6,1-18|50-53;Gn 12-13|Sl 9|Mt 6,19-34|54-64;Gn 14-15|Sl 10|Mt 7,1-14|65-73;Gn 16-17|Sl 11|Mt 7,15-29|74-79;Gn 18|Sl 12|Mt 8,1-17|80-90;Gn 19|Sl 13|Mt 8,18-34|91-100;Gn 20|Sl 14|Mt 9,1-17|101-108;Gn 21|Sl 15|Mt 9,18-38|109-119;Gn 22-23|Sl 16|Mt 10,1-23|120-130;Gn 24|Sl 17|Mt 10,24-42|131-141;Gn 25-26|Sl 18,1-30|Mt 11,1-15|142-149;Gn 27|Sl 18,31-51|Mt 11,16-30|150-159;Gn 28-29|Sl 19|Mt 12,1-21|160-165;Gn 30|Sl 20|Mt 12,22-37|166-171;Gn 31|Sl 21|Mt 12,38-50|172-184;Gn 32-33|Sl 22|Mt 13,1-23|185-197;Gn 34-35|Sl 23|Mt 13,24-43|198-202;Gn 36-37|Sl 24|Mt 13,44-58|203-209;Gn 38-39|Sl 25|Mt 14,1-21|210-213;Gn 40-41|Sl 26|Mt 14,22-36|214-221;Gn 42-43|Sl 27|Mt 15,1-20|222-231;Gn 44-45|Sl 28|Mt 15,21-39|232-237;Gn 46-47|Sl 29|Mt 16|238-248;Gn 48-49,27|Sl 30|Mt 17|249-256;Gn 49,28-50,26|Sl 31|Mt 18,1-20|257-267;Ex 1-2|Sl 32|Mt 18,21-35|268-274;Ex 3-4|Sl 33|Mt 19,1-15|275-281;Ex 5-6|Sl 34|Mt 19,16-30|282-289;Ex 7-8|Sl 35|Mt 20,1-16|290-294;Ex 9|Sl 36|Mt 20,17-34|295-301;Ex 10-11|Sl 37|Mt 21,1-22|302-308;Ex 12|Sl 38|Mt 21,23-46|309-314;Ex 13-14|Sl 39|Mt 22,1-22|315-324;Ex 15|Sl 40|Mt 22,23-46|325-336;Ex 16-17|Sl 41|Mt 23,1-22|337-349;Ex 18-19|Sl 42-43|Mt 23,23-39|350-354;Ex 20-21|Sl 44|Mt 24,1-22|355-361;Ex 22-23|Sl 45|Mt 24,23-44|362-368;Ex 24-25|Sl 46|Mt 24,45-25,13|369-373;Ex 26-27|Sl 47-48|Mt 25,14-30|374-384;Ex 28|Sl 49|Mt 25,31-46|385-390;Ex 29-30|Sl 50|Mt 26,1-25|391-395;Ex 31-33|Sl 51|Mt 26,26-46|396-403;Ex 34-35|Sl 52|Mt 26,47-75|404-409;Ex 36-38|Sl 53-54|Mt 27,1-26|410-421;Ex 39-40|Sl 55|Mt 27,27-50|422-429;Lv 1-3|Sl 56|Mt 27,51-66|430-435;Lv 4-5|Sl 57|Mt 28|436-440;Lv 6-7|Sl 58|At 1|441-445;Lv 8-9|Sl 59|At 2,1-21|446-455;Lv 10-11|Sl 60|At 2,22-47|456-463;Lv 12-13|Sl 61|At 3|464-469;Lv 14|Sl 62|At 4,1-22|470-475;Lv 15-16|Sl 63|At 4,23-37|476-483;Lv 17-18|Sl 64|At 5,1-21a|484-489;Lv 19-20|Sl 65|At 5,21b-42|490-495;Lv 21-22|Sl 66|At 6|496-501;Lv 23-24|Sl 67|At 7,1-30|502-511;Lv 25|Sl 68|At 7,31-60|512-518;Lv 26-27|Sl 69|At 8,1-24|519-524;Nm 1-2|Sl 70|At 8,25-40|525-530;Nm 3-4|Sl 71|At 9,1-22|531-534;Nm 5-6|Sl 72|At 9,23-43|535-540;Nm 7|Sl 73|At 10,1-23|541-546;Nm 8-9|Sl 74|At 10,24-49|547-553;Nm 10-11|Sl 75|At 11|554-556;Nm 12-13|Sl 76|At 12|557-560;Nm 14-15|Sl 77|At 13,1-25|561-570;Nm 16-17|Sl 78,1-35|At 13,26-52|571-576;Nm 18-19|Sl 78,36-72|At 14|577-582;Nm 20-21|Sl 79|At 15,1-21|583-586;Nm 22-23|Sl 80|At 15,22-41|587-594;Nm 24-25|Sl 81|At 16,1-16|595-598;Nm 26-27|Sl 82|At 16,17-40|599-605;Nm 28-29|Sl 83|At 17,1-15|606-611;Nm 30-31|Sl 84|At 17,16-34|612-617;Nm 32-33|Sl 85|At 18|618-623;Nm 34-35|Sl 86|At 19,1-20|624-630;Nm 36|Sl 87|At 19,21-40|631-637;Dt 1-2|Sl 88|At 20,1-16|638-640;Dt 3-4,24|Sl 89,1-18|At 20,17-38|641-646;Dt 4,25-5,33|Sl 89,19-53|At 21,1-16|647-650;Dt 6-7|Sl 90|At 21,17-36|651-658;Dt 8-9|Sl 91|At 21,37-22,16|659-667;Dt 10-11|Sl 92|At 22,17-29|668-672;Dt 12-13|Sl 93-94|At 22,30-23,11|673-677;Dt 14-16|Sl 95|At 23,12-35|678-682;Dt 17-18|Sl 96|At 24|683-686;Dt 19-21|Sl 97|At 25|687-690;Dt 22-23|Sl 98|At 26|691-693;Dt 24-26|Sl 99|At 27,1-26|694-701;Dt 27-28,46|Sl 100|At 27,27-44|702-708;Dt 28,47-29,28|Sl 101|At 28|709-716;Dt 30-31|Sl 102|1Ts 1|717-720;Dt 32|Sl 103|1Ts 2|721-726;Dt 33-34|Sl 104|1Ts 3|727-730;Js 1-3|Sl 105|1Ts 4|731-736;Js 4-6|Sl 106|1Ts 5|737-747;Js 7-8|Sl 107|2Ts 1|748-752;Js 9-10|Sl 108|2Ts 2|753-757;Js 11-13|Sl 109|2Ts 3|758-762;Js 14-15|Sl 110|Gl 1|763-769;Js 16-18|Sl 111|Gl 2|770-773;Js 19-20|Sl 112|Gl 3|774-780;Js 21-22|Sl 113|Gl 4|781-786;Js 23-24|Sl 114|Gl 5|787-791;Jz 1-2|Sl 115|Gl 6|792-796;Jz 3-4|Sl 116|Tg 1|797-801;Jz 5-6|Sl 117|Tg 2|802-810;Jz 7-8|Sl 118|Tg 3|811-816;Jz 9|Sl 119,1-16|Tg 4|817-819;Jz 10-11|Sl 119,17-32|Tg 5|820-822;Jz 12-14|Sl 119,33-48|Mc 1,1-28|823-829;Jz 15-16|Sl 119,49-64|Mc 1,29-45|830-835;Jz 17-19|Sl 119,65-80|Mc 2,1-17|836-838;Jz 20-21|Sl 119,81-96|Mc 2,18-3,6|839-845;Rt 1-2|Sl 119,97-112|Mc 3,7-35|846-848;Rt 3-4|Sl 119,113-128|Mc 4,1-20|849-856;1Sm 1-2|Sl 119,129-144|Mc 4,21-41|857-862;1Sm 3-5|Sl 119,145-160|Mc 5,1-20|863-870;1Sm 6-8|Sl 119,161-176|Mc 5,21-43|871-873;1Sm 9-10|Sl 120|Mc 6,1-29|874-879;1Sm 11-13|Sl 121|Mc 6,30-56|880-887;1Sm 14|Sl 122|Mc 7,1-23|888-892;1Sm 15-16|Sl 123|Mc 7,24-37|893-896;1Sm 17|Sl 124|Mc 8,1-21|897-900;1Sm 18-19|Sl 125|Mc 8,22-38|901-907;1Sm 20-21|Sl 126|Mc 9,1-29|908-913;1Sm 22-23|Sl 127|Mc 9,30-50|914-919;1Sm 24-25|Sl 128|Mc 10,1-31|920-927;1Sm 26-28|Sl 129|Mc 10,32-52|928-933;1Sm 29-31|Sl 130|Mc 11,1-14|934-945;2Sm 1-2|Sl 131|Mc 11,15-33|946-953;2Sm 3-4|Sl 132|Mc 12,1-27|954-959;2Sm 5-6|Sl 133-134|Mc 12,28-44|960-962;2Sm 7-9|Sl 135|Mc 13,1-13|963-970;2Sm 10-12|Sl 136|Mc 13,14-37|971-975;2Sm 13-14|Sl 137|Mc 14,1-21|976-980;2Sm 15-16|Sl 138|Mc 14,22-42|981-987;2Sm 17-18|Sl 139|Mc 14,43-72|988-991;2Sm 19|Sl 140|Mc 15,1-20|992-996;2Sm 20-21|Sl 141|Mc 15,21-39|997-1004;2Sm 22-23,7|Sl 142|Mc 15,40-47|1005-1009;2Sm 23,8-24,25|Sl 143|Mc 16|1010-1014;1Rs 1|Sl 144|1Cor 1|1015-1019;1Rs 2-3|Sl 145|1Cor 2|1020-1022;1Rs 4-5|Sl 146|1Cor 3|1023-1029;1Rs 6-7|Sl 147|1Cor 4|1030-1037;1Rs 8|Sl 148|1Cor 5|1038-1041;1Rs 9-10|Sl 149|1Cor 6|1042-1050;1Rs 11-12|Sl 150|1Cor 7,1-24|1051-1060;1Rs 13-14|Pr 1,1-19|1Cor 7,25-40|1061-1065;1Rs 15-16|Pr 1,20-33|1Cor 8|1066-1070;1Rs 17-18|Pr 2|1Cor 9|1071-1075;1Rs 19-20|Pr 3,1-18|1Cor 10|1076-1083;1Rs 21-22|Pr 3,19-34|1Cor 11|1084-1090;2Rs 1-3|Pr 4,1-18|1Cor 12|1091-1098;2Rs 4-5|Pr 4,20-5,6|1Cor 13|1099-1107;2Rs 6-7|Pr 5,7-23|1Cor 14|1108-1112;2Rs 8-9|Pr 6,1-19|1Cor 15,1-34|1113-1121;2Rs 10-11|Pr 6,20-35|1Cor 15,35-58|1122-1129;2Rs 12-13|Pr 7|1Cor 16|1130-1134;2Rs 14-15|Pr 8,1-21|2Cor 1|1135-1139;2Rs 16-17|Pr 8,22-36|2Cor 2|1140-1144;2Rs 18-19|Pr 9|2Cor 3|1145-1152;2Rs 20-22|Pr 10,1-16|2Cor 4|1153-1158;2Rs 23|Pr 10,17-32|2Cor 5|1159-1162;2Rs 24-25|Pr 11,1-15|2Cor 6|1163-1167;1Cr 1-2|Pr 11,16-31|2Cor 7|1168-1173;1Cr 3-5|Pr 12,1-14|2Cor 8|1174-1178;1Cr 6-7|Pr 12,15-28|2Cor 9|1179-1186;1Cr 8-10|Pr 13,1-12|2Cor 10|1187-1199;1Cr 11-12|Pr 13,13-25|2Cor 11|1200-1209;1Cr 13-15|Pr 14,1-17|2Cor 12|1210-1216;1Cr 16-17|Pr 14,18-35|2Cor 13|1217-1225;1Cr 18-21|Pr 15,1-17|Rm 1|1226-1233;1Cr 22-24|Pr 15,18-33|Rm 2|1234-1245;1Cr 25-27|Pr 16,1-16|Rm 3|1246-1256;1Cr 28-29|Pr 16,17-33|Rm 4|1257-1266;2Cr 1-3|Pr 17,1-15|Rm 5|1267-1274;2Cr 4-6|Pr 17,16-28|Rm 6|1275-1284;2Cr 7-9|Pr 18,1-12|Rm 7|1285-1292;2Cr 10-12|Pr 18,13-24|Rm 8|1293-1301;2Cr 13-15|Pr 19,1-14|Rm 9|1302-1311;2Cr 16-18|Pr 19,15-29|Rm 10|1312-1321;2Cr 19-21|Pr 20,1-15|Rm 11|1322-1332;2Cr 22-24|Pr 20,16-30|Rm 12|1333-1340;2Cr 25-27|Pr 21,1-15|Rm 13|1341-1347;2Cr 28-29|Pr 21,16-31|Rm 14|1348-1355;2Cr 30-31|Pr 22,1-16|Rm 15|1356-1361;2Cr 32-33|Pr 22,17-29|Rm 16|1362-1372;2Cr 34-35|Pr 23,1-21|Ef 1|1373-1381;2Cr 36|Pr 23,22-35|Ef 2|1382-1390;Esd 1-3|Pr 24,1-16|Ef 3|1391-1401;Esd 4-6|Pr 24,17-34|Ef 4|1402-1405;Esd 7-8|Pr 25,1-14|Ef 5|1406-1419;Esd 9-10|Pr 25,15-28|Ef 6|1420-1426;Ne 1-3|Pr 26,1-14|Cl 1|1427-1433;Ne 4-6|Pr 26,15-28|Cl 2|1434-1442;Ne 7-8|Pr 27,1-14|Cl 3|1443-1449;Ne 9-10|Pr 27,15-27|Cl 4|1450-1460;Ne 11-13|Pr 28,1-14|Fl 1|1461-1470;Tb 1-3|Pr 28,15-28|Fl 2|1471-1479;Tb 4-6|Pr 29,1-13|Fl 3|1480-1484;Tb 7-11|Pr 29,14-27|Fl 4|1485-1498;Tb 12-14|Pr 30,1-17|Fm|1499-1505;Jt 1-3|Pr 30,18-33|Lc 1,1-25|1506-1513;Jt 4-6|Pr 31,1-15|Lc 1,26-56|1514-1519;Jt 7-8|Pr 31,16-31|Lc 1,57-80|1520-1525;Jt 9-11|Ecl 1|Lc 2,1-35|1526-1532;Jt 12-14|Ecl 2|Lc 2,36-52|1533-1538;Jt 15-16|Ecl 3|Lc 3,1-14|1539-1547;Est A (introdução) 1-2|Ecl 4|Lc 3,15-38|1548-1553;Est 3-4|Ecl 5|Lc 4,1-30|1554-1561;Est 5-8|Ecl 6|Lc 4,31-44|1562-1571;Est 9-10|Ecl 7|Lc 5,1-26|1572-1580;1Mc 1|Ecl 8|Lc 5,27-39|1581-1589;1Mc 2|Ecl 9|Lc 6,1-31|1590-1600;1Mc 3|Ecl 10|Lc 6,32-49|1601-1608;1Mc 4|Ecl 11|Lc 7,1-23|1609-1620;1Mc 5|Ecl 12|Lc 7,24-50|1621-1632;1Mc 6|Ct 1|Lc 8,1-25|1633-1637;1Mc 7-8|Ct 2|Lc 8,26-56|1638-1645;1Mc 9|Ct 3|Lc 9,1-26|1646-1654;1Mc 10|Ct 4|Lc 9,27-45|1655-1658;1Mc 11|Ct 5|Lc 9,46-62|1659-1666;1Mc 12|Ct 6|Lc 10,1-24|1667-1673;1Mc 13|Ct 7|Lc 10,25-42|1674-1679;1Mc 14|Ct 8|Lc 11,1-26|1680-1690;1Mc 15-16|Sb 1|Lc 11,27-54|1691-1698;2Mc 1-2|Sb 2,1-11|Lc 12,1-31|1699-1715;2Mc 3-4|Sb 2,12-24|Lc 12,32-59|1716-1719;2Mc 5-6|Sb 3,1-9|Lc 13|1720-1729;2Mc 7-8|Sb 3,10-19|Lc 14|1730-1738;2Mc 9-10|Sb 4,1-15|Lc 15|1739-1748;2Mc 11-12|Sb 4,16-19|Lc 16|1749-1761;2Mc 13-14|Sb 4,20-5,16|Lc 17|1762-1775;2Mc 15|Sb 5,17-23|Lc 18,1-17|1776-1782;Jó 1-3|Sb 6,1-11|Lc 18,18-43|1783-1802;Jó 4-7|Sb 6,12-25|Lc 19,1-27|1803-1811;Jó 8-10|Sb 7,1-14|Lc 19,28-48|1812-1821;Jó 11-14|Sb 7,15-30|Lc 20,1-26|1822-1829;Jó 15-17|Sb 8,1-10|Lc 20,27-47|1830-1845;Jó 18-20|Sb 8,11-21|Lc 21|1846-1851;Jó 21-24|Sb 9|Lc 22,1-23|1852-1864;Jó 25-28|Sb 10,1-12|Lc 22,24-46|1865-1876;Jó 29-31|Sb 10,13-21|Lc 22,47-71|1877-1885;Jó 32-34|Sb 11,1-14|Lc 23,1-25|1886-1896;Jó 35-37|Sb 11,15-26|Lc 23,26-56|1897-1904;Jó 38-39|Sb 12,1-11|Lc 24,1-27|1905-1912;Jó 40-42|Sb 12,12-27|Lc 24,28-53|1913-1927;Is 1-2|Sb 13,1-9|1Tm 1|1928-1933;Is 3-5|Sb 13,10-19|1Tm 2|1934-1938;Is 6-8|Sb 14,1-15|1Tm 3|1939-1948;Is 9-10|Sb 14,16-31|1Tm 4|1949-1953;Is 11-13|Sb 15,1-17|1Tm 5|1954-1960;Is 14-16|Sb 15,18-16,14|1Tm 6|1961-1964;Is 17-19|Sb 16,15-29|Tt|1965-1974;Is 20-22|Sb 17,1-10|1Pd 1|1975-1986;Is 23-24|Sb 17,11-21|1Pd 2|1987-1995;Is 25-27|Sb 18,1-9|1Pd 3|1996-2005;Is 28-29|Sb 18,10-25|1Pd 4|2006-2011;Is 30-31|Sb 19,1-12|1Pd 5|2012-2016;Is 32-33|Sb 19,13-22|2Pd 1|2017-2029;Is 34-36|Eclo Prólogo|2Pd 2|2030-2040;Is 37-38|Eclo 1,1-15|2Pd 3|2041-2051;Is 39-40|Eclo 1,16-29|Hb 1|2052-2055;Is 41-42|Eclo 2,1-11|Hb 2|2056-2063;Is 43-44|Eclo 2,12-18|Hb 3|2064-2074;Is 45-46|Eclo 3,1-16|Hb 4|2075-2082;Is 47-48|Eclo 3,17-30|Hb 5|2083-2089;Is 49-50|Eclo 4,1-19|Hb 6|2090-2094;Is 51-52|Eclo 4,20-31|Hb 7|2095-2100;Is 53-55|Eclo 5|Hb 8|2101-2109;Is 56-57|Eclo 6,1-22|Hb 9|2110-2117;Is 58-59|Eclo 6,23-37|Hb 10|2118-2128;Is 60-61|Eclo 7,1-17|Hb 11|2129-2141;Is 62-64|Eclo 7,18-36|Hb 12|2142-2149;Is 65-66|Eclo 8,1-9|Hb 13|2150-2159;Jr 1-2|Eclo 8,10-19|2Tm 1|2160-2167;Jr 3-4|Eclo 9|2Tm 2|2168-2179;Jr 5-6|Eclo 10,1-18|2Tm 3|2180-2183;Jr 7-8|Eclo 10,19-30|2Tm 4|2184-2188;Jr 9-10|Eclo 11,1-17|Jd|2189-2195;Jr 11-12|Eclo 11,18-34|Jo 1,1-23|2196-2200;Jr 13-14|Eclo 12|Jo 1,24-51|2201-2213;Jr 15-16|Eclo 13,1-13|Jo 2|2214-2220;Jr 17-18|Eclo 13,14-27|Jo 3,1-21|2221-2231;Jr 19-21|Eclo 14,1-14|Jo 3,22-36|2232-2243;Jr 22-23,8|Eclo 14,15-27|Jo 4,1-26|2244-2257;Jr 23,9-24|Eclo 15|Jo 4,27-54|2258-2267;Jr 25-26|Eclo 16,1-14|Jo 5,1-24|2268-2275;Jr 27-29|Eclo 16,15-28|Jo 5,25-47|2276-2283;Jr 30-31,22|Eclo 17,1-14|Jo 6,1-21|2284-2291;Jr 31,23-32,44|Eclo 17,15-27|Jo 6,22-40|2292-2301;Jr 33-34|Eclo 18,1-14|Jo 6,41-71|2302-2317;Jr 35-36|Eclo 18,15-33|Jo 7,1-24|2318-2330;Jr 37-39|Eclo 19,1-17|Jo 7,25-53|2331-2345;Jr 40-42|Eclo 19,18-26|Jo 8,1-30|2346-2359;Jr 43-45|Eclo 20,1-17|Jo 8,31-59|2360-2365;Jr 46-47|Eclo 20,18-30|Jo 9,1-23|2366-2379;Jr 48|Eclo 21,1-14|Jo 9,24-41|2380-2386;Jr 49|Eclo 21,15-28|Jo 10,1-21|2387-2400;Jr 50|Eclo 22,1-15|Jo 10,22-42|2401-2406;Jr 51|Eclo 22,16-27|Jo 11,1-27|2407-2418;Jr 52|Eclo 23,1-15|Jo 11,28-57|2419-2425;Lm 1|Eclo 23,16-27|Jo 12,1-26|2426-2436;Lm 2|Eclo 24,1-17|Jo 12,27-50|2437-2442;Lm 3|Eclo 24,18-31|Jo 13|2443-2449;Lm 4-5|Eclo 25,1-11|Jo 14|2450-2463;Br 1-2|Eclo 25,12-25|Jo 15|2464-2470;Br 3-4|Eclo 26|Jo 16|2471-2474;Br 5-6|Eclo 27,1-15|Jo 17|2475-2487;Ez 1-3|Eclo 27,16-30|Jo 18|2488-2499;Ez 4-7|Eclo 28,1-12|Jo 19,1-22|2500-2503;Ez 8-10|Eclo 28,13-26|Jo 19,23-42|2504-2513;Ez 11-13|Eclo 29,1-13|Jo 20|2514-2519;Ez 14-16|Eclo 29,14-28|Jo 21|2520-2533;Ez 17-18|Eclo 30,1-13|1Jo 1|2534-2540;Ez 19-20|Eclo 30,14-25|1Jo 2|2541-2547;Ez 21-22|Eclo 31,1-15|1Jo 3|2548-2557;Ez 23-24|Eclo 31,16-31|1Jo 4|2558-2565;Ez 25-27,11|Eclo 32,1-13|1Jo 5|2566-2573;Ez 27,12-28,26|Eclo 32,14-24|2Jo|2574-2580;Ez 29-30|Eclo 33,1-15|3Jo|2581-2589;Ez 31-32|Eclo 33,16-33|Ap 1|2590-2597;Ez 33-34|Eclo 34,1-12|Ap 2|2598-2606;Ez 35-37|Eclo 34,13-26|Ap 3|2607-2616;Ez 38-39|Eclo 35|Ap 4|2617-2622;Ez 40-41|Eclo 36,1-14|Ap 5|2623-2636;Ez 42-44|Eclo 36,15-27|Ap 6|2637-2649;Ez 45-46|Eclo 37,1-15|Ap 7|2650-2662;Ez 47-48|Eclo 37,16-30|Ap 8|2663-2672;Dn 1-2|Eclo 38,1-23|Ap 9|2673-2682;Dn 3|Eclo 38,24-34|Ap 10|2683-2696;Dn 4-5|Eclo 39,1-16|Ap 11|2697-2708;Dn 6-7|Eclo 39,17-35|Ap 12|2709-2724;Dn 8-9|Eclo 40,1-17|Ap 13|2725-2733;Dn 10-12|Eclo 40,18-30|Ap 14|2734-2741;Dn 13-14|Eclo 41|Ap 15|2742-2745;Os 1-4|Eclo 42,1-14|Ap 16|2746-2758;Os 5-8|Eclo 42,15-25|Ap 17|2759-2764;Os 9-11|Eclo 43,1-12|Ap 18|2765-2772;Os 12-14|Eclo 43,13-35|Ap 19|2773-2776;Jl|Eclo 44,1-11|Ap 20|2777-2778;Am 1-4|Eclo 44,12-23|Ap 21|2779-2785;Am 5-9|Eclo 45,1-14|Ap 22|2786-2793;Ab|Eclo 45,15-26|Mt 1,18-2,12|2794-2802;Jn|Eclo 46|Mt 2,13-23|2803-2806;Mq|Eclo 47,1-11|Lc 1,1-25|2807-2815;Na|Eclo 47,12-25|Lc 1,26-56|2816-2821;Hab|Eclo 48,1-11|Lc 1,57-80|2822-2827;Sf|Eclo 48,12-25|Lc 2,1-21|2828-2837;Ag|Eclo 49|Lc 2,22-52|2838-2841;Zc 1-5|Eclo 50,1-13|Jo 1,1-18|2842-2845;Zc 6-10|Eclo 50,14-29|Cl 1,14-23|2846-2849;Zc 11-14|Eclo 51,1-12|Fl 2,5-11|2850-2856;Ml|Eclo 51,13-30|Jo 3,16-21|2857-2865".split(";").map(s=>s.split("|"));
+
+const MIN=[["Promoção humana","--red","aba Grupo"],["Música","--blk","barra de baixo"],["Intercessão","--sky","aba Oração"],["Pastoreio","--grn","aba Hoje"],["Palavra","--pur","aba Plano"],["Crescimento","--pink","aba Livros"]];
+
+const TRAILS=[
+ {id:"c",name:"Começando",color:"--pink",desc:"O básico da fé."},
+ {id:"r",name:"Crescendo",color:"--grn",desc:"A Missa, a história da Igreja e a fé no dia a dia."},
+ {id:"a",name:"Aprofundando",color:"--pur",desc:"Para ir mais fundo na oração."}];
+const MBC="https://bibliotecacatolica.com.br/loja/produtos/",AMZ="https://www.amazon.com.br/s?k=";
+const BOOKS=[
+ {t:"A Fé Explicada",a:"Pe. Leo J. Trese",tr:"c",s:"Explica o Credo, os Mandamentos, os sacramentos e a oração em linguagem simples.",h:"Entender o que a Igreja ensina e saber responder às dúvidas dos amigos.",l:"https://lp.bibliotecacatolica.com.br/fe-explicada",w:"Minha Biblioteca Católica"},
+ {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"c",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Ver, numa história que prende, por que a fé católica tem base na Bíblia.",l:AMZ+"Todos+os+caminhos+levam+a+Roma+Scott+Hahn",w:"Amazon"},
+ {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"c",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Rezar 5 minutos por dia com um ponto só, sem precisar ler muito.",l:AMZ+"Caminho+Sulco+e+Forja+Quadrante",w:"Amazon"},
+ {t:"O Banquete do Cordeiro",a:"Scott Hahn",tr:"r",s:"Mostra a Missa à luz do Apocalipse: o céu acontecendo no altar.",h:"Parar de achar a Missa repetitiva e entender cada parte dela.",l:AMZ+"O+Banquete+do+Cordeiro+Scott+Hahn",w:"Amazon"},
+ {t:"História da Igreja",a:"Edição Minha Biblioteca Católica",tr:"r",s:"Os 2 mil anos da Igreja, das origens até hoje.",h:"Responder a acusações comuns, como Cruzadas e Inquisição, e ver que a Igreja atravessou crises piores.",l:MBC+"historia-da-igreja-marcas-da-presenca-de-cristo-no-mundo",w:"Minha Biblioteca Católica"},
+ {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"r",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Transformar o amor a Jesus em atitudes concretas: paciência, humildade, perdão.",l:MBC+"a-pratica-do-amor-a-jesus-cristo",w:"Minha Biblioteca Católica"},
+ {t:"Catecismo Maior de São Pio X",a:"São Pio X",tr:"r",s:"A doutrina em perguntas e respostas curtas, publicado em 1905.",h:"Tirar uma dúvida rápida. Para a doutrina atual, a referência é o Catecismo da Igreja Católica, que já está no plano de leitura.",l:AMZ+"Catecismo+Maior+de+S%C3%A3o+Pio+X",w:"Amazon"},
+ {t:"Jesus de Nazaré",a:"Joseph Ratzinger (Bento XVI)",tr:"a",s:"Um papa teólogo lê os Evangelhos para mostrar quem Jesus realmente é.",h:"Conhecer Jesus com profundidade e ter firmeza diante de quem diz que os Evangelhos são lenda.",l:MBC+"jesus-de-nazare",w:"Minha Biblioteca Católica"},
+ {t:"As Moradas do Castelo Interior",a:"Santa Teresa d'Ávila",tr:"a",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Entender as etapas da vida de oração e onde você está nela.",l:MBC+"as-moradas-do-castelo-interior",w:"Minha Biblioteca Católica"},
+ {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"a",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Aprender a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:AMZ+"Exerc%C3%ADcios+Espirituais+Santo+In%C3%A1cio+de+Loyola",w:"Amazon"}];
+
+const PN="Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.";
+const AM="Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.";
+const GL="Glória ao Pai, e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.";
+const SC="Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho e do Espírito Santo. Amém.";
+const CR="Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.";
+const SR="Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.\nRogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.";
+const FAT="Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.";
+
+const PRAYERS=[
+ ["s","Sinal da Cruz",SC],["s","Pai-Nosso",PN],["s","Ave-Maria",AM],["s","Glória ao Pai",GL],
+ ["s","Santo Anjo","Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarde, me governe e me ilumine. Amém."],
+ ["s","Vinde, Espírito Santo","Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Enviai o vosso Espírito e tudo será criado, e renovareis a face da terra.\nOremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que, no mesmo Espírito, saibamos o que é reto e gozemos sempre da sua consolação. Por Cristo, Senhor nosso. Amém."],
+ ["s","Salve Rainha",SR],
+ ["s","Ato de contrição","Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois infinitamente bom e amável. Prometo, com a vossa graça, esforçar-me para ser bom. Meu Jesus, misericórdia!"],
+ ["s","Antes das refeições","Abençoai, Senhor, a nós e a estes alimentos que vamos tomar. Dai pão a quem tem fome e fome de justiça a quem tem pão. Amém."],
+ ["r","Credo",CR],
+ ["r","Oferecimento do dia","Ó meu Deus, eu vos ofereço todas as orações, trabalhos, alegrias e sofrimentos deste dia, em união com o Sagrado Coração de Jesus, pelas intenções do Santo Padre e de toda a Igreja. Amém."],
+ ["r","Ângelus (meio-dia)","V. O Anjo do Senhor anunciou a Maria.\nR. E ela concebeu do Espírito Santo. Ave Maria...\nV. Eis aqui a serva do Senhor.\nR. Faça-se em mim segundo a vossa palavra. Ave Maria...\nV. E o Verbo se fez carne.\nR. E habitou entre nós. Ave Maria...\nV. Rogai por nós, Santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo.\nOremos: Infundi, Senhor, nós vos pedimos, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Cristo, vosso Filho, por sua paixão e morte sejamos conduzidos à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém."],
+ ["r","À vossa proteção","À vossa proteção recorremos, Santa Mãe de Deus. Não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém."],
+ ["r","Consagração a Nossa Senhora","Ó minha Senhora, ó minha Mãe, eu me ofereço todo a vós, e em prova da minha devoção para convosco, vos consagro neste dia meus olhos, meus ouvidos, minha boca, meu coração e inteiramente todo o meu ser. E porque assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Amém."],
+ ["r","São Miguel Arcanjo","São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos, e vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém."],
+ ["r","Comunhão espiritual","Eu quisera, Senhor, receber-vos com aquela pureza, humildade e devoção com que vos recebeu a vossa Santíssima Mãe, com o espírito e o fervor dos santos.\n(Para quando não dá para comungar.)"],
+ ["f","Lembrai-vos","Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado. Animado eu, pois, com igual confiança, a vós, ó Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Verbo de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém."],
+ ["f","Alma de Cristo","Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro de vossas chagas, escondei-me. Não permitais que me separe de vós. Do espírito maligno, defendei-me. Na hora da minha morte, chamai-me e mandai-me ir para vós, para que com os vossos santos vos louve por todos os séculos dos séculos. Amém.\n(Para depois da Comunhão.)"]];
+
+const LV={s:["Semente","para quem está começando"],r:["Raiz","para firmar"],f:["Fruto","para ir mais fundo"]};
+
+const JAC=[["Meu Jesus, eu confio em vós!"],["Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso."],["Sagrado Coração de Jesus, eu confio em vós."],["Vinde, Espírito Santo!"],["Senhor, aumentai a minha fé."],["Meu Deus e meu tudo!","São Francisco de Assis"],["Senhor, que eu veja!","Mc 10,51"],["Senhor, tu sabes tudo, tu sabes que eu te amo.","Jo 21,17"],["Fala, Senhor, que o teu servo escuta.","1Sm 3,10"],["Doce Coração de Maria, sede a minha salvação."],["Ó Maria concebida sem pecado, rogai por nós que recorremos a vós."],["Mãe, a ti me entrego."],["São José, rogai por nós."],["Tudo por Jesus, nada sem Maria."],["Jesus, Maria, José, minha família vossa é."],["Bendito seja Deus!"],["Seja feita a vossa vontade."],["Jesus, eu vos amo."]];
+
+const HABITS=[
+ ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","15 min","s"],["rf","Oração antes das refeições","Nas refeições","30 s","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
+ ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["cf","Confissão","Uma vez por mês","","r"],
+ ["mt","Pequena mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
+
+const MYS={
+ g:["Gozosos",["A Anunciação do Anjo a Maria","A visita de Maria a Isabel","O nascimento de Jesus em Belém","A apresentação de Jesus no Templo","Jesus perdido e encontrado no Templo"]],
+ l:["Luminosos",["O Batismo de Jesus no Jordão","As bodas de Caná","O anúncio do Reino de Deus e o convite à conversão","A Transfiguração","A instituição da Eucaristia"]],
+ d:["Dolorosos",["A agonia de Jesus no Horto","A flagelação","A coroação de espinhos","Jesus carregando a cruz","A crucifixão e morte de Jesus"]],
+ gl:["Gloriosos",["A Ressurreição","A Ascensão","A vinda do Espírito Santo","A Assunção de Maria","A coroação de Maria como Rainha do céu e da terra"]]};
+const WEEK=["gl","g","d","gl","l","d","g"]; // dom..sab
+const ORD=["Primeiro","Segundo","Terceiro","Quarto","Quinto"];
+const MONTHS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const WD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const GROUP_START="2027-01-01";
+
+/* ---------- state ---------- */
+const KEY="ruah.v1";
+let S={mode:"livre",read:{},habits:[],log:{},seen:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date();const TODAY=iso(now);
+const dayOfYear=Math.floor((parse(TODAY)-new Date(now.getFullYear(),0,0))/864e5);
+const RAYS='<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#rays"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function readCount(){return Object.keys(S.read).length}
+function nextUnread(){for(let i=1;i<=365;i++)if(!S.read[i])return i;return 365}
+function groupDay(){const d=Math.floor((parse(TODAY)-parse(GROUP_START))/864e5)+1;return d}
+function currentDay(){if(S.mode==="grupo"){const g=groupDay();return g<1?1:Math.min(g,365)}const td=Object.keys(S.read).filter(k=>S.read[k]===TODAY).map(Number);return td.length?Math.max(...td):nextUnread()}
+function streak(){const ds=new Set(Object.values(S.read));let n=0,d=parse(TODAY);if(!ds.has(iso(d)))d.setDate(d.getDate()-1);while(ds.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function toggleRead(n){if(S.read[n])delete S.read[n];else S.read[n]=TODAY;S.seen=true;save();renderHoje();renderPlano()}
+
+function refsHTML(n){const r=PLAN[n-1];return `<ul class="refs">
+ <li><i style="background:var(--red)"></i><span>Antigo Testamento</span><b>${esc(r[0])}</b></li>
+ <li><i style="background:var(--pur)"></i><span>${/^(Sl)/.test(r[1])?"Salmos":"Sabedoria"}</span><b>${esc(r[1])}</b></li>
+ <li><i style="background:var(--grn)"></i><span>Novo Testamento</span><b>${esc(r[2])}</b></li>
+ <li><i style="background:var(--sky)"></i><span>Catecismo, §</span><b class="num">${esc(r[3])}</b></li></ul>`}
+
+/* ---------- hoje ---------- */
+function renderHoje(){
+ $("#h-date").textContent=WD[now.getDay()]+", "+now.getDate()+" de "+MONTHS[now.getMonth()];
+ $("#h-start").innerHTML=(!S.seen&&readCount()===0&&!S.habits.length)?`<div class="start sec"><h2>Comece por aqui</h2><ol>
+  <li>Reze o <a href="#oracao" data-o="oracoes">Vinde, Espírito Santo</a>.</li>
+  <li>Escolha até 3 <a href="#oracao" data-o="hab">hábitos</a>.</li>
+  <li>Leia o dia 1 do plano.</li></ol></div>`:"";
+ const n=currentDay(),done=!!S.read[n],st=streak();
+ let pre="";
+ if(S.mode==="grupo"&&groupDay()<1){const f=parse(GROUP_START);pre=`<p class="muted small">O grupo começa junto em ${f.getDate()} de ${MONTHS[f.getMonth()]}.</p>`}
+ $("#h-read").innerHTML=`<div class="hd"><div class="dn"><b class="num">${n}</b><small>${readCount()} de 365</small></div><div><h2>Leitura do dia ${n}</h2>${done?`<p class="muted small" style="margin:4px 0 0">Feito! Amanhã tem o dia ${n+1}.</p>`:""}${pre}</div></div>${refsHTML(n)}
+ <div class="ft"><button class="btn${done?" ghost":""}" data-read="${n}">${done?"Lido. Desmarcar":"Marcar como lido"}</button>
+ <span class="streak">${st?`<b class="num">${st}</b> ${st===1?"dia seguido":"dias seguidos"}`:""}</span></div>`;
+ const j=JAC[dayOfYear%JAC.length];$("#h-jac").textContent=j[0];
+ const m=MYS[WEEK[now.getDay()]];
+ $("#h-terco").innerHTML=`<div class="terc"><p style="margin-top:0">Mistérios ${m[0].toLowerCase()}</p><ol>${m[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+ <div class="row"><a class="btn" href="#oracao" data-t="rosario">Rezar o terço</a><a class="btn ghost" href="#oracao" data-t="amor">Terço do Amor</a></div>`;
+ const hb=S.habits.map(id=>HABITS.find(h=>h[0]===id)).filter(Boolean);const lg=S.log[TODAY]||[];
+ $("#h-hab").innerHTML=hb.length?hb.map(h=>`<label><input type="checkbox" data-h="${h[0]}"${lg.includes(h[0])?" checked":""}><span>${esc(h[1])}</span><span class="t">${esc(h[2])}</span></label>`).join("")
+  :`<p style="margin:0 0 12px">Escolha até 3 para marcar aqui todo dia.</p><a class="btn" href="#oracao" data-o="hab">Escolher hábitos</a>`;
+}
+
+/* ---------- biblioteca ---------- */
+const CAPA=["fe","roma","caminho","banquete","historia","pratica","piox","jesus","castelo","exercicios"];
+const RIB=c=>`<svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" fill="var(${c})"/></svg>`;
+function cover(b,i){return `<img class="cover" src="capas/${CAPA[i]}.webp" alt="Capa de ${esc(b.t)}" width="300" height="440" loading="lazy">`}
+function renderLib(){
+ $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book" data-b="${i}">${cover(b,i)}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
+}
+function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
+ $("#sheet-c").innerHTML=`<div class="bk">${cover(b,i)}<div><span class="tag">Trilha ${tr.name.toLowerCase()}</span><h3 style="margin-top:8px">${esc(b.t)}</h3><div class="muted">${esc(b.a)}</div></div></div>
+ <dl class="info"><dt>Sobre o livro</dt><dd>${esc(b.s)}</dd><dt>No que te ajuda</dt><dd>${esc(b.h)}</dd></dl>
+ <p style="margin-top:20px"><a class="btn" href="${esc(b.l)}" target="_blank" rel="noopener">Comprar na ${esc(b.w)}</a></p>`;
+ $("#sheet").classList.add("on");$("#sheet .x").focus()}
+
+/* ---------- plano ---------- */
+function renderPlano(){
+ const c=readCount(),p=c/365,R=48,C=2*Math.PI*R,cur=currentDay();
+ $("#p-top").innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(-40 -40) scale(1)" style="color:var(--gold);opacity:.5"><use href="#rays"/></g>
+  <circle cx="60" cy="60" r="${R}" fill="var(--paper)" stroke="var(--line)" stroke-width="8"/>
+  <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/>
+  <text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="26" fill="currentColor">${c}</text><text x="60" y="78" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">de 365</text></svg>
+  <div><h2>${c?`Você está no dia ${cur}`:"Comece pelo dia 1"}</h2><p class="muted small">${streak()?`${streak()} ${streak()===1?"dia seguido":"dias seguidos"}`:""}</p>
+  <button class="btn ghost" id="p-go">Ir para o dia ${cur}</button></div></div>
+  <div class="mode" role="radiogroup" aria-label="Como seguir o plano">
+   <button class="chip${S.mode==="livre"?" on":""}" data-mode="livre" role="radio" aria-checked="${S.mode==="livre"}">No meu ritmo</button>
+   <button class="chip${S.mode==="grupo"?" on":""}" data-mode="grupo" role="radio" aria-checked="${S.mode==="grupo"}">Com o grupo, desde 1º/1/2027</button></div>
+`;
+ let h="";
+ PLAN.forEach((r,i)=>{const n=i+1;if(n%30===1&&n<361)h+=`<li class="mon" aria-hidden="true">Dias ${n} a ${Math.min(n+29,365)}</li>`;
+  h+=`<li id="d${n}" class="${n===cur?"cur":""}"><span class="n num">${n}</span><span class="r">${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}<br><em>Catecismo ${esc(r[3])}</em></span><button class="tick${S.read[n]?" on":""}" data-read="${n}" aria-pressed="${!!S.read[n]}" aria-label="Dia ${n} lido">${CHECK}</button></li>`});
+ $("#p-days").innerHTML=h;
+}
+
+/* ---------- oracao ---------- */
+function renderOracoes(){
+ $("#o-oracoes").innerHTML=Object.keys(LV).map(k=>`<div class="lvl"><h2>${LV[k][0]}</h2><small>${LV[k][1]}</small></div>`+PRAYERS.filter(p=>p[0]===k).map(p=>`<details class="pr" id="pr-${p[1].replace(/\W+/g,"")}"><summary>${esc(p[1])}</summary><div class="tx">${esc(p[2])}</div></details>`).join("")).join("");
+ $("#o-jac").innerHTML=`<p class="muted" style="margin-top:0">Frases curtas para rezar a qualquer hora.</p><ul class="jl">${JAC.map(j=>`<li>${esc(j[0])}${j[1]?`<small>${esc(j[1])}</small>`:""}</li>`).join("")}</ul>`;
+ renderHab();
+}
+let HM=false;
+function renderHab(){
+ $("#o-hab").innerHTML=`<h2>Meus hábitos</h2><p class="muted">Escolha até 3. Eles aparecem na tela Hoje.</p>`+(HM?`<p class="hmsg" id="hab-msg" role="status">Você já tem 3. Tire um para escolher outro.</p>`:"")+
+ Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button></div>`}).join("")).join("")+
+ `<div class="sec ex"><h2>Exame de consciência rápido</h2><ol><li>Agradeça: o que de bom aconteceu hoje?</li><li>Peça luz: "Vinde, Espírito Santo, mostrai-me o meu dia como vós o vedes."</li><li>Reveja o dia: com Deus (rezei?), com os outros (como tratei minha família e meus amigos?), comigo (o que vi, o que disse, como usei o tempo e o celular?).</li><li>Peça perdão com o ato de contrição.</li><li>Proponha uma coisa só para amanhã.</li></ol></div>`;
+}
+
+/* ---------- terco ---------- */
+function rosarySteps(kind){
+ const s=[],m=MYS[WEEK[now.getDay()]];
+ const amor=kind==="amor";
+ s.push({b:"x",h:"Início",t:"Sinal da Cruz",x:SC+"\n\n"+CR,st:"Na cruz"});
+ s.push({b:"p0",h:"Pai-Nosso",t:"Pai-Nosso",x:PN,st:"Abertura"});
+ ["pela fé","pela esperança","pela caridade"].forEach((w,i)=>s.push({b:"p"+(i+1),h:"Ave-Maria",t:"Ave-Maria "+(amor?"em louvor à Santíssima Trindade":w),x:AM,st:"Abertura · "+(i+1)+" de 3"}));
+ s.push({b:"p4",h:"Glória",t:"Glória ao Pai",x:GL,st:"Abertura"});
+ for(let d=0;d<5;d++){
+  if(amor)s.push({b:"L"+d,h:"Conta grande",t:"Dezena "+(d+1),x:"Doce Coração de Jesus, sede o meu amor!\nDoce Coração de Maria, sede a minha salvação!",st:"Dezena "+(d+1)+" de 5"});
+  else s.push({b:"L"+d,h:ORD[d]+" mistério "+m[0].toLowerCase().replace(/s$/,""),t:m[1][d],x:"Contemple a cena por um instante.\n\n"+PN,st:"Dezena "+(d+1)+" de 5"});
+  for(let k=0;k<10;k++)s.push({b:"S"+d+"_"+k,h:amor?"Conta pequena":"Ave-Maria",t:amor?"Jesus, Maria, eu vos amo!":"Ave-Maria",x:amor?"Jesus, Maria, eu vos amo! Salvai almas!":AM,st:"Dezena "+(d+1)+" · "+(k+1)+" de 10"});
+  s.push({b:"S"+d+"_9",h:"Fim da dezena",t:"Glória ao Pai",x:GL+(amor?"":"\n\n"+FAT),st:"Dezena "+(d+1)+" de 5"});
+ }
+ s.push({b:"p4",h:"Encerramento",t:amor?"Três vezes":"Salve Rainha",x:amor?"Sagrado Coração de Jesus, fazei que eu vos ame cada vez mais!\n(3 vezes)":SR,st:"Final"});
+ s.push({b:"x",h:"Amém",t:"Terço concluído",x:"Que bom que você rezou hoje. Em nome do Pai, e do Filho e do Espírito Santo. Amém.",st:"Concluído",end:1});
+ return s}
+let TK="rosario",TS=rosarySteps(TK),TI=0;
+// geometry: circle of 55 beads (5 large + 50 small), medal at bottom, pendant below
+const G={};(function(){const cx=160,cy=150,r=118;const n=55;
+ for(let i=0;i<n;i++){const a=Math.PI/2+ (i+1)*(2*Math.PI/(n+1));const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const d=Math.floor(i/11),k=i%11;G[k===0?"L"+d:"S"+d+"_"+(k-1)]={x,y,big:k===0}}
+ G.p4={x:cx,y:cy+r+6,medal:1};G.p3={x:cx,y:cy+r+36};G.p2={x:cx,y:cy+r+52};G.p1={x:cx,y:cy+r+68};G.p0={x:cx,y:cy+r+92,big:1};G.x={x:cx,y:cy+r+124,cross:1}})();
+function order(){return TS.map(s=>s.b)}
+function drawBeads(){
+ const cur=TS[TI].b,seen=new Set(order().slice(0,TI));
+ let h=`<circle class="cord" cx="160" cy="150" r="118"/><path class="cord" d="M160 274V400"/>`;
+ for(const k in G){const g=G[k];const cls="b"+(k===cur?" now":seen.has(k)?" done":"");
+  if(k===cur)h+=`<g class="halo" style="color:var(--gold)"><svg x="${g.x-30}" y="${g.y-30}" width="60" height="60" viewBox="0 0 200 200"><use href="#rays"/></svg></g>`;
+  if(g.cross)h+=`<path class="${cls}" d="M${g.x-4} ${g.y-16}h8v10h10v8h-10v22h-8v-22h-10v-8h10z"/>`;
+  else if(g.medal)h+=`<path class="${cls}" d="M${g.x} ${g.y-11}l9 11-9 11-9-11z"/>`;
+  else h+=`<circle class="${cls}" cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${g.big?8.5:5.2}"/>`}
+ $("#t-svg").innerHTML=h;
+ const s=TS[TI];
+ $("#t-say").innerHTML=`<div class="st">${esc(s.st)} · ${esc(s.h)}</div><h3>${esc(s.t)}</h3><div class="tx">${esc(s.x)}</div>`;
+ $("#t-prev").disabled=TI===0;$("#t-next").textContent=s.end?"Rezar de novo":TI===TS.length-2?"Concluir":"Próxima conta";
+}
+function renderKinds(){const m=MYS[WEEK[now.getDay()]];
+ $("#t-kind").innerHTML=`<button class="chip${TK==="rosario"?" on":""}" data-kind="rosario">Santo Terço · ${m[0].toLowerCase()}</button><button class="chip${TK==="amor"?" on":""}" data-kind="amor">Terço do Amor</button>`}
+function setKind(k){TK=k;TS=rosarySteps(k);TI=0;renderKinds();drawBeads()}
+function step(d){if(TS[TI].end&&d>0){TI=0}else TI=Math.max(0,Math.min(TS.length-1,TI+d));drawBeads()}
+
+function seg(name){document.querySelectorAll("#o-seg button").forEach(b=>{const on=b.dataset.s===name;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+ ["terco","oracoes","jac","hab"].forEach(n=>$("#o-"+n).hidden=n!==name)}
+
+function renderGrupo(){$("#g-min").innerHTML=MIN.map(m=>`<li style="--c:var(${m[1]})"${m[1]==="--sky"?' class="lt"':""}><span>${m[0]}</span><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" fill="currentColor"/></svg></li>`).join("")}
+
+/* ---------- routing ---------- */
+const VIEWS=["hoje","biblioteca","plano","oracao","grupo"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"hoje";
+ VIEWS.forEach(n=>$("#v-"+n).classList.toggle("on",n===v));
+ document.querySelectorAll("nav.tabs a").forEach(a=>{a.classList.toggle("on",a.dataset.v===v);a.toggleAttribute("aria-current",a.dataset.v===v)});
+ window.scrollTo(0,0)}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-read],[data-b],[data-close],[data-mode],[data-hab],[data-kind],[data-o],[data-t],#p-go,#t-next,#t-prev,#t-svg,#o-seg button");
+ if(!t)return;
+ if(t.dataset.read){toggleRead(+t.dataset.read);return}
+ if(t.dataset.b){openBook(+t.dataset.b);return}
+ if(t.hasAttribute("data-close")){$("#sheet").classList.remove("on");return}
+ if(t.dataset.mode){S.mode=t.dataset.mode;save();renderPlano();renderHoje();return}
+ if(t.dataset.hab){const id=t.dataset.hab,i=S.habits.indexOf(id);if(i>=0)S.habits.splice(i,1);else{if(S.habits.length>=3){HM=true;renderHab();const m=$("#hab-msg");m&&m.scrollIntoView({block:"center",behavior:"smooth"});return}S.habits.push(id)}HM=false;S.seen=true;save();renderHab();renderHoje();return}
+ if(t.dataset.kind){setKind(t.dataset.kind);return}
+ if(t.dataset.o){seg(t.dataset.o);return}
+ if(t.dataset.t){seg("terco");setKind(t.dataset.t);return}
+ if(t.id==="p-go"){const el=$("#d"+currentDay());el&&el.scrollIntoView({block:"center"});return}
+ if(t.id==="t-next"||t.id==="t-svg"){step(1);return}
+ if(t.id==="t-prev"){step(-1);return}
+ if(t.dataset.s){seg(t.dataset.s)}
+});
+document.addEventListener("change",e=>{const id=e.target.dataset.h;if(!id)return;const l=S.log[TODAY]||(S.log[TODAY]=[]);const i=l.indexOf(id);if(e.target.checked&&i<0)l.push(id);if(!e.target.checked&&i>=0)l.splice(i,1);save()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sheet").classList.remove("on");
+ if($("#v-oracao").classList.contains("on")&&!$("#o-terco").hidden&&!e.target.closest("input")){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}});
+window.addEventListener("hashchange",route);
+/* botão temporário de tema */
+{const R=document.documentElement,B=$("#thm");
+ const cur=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ const lbl=()=>B.textContent=cur()==="dark"?"Ver tema claro":"Ver tema escuro";
+ try{const v=localStorage.getItem("ruah.tema");if(v)R.dataset.theme=v}catch(e){}
+ lbl();B.addEventListener("click",()=>{R.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("ruah.tema",R.dataset.theme)}catch(e){}lbl()});}
+
+renderHoje();renderLib();renderPlano();renderOracoes();renderKinds();drawBeads();renderGrupo();route();
+}
+</script>
+</body>
+</html>

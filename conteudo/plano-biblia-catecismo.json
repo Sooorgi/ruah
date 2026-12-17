@@ -1,0 +1,2557 @@
+[
+ {
+  "dia": 1,
+  "at": "Gn 1",
+  "sabedoria": "Sl 1",
+  "nt": "Mt 1,1-17",
+  "catecismo": "Intro."
+ },
+ {
+  "dia": 2,
+  "at": "Gn 2",
+  "sabedoria": "Sl 2",
+  "nt": "Mt 1,18-25",
+  "catecismo": "1-10"
+ },
+ {
+  "dia": 3,
+  "at": "Gn 3",
+  "sabedoria": "Sl 3",
+  "nt": "Mt 2",
+  "catecismo": "11-17"
+ },
+ {
+  "dia": 4,
+  "at": "Gn 4",
+  "sabedoria": "Sl 4",
+  "nt": "Mt 3",
+  "catecismo": "18-25"
+ },
+ {
+  "dia": 5,
+  "at": "Gn 5-6,8",
+  "sabedoria": "Sl 5",
+  "nt": "Mt 4",
+  "catecismo": "26-30"
+ },
+ {
+  "dia": 6,
+  "at": "Gn 6,9-7,24",
+  "sabedoria": "Sl 6",
+  "nt": "Mt 5,1-20",
+  "catecismo": "31-38"
+ },
+ {
+  "dia": 7,
+  "at": "Gn 8-9",
+  "sabedoria": "Sl 7",
+  "nt": "Mt 5,21-48",
+  "catecismo": "39-49"
+ },
+ {
+  "dia": 8,
+  "at": "Gn 10-11",
+  "sabedoria": "Sl 8",
+  "nt": "Mt 6,1-18",
+  "catecismo": "50-53"
+ },
+ {
+  "dia": 9,
+  "at": "Gn 12-13",
+  "sabedoria": "Sl 9",
+  "nt": "Mt 6,19-34",
+  "catecismo": "54-64"
+ },
+ {
+  "dia": 10,
+  "at": "Gn 14-15",
+  "sabedoria": "Sl 10",
+  "nt": "Mt 7,1-14",
+  "catecismo": "65-73"
+ },
+ {
+  "dia": 11,
+  "at": "Gn 16-17",
+  "sabedoria": "Sl 11",
+  "nt": "Mt 7,15-29",
+  "catecismo": "74-79"
+ },
+ {
+  "dia": 12,
+  "at": "Gn 18",
+  "sabedoria": "Sl 12",
+  "nt": "Mt 8,1-17",
+  "catecismo": "80-90"
+ },
+ {
+  "dia": 13,
+  "at": "Gn 19",
+  "sabedoria": "Sl 13",
+  "nt": "Mt 8,18-34",
+  "catecismo": "91-100"
+ },
+ {
+  "dia": 14,
+  "at": "Gn 20",
+  "sabedoria": "Sl 14",
+  "nt": "Mt 9,1-17",
+  "catecismo": "101-108"
+ },
+ {
+  "dia": 15,
+  "at": "Gn 21",
+  "sabedoria": "Sl 15",
+  "nt": "Mt 9,18-38",
+  "catecismo": "109-119"
+ },
+ {
+  "dia": 16,
+  "at": "Gn 22-23",
+  "sabedoria": "Sl 16",
+  "nt": "Mt 10,1-23",
+  "catecismo": "120-130"
+ },
+ {
+  "dia": 17,
+  "at": "Gn 24",
+  "sabedoria": "Sl 17",
+  "nt": "Mt 10,24-42",
+  "catecismo": "131-141"
+ },
+ {
+  "dia": 18,
+  "at": "Gn 25-26",
+  "sabedoria": "Sl 18,1-30",
+  "nt": "Mt 11,1-15",
+  "catecismo": "142-149"
+ },
+ {
+  "dia": 19,
+  "at": "Gn 27",
+  "sabedoria": "Sl 18,31-51",
+  "nt": "Mt 11,16-30",
+  "catecismo": "150-159"
+ },
+ {
+  "dia": 20,
+  "at": "Gn 28-29",
+  "sabedoria": "Sl 19",
+  "nt": "Mt 12,1-21",
+  "catecismo": "160-165"
+ },
+ {
+  "dia": 21,
+  "at": "Gn 30",
+  "sabedoria": "Sl 20",
+  "nt": "Mt 12,22-37",
+  "catecismo": "166-171"
+ },
+ {
+  "dia": 22,
+  "at": "Gn 31",
+  "sabedoria": "Sl 21",
+  "nt": "Mt 12,38-50",
+  "catecismo": "172-184"
+ },
+ {
+  "dia": 23,
+  "at": "Gn 32-33",
+  "sabedoria": "Sl 22",
+  "nt": "Mt 13,1-23",
+  "catecismo": "185-197"
+ },
+ {
+  "dia": 24,
+  "at": "Gn 34-35",
+  "sabedoria": "Sl 23",
+  "nt": "Mt 13,24-43",
+  "catecismo": "198-202"
+ },
+ {
+  "dia": 25,
+  "at": "Gn 36-37",
+  "sabedoria": "Sl 24",
+  "nt": "Mt 13,44-58",
+  "catecismo": "203-209"
+ },
+ {
+  "dia": 26,
+  "at": "Gn 38-39",
+  "sabedoria": "Sl 25",
+  "nt": "Mt 14,1-21",
+  "catecismo": "210-213"
+ },
+ {
+  "dia": 27,
+  "at": "Gn 40-41",
+  "sabedoria": "Sl 26",
+  "nt": "Mt 14,22-36",
+  "catecismo": "214-221"
+ },
+ {
+  "dia": 28,
+  "at": "Gn 42-43",
+  "sabedoria": "Sl 27",
+  "nt": "Mt 15,1-20",
+  "catecismo": "222-231"
+ },
+ {
+  "dia": 29,
+  "at": "Gn 44-45",
+  "sabedoria": "Sl 28",
+  "nt": "Mt 15,21-39",
+  "catecismo": "232-237"
+ },
+ {
+  "dia": 30,
+  "at": "Gn 46-47",
+  "sabedoria": "Sl 29",
+  "nt": "Mt 16",
+  "catecismo": "238-248"
+ },
+ {
+  "dia": 31,
+  "at": "Gn 48-49,27",
+  "sabedoria": "Sl 30",
+  "nt": "Mt 17",
+  "catecismo": "249-256"
+ },
+ {
+  "dia": 32,
+  "at": "Gn 49,28-50,26",
+  "sabedoria": "Sl 31",
+  "nt": "Mt 18,1-20",
+  "catecismo": "257-267"
+ },
+ {
+  "dia": 33,
+  "at": "Ex 1-2",
+  "sabedoria": "Sl 32",
+  "nt": "Mt 18,21-35",
+  "catecismo": "268-274"
+ },
+ {
+  "dia": 34,
+  "at": "Ex 3-4",
+  "sabedoria": "Sl 33",
+  "nt": "Mt 19,1-15",
+  "catecismo": "275-281"
+ },
+ {
+  "dia": 35,
+  "at": "Ex 5-6",
+  "sabedoria": "Sl 34",
+  "nt": "Mt 19,16-30",
+  "catecismo": "282-289"
+ },
+ {
+  "dia": 36,
+  "at": "Ex 7-8",
+  "sabedoria": "Sl 35",
+  "nt": "Mt 20,1-16",
+  "catecismo": "290-294"
+ },
+ {
+  "dia": 37,
+  "at": "Ex 9",
+  "sabedoria": "Sl 36",
+  "nt": "Mt 20,17-34",
+  "catecismo": "295-301"
+ },
+ {
+  "dia": 38,
+  "at": "Ex 10-11",
+  "sabedoria": "Sl 37",
+  "nt": "Mt 21,1-22",
+  "catecismo": "302-308"
+ },
+ {
+  "dia": 39,
+  "at": "Ex 12",
+  "sabedoria": "Sl 38",
+  "nt": "Mt 21,23-46",
+  "catecismo": "309-314"
+ },
+ {
+  "dia": 40,
+  "at": "Ex 13-14",
+  "sabedoria": "Sl 39",
+  "nt": "Mt 22,1-22",
+  "catecismo": "315-324"
+ },
+ {
+  "dia": 41,
+  "at": "Ex 15",
+  "sabedoria": "Sl 40",
+  "nt": "Mt 22,23-46",
+  "catecismo": "325-336"
+ },
+ {
+  "dia": 42,
+  "at": "Ex 16-17",
+  "sabedoria": "Sl 41",
+  "nt": "Mt 23,1-22",
+  "catecismo": "337-349"
+ },
+ {
+  "dia": 43,
+  "at": "Ex 18-19",
+  "sabedoria": "Sl 42-43",
+  "nt": "Mt 23,23-39",
+  "catecismo": "350-354"
+ },
+ {
+  "dia": 44,
+  "at": "Ex 20-21",
+  "sabedoria": "Sl 44",
+  "nt": "Mt 24,1-22",
+  "catecismo": "355-361"
+ },
+ {
+  "dia": 45,
+  "at": "Ex 22-23",
+  "sabedoria": "Sl 45",
+  "nt": "Mt 24,23-44",
+  "catecismo": "362-368"
+ },
+ {
+  "dia": 46,
+  "at": "Ex 24-25",
+  "sabedoria": "Sl 46",
+  "nt": "Mt 24,45-25,13",
+  "catecismo": "369-373"
+ },
+ {
+  "dia": 47,
+  "at": "Ex 26-27",
+  "sabedoria": "Sl 47-48",
+  "nt": "Mt 25,14-30",
+  "catecismo": "374-384"
+ },
+ {
+  "dia": 48,
+  "at": "Ex 28",
+  "sabedoria": "Sl 49",
+  "nt": "Mt 25,31-46",
+  "catecismo": "385-390"
+ },
+ {
+  "dia": 49,
+  "at": "Ex 29-30",
+  "sabedoria": "Sl 50",
+  "nt": "Mt 26,1-25",
+  "catecismo": "391-395"
+ },
+ {
+  "dia": 50,
+  "at": "Ex 31-33",
+  "sabedoria": "Sl 51",
+  "nt": "Mt 26,26-46",
+  "catecismo": "396-403"
+ },
+ {
+  "dia": 51,
+  "at": "Ex 34-35",
+  "sabedoria": "Sl 52",
+  "nt": "Mt 26,47-75",
+  "catecismo": "404-409"
+ },
+ {
+  "dia": 52,
+  "at": "Ex 36-38",
+  "sabedoria": "Sl 53-54",
+  "nt": "Mt 27,1-26",
+  "catecismo": "410-421"
+ },
+ {
+  "dia": 53,
+  "at": "Ex 39-40",
+  "sabedoria": "Sl 55",
+  "nt": "Mt 27,27-50",
+  "catecismo": "422-429"
+ },
+ {
+  "dia": 54,
+  "at": "Lv 1-3",
+  "sabedoria": "Sl 56",
+  "nt": "Mt 27,51-66",
+  "catecismo": "430-435"
+ },
+ {
+  "dia": 55,
+  "at": "Lv 4-5",
+  "sabedoria": "Sl 57",
+  "nt": "Mt 28",
+  "catecismo": "436-440"
+ },
+ {
+  "dia": 56,
+  "at": "Lv 6-7",
+  "sabedoria": "Sl 58",
+  "nt": "At 1",
+  "catecismo": "441-445"
+ },
+ {
+  "dia": 57,
+  "at": "Lv 8-9",
+  "sabedoria": "Sl 59",
+  "nt": "At 2,1-21",
+  "catecismo": "446-455"
+ },
+ {
+  "dia": 58,
+  "at": "Lv 10-11",
+  "sabedoria": "Sl 60",
+  "nt": "At 2,22-47",
+  "catecismo": "456-463"
+ },
+ {
+  "dia": 59,
+  "at": "Lv 12-13",
+  "sabedoria": "Sl 61",
+  "nt": "At 3",
+  "catecismo": "464-469"
+ },
+ {
+  "dia": 60,
+  "at": "Lv 14",
+  "sabedoria": "Sl 62",
+  "nt": "At 4,1-22",
+  "catecismo": "470-475"
+ },
+ {
+  "dia": 61,
+  "at": "Lv 15-16",
+  "sabedoria": "Sl 63",
+  "nt": "At 4,23-37",
+  "catecismo": "476-483"
+ },
+ {
+  "dia": 62,
+  "at": "Lv 17-18",
+  "sabedoria": "Sl 64",
+  "nt": "At 5,1-21a",
+  "catecismo": "484-489"
+ },
+ {
+  "dia": 63,
+  "at": "Lv 19-20",
+  "sabedoria": "Sl 65",
+  "nt": "At 5,21b-42",
+  "catecismo": "490-495"
+ },
+ {
+  "dia": 64,
+  "at": "Lv 21-22",
+  "sabedoria": "Sl 66",
+  "nt": "At 6",
+  "catecismo": "496-501"
+ },
+ {
+  "dia": 65,
+  "at": "Lv 23-24",
+  "sabedoria": "Sl 67",
+  "nt": "At 7,1-30",
+  "catecismo": "502-511"
+ },
+ {
+  "dia": 66,
+  "at": "Lv 25",
+  "sabedoria": "Sl 68",
+  "nt": "At 7,31-60",
+  "catecismo": "512-518"
+ },
+ {
+  "dia": 67,
+  "at": "Lv 26-27",
+  "sabedoria": "Sl 69",
+  "nt": "At 8,1-24",
+  "catecismo": "519-524"
+ },
+ {
+  "dia": 68,
+  "at": "Nm 1-2",
+  "sabedoria": "Sl 70",
+  "nt": "At 8,25-40",
+  "catecismo": "525-530"
+ },
+ {
+  "dia": 69,
+  "at": "Nm 3-4",
+  "sabedoria": "Sl 71",
+  "nt": "At 9,1-22",
+  "catecismo": "531-534"
+ },
+ {
+  "dia": 70,
+  "at": "Nm 5-6",
+  "sabedoria": "Sl 72",
+  "nt": "At 9,23-43",
+  "catecismo": "535-540"
+ },
+ {
+  "dia": 71,
+  "at": "Nm 7",
+  "sabedoria": "Sl 73",
+  "nt": "At 10,1-23",
+  "catecismo": "541-546"
+ },
+ {
+  "dia": 72,
+  "at": "Nm 8-9",
+  "sabedoria": "Sl 74",
+  "nt": "At 10,24-49",
+  "catecismo": "547-553"
+ },
+ {
+  "dia": 73,
+  "at": "Nm 10-11",
+  "sabedoria": "Sl 75",
+  "nt": "At 11",
+  "catecismo": "554-556"
+ },
+ {
+  "dia": 74,
+  "at": "Nm 12-13",
+  "sabedoria": "Sl 76",
+  "nt": "At 12",
+  "catecismo": "557-560"
+ },
+ {
+  "dia": 75,
+  "at": "Nm 14-15",
+  "sabedoria": "Sl 77",
+  "nt": "At 13,1-25",
+  "catecismo": "561-570"
+ },
+ {
+  "dia": 76,
+  "at": "Nm 16-17",
+  "sabedoria": "Sl 78,1-35",
+  "nt": "At 13,26-52",
+  "catecismo": "571-576"
+ },
+ {
+  "dia": 77,
+  "at": "Nm 18-19",
+  "sabedoria": "Sl 78,36-72",
+  "nt": "At 14",
+  "catecismo": "577-582"
+ },
+ {
+  "dia": 78,
+  "at": "Nm 20-21",
+  "sabedoria": "Sl 79",
+  "nt": "At 15,1-21",
+  "catecismo": "583-586"
+ },
+ {
+  "dia": 79,
+  "at": "Nm 22-23",
+  "sabedoria": "Sl 80",
+  "nt": "At 15,22-41",
+  "catecismo": "587-594"
+ },
+ {
+  "dia": 80,
+  "at": "Nm 24-25",
+  "sabedoria": "Sl 81",
+  "nt": "At 16,1-16",
+  "catecismo": "595-598"
+ },
+ {
+  "dia": 81,
+  "at": "Nm 26-27",
+  "sabedoria": "Sl 82",
+  "nt": "At 16,17-40",
+  "catecismo": "599-605"
+ },
+ {
+  "dia": 82,
+  "at": "Nm 28-29",
+  "sabedoria": "Sl 83",
+  "nt": "At 17,1-15",
+  "catecismo": "606-611"
+ },
+ {
+  "dia": 83,
+  "at": "Nm 30-31",
+  "sabedoria": "Sl 84",
+  "nt": "At 17,16-34",
+  "catecismo": "612-617"
+ },
+ {
+  "dia": 84,
+  "at": "Nm 32-33",
+  "sabedoria": "Sl 85",
+  "nt": "At 18",
+  "catecismo": "618-623"
+ },
+ {
+  "dia": 85,
+  "at": "Nm 34-35",
+  "sabedoria": "Sl 86",
+  "nt": "At 19,1-20",
+  "catecismo": "624-630"
+ },
+ {
+  "dia": 86,
+  "at": "Nm 36",
+  "sabedoria": "Sl 87",
+  "nt": "At 19,21-40",
+  "catecismo": "631-637"
+ },
+ {
+  "dia": 87,
+  "at": "Dt 1-2",
+  "sabedoria": "Sl 88",
+  "nt": "At 20,1-16",
+  "catecismo": "638-640"
+ },
+ {
+  "dia": 88,
+  "at": "Dt 3-4,24",
+  "sabedoria": "Sl 89,1-18",
+  "nt": "At 20,17-38",
+  "catecismo": "641-646"
+ },
+ {
+  "dia": 89,
+  "at": "Dt 4,25-5,33",
+  "sabedoria": "Sl 89,19-53",
+  "nt": "At 21,1-16",
+  "catecismo": "647-650"
+ },
+ {
+  "dia": 90,
+  "at": "Dt 6-7",
+  "sabedoria": "Sl 90",
+  "nt": "At 21,17-36",
+  "catecismo": "651-658"
+ },
+ {
+  "dia": 91,
+  "at": "Dt 8-9",
+  "sabedoria": "Sl 91",
+  "nt": "At 21,37-22,16",
+  "catecismo": "659-667"
+ },
+ {
+  "dia": 92,
+  "at": "Dt 10-11",
+  "sabedoria": "Sl 92",
+  "nt": "At 22,17-29",
+  "catecismo": "668-672"
+ },
+ {
+  "dia": 93,
+  "at": "Dt 12-13",
+  "sabedoria": "Sl 93-94",
+  "nt": "At 22,30-23,11",
+  "catecismo": "673-677"
+ },
+ {
+  "dia": 94,
+  "at": "Dt 14-16",
+  "sabedoria": "Sl 95",
+  "nt": "At 23,12-35",
+  "catecismo": "678-682"
+ },
+ {
+  "dia": 95,
+  "at": "Dt 17-18",
+  "sabedoria": "Sl 96",
+  "nt": "At 24",
+  "catecismo": "683-686"
+ },
+ {
+  "dia": 96,
+  "at": "Dt 19-21",
+  "sabedoria": "Sl 97",
+  "nt": "At 25",
+  "catecismo": "687-690"
+ },
+ {
+  "dia": 97,
+  "at": "Dt 22-23",
+  "sabedoria": "Sl 98",
+  "nt": "At 26",
+  "catecismo": "691-693"
+ },
+ {
+  "dia": 98,
+  "at": "Dt 24-26",
+  "sabedoria": "Sl 99",
+  "nt": "At 27,1-26",
+  "catecismo": "694-701"
+ },
+ {
+  "dia": 99,
+  "at": "Dt 27-28,46",
+  "sabedoria": "Sl 100",
+  "nt": "At 27,27-44",
+  "catecismo": "702-708"
+ },
+ {
+  "dia": 100,
+  "at": "Dt 28,47-29,28",
+  "sabedoria": "Sl 101",
+  "nt": "At 28",
+  "catecismo": "709-716"
+ },
+ {
+  "dia": 101,
+  "at": "Dt 30-31",
+  "sabedoria": "Sl 102",
+  "nt": "1Ts 1",
+  "catecismo": "717-720"
+ },
+ {
+  "dia": 102,
+  "at": "Dt 32",
+  "sabedoria": "Sl 103",
+  "nt": "1Ts 2",
+  "catecismo": "721-726"
+ },
+ {
+  "dia": 103,
+  "at": "Dt 33-34",
+  "sabedoria": "Sl 104",
+  "nt": "1Ts 3",
+  "catecismo": "727-730"
+ },
+ {
+  "dia": 104,
+  "at": "Js 1-3",
+  "sabedoria": "Sl 105",
+  "nt": "1Ts 4",
+  "catecismo": "731-736"
+ },
+ {
+  "dia": 105,
+  "at": "Js 4-6",
+  "sabedoria": "Sl 106",
+  "nt": "1Ts 5",
+  "catecismo": "737-747"
+ },
+ {
+  "dia": 106,
+  "at": "Js 7-8",
+  "sabedoria": "Sl 107",
+  "nt": "2Ts 1",
+  "catecismo": "748-752"
+ },
+ {
+  "dia": 107,
+  "at": "Js 9-10",
+  "sabedoria": "Sl 108",
+  "nt": "2Ts 2",
+  "catecismo": "753-757"
+ },
+ {
+  "dia": 108,
+  "at": "Js 11-13",
+  "sabedoria": "Sl 109",
+  "nt": "2Ts 3",
+  "catecismo": "758-762"
+ },
+ {
+  "dia": 109,
+  "at": "Js 14-15",
+  "sabedoria": "Sl 110",
+  "nt": "Gl 1",
+  "catecismo": "763-769"
+ },
+ {
+  "dia": 110,
+  "at": "Js 16-18",
+  "sabedoria": "Sl 111",
+  "nt": "Gl 2",
+  "catecismo": "770-773"
+ },
+ {
+  "dia": 111,
+  "at": "Js 19-20",
+  "sabedoria": "Sl 112",
+  "nt": "Gl 3",
+  "catecismo": "774-780"
+ },
+ {
+  "dia": 112,
+  "at": "Js 21-22",
+  "sabedoria": "Sl 113",
+  "nt": "Gl 4",
+  "catecismo": "781-786"
+ },
+ {
+  "dia": 113,
+  "at": "Js 23-24",
+  "sabedoria": "Sl 114",
+  "nt": "Gl 5",
+  "catecismo": "787-791"
+ },
+ {
+  "dia": 114,
+  "at": "Jz 1-2",
+  "sabedoria": "Sl 115",
+  "nt": "Gl 6",
+  "catecismo": "792-796"
+ },
+ {
+  "dia": 115,
+  "at": "Jz 3-4",
+  "sabedoria": "Sl 116",
+  "nt": "Tg 1",
+  "catecismo": "797-801"
+ },
+ {
+  "dia": 116,
+  "at": "Jz 5-6",
+  "sabedoria": "Sl 117",
+  "nt": "Tg 2",
+  "catecismo": "802-810"
+ },
+ {
+  "dia": 117,
+  "at": "Jz 7-8",
+  "sabedoria": "Sl 118",
+  "nt": "Tg 3",
+  "catecismo": "811-816"
+ },
+ {
+  "dia": 118,
+  "at": "Jz 9",
+  "sabedoria": "Sl 119,1-16",
+  "nt": "Tg 4",
+  "catecismo": "817-819"
+ },
+ {
+  "dia": 119,
+  "at": "Jz 10-11",
+  "sabedoria": "Sl 119,17-32",
+  "nt": "Tg 5",
+  "catecismo": "820-822"
+ },
+ {
+  "dia": 120,
+  "at": "Jz 12-14",
+  "sabedoria": "Sl 119,33-48",
+  "nt": "Mc 1,1-28",
+  "catecismo": "823-829"
+ },
+ {
+  "dia": 121,
+  "at": "Jz 15-16",
+  "sabedoria": "Sl 119,49-64",
+  "nt": "Mc 1,29-45",
+  "catecismo": "830-835"
+ },
+ {
+  "dia": 122,
+  "at": "Jz 17-19",
+  "sabedoria": "Sl 119,65-80",
+  "nt": "Mc 2,1-17",
+  "catecismo": "836-838"
+ },
+ {
+  "dia": 123,
+  "at": "Jz 20-21",
+  "sabedoria": "Sl 119,81-96",
+  "nt": "Mc 2,18-3,6",
+  "catecismo": "839-845"
+ },
+ {
+  "dia": 124,
+  "at": "Rt 1-2",
+  "sabedoria": "Sl 119,97-112",
+  "nt": "Mc 3,7-35",
+  "catecismo": "846-848"
+ },
+ {
+  "dia": 125,
+  "at": "Rt 3-4",
+  "sabedoria": "Sl 119,113-128",
+  "nt": "Mc 4,1-20",
+  "catecismo": "849-856"
+ },
+ {
+  "dia": 126,
+  "at": "1Sm 1-2",
+  "sabedoria": "Sl 119,129-144",
+  "nt": "Mc 4,21-41",
+  "catecismo": "857-862"
+ },
+ {
+  "dia": 127,
+  "at": "1Sm 3-5",
+  "sabedoria": "Sl 119,145-160",
+  "nt": "Mc 5,1-20",
+  "catecismo": "863-870"
+ },
+ {
+  "dia": 128,
+  "at": "1Sm 6-8",
+  "sabedoria": "Sl 119,161-176",
+  "nt": "Mc 5,21-43",
+  "catecismo": "871-873"
+ },
+ {
+  "dia": 129,
+  "at": "1Sm 9-10",
+  "sabedoria": "Sl 120",
+  "nt": "Mc 6,1-29",
+  "catecismo": "874-879"
+ },
+ {
+  "dia": 130,
+  "at": "1Sm 11-13",
+  "sabedoria": "Sl 121",
+  "nt": "Mc 6,30-56",
+  "catecismo": "880-887"
+ },
+ {
+  "dia": 131,
+  "at": "1Sm 14",
+  "sabedoria": "Sl 122",
+  "nt": "Mc 7,1-23",
+  "catecismo": "888-892"
+ },
+ {
+  "dia": 132,
+  "at": "1Sm 15-16",
+  "sabedoria": "Sl 123",
+  "nt": "Mc 7,24-37",
+  "catecismo": "893-896"
+ },
+ {
+  "dia": 133,
+  "at": "1Sm 17",
+  "sabedoria": "Sl 124",
+  "nt": "Mc 8,1-21",
+  "catecismo": "897-900"
+ },
+ {
+  "dia": 134,
+  "at": "1Sm 18-19",
+  "sabedoria": "Sl 125",
+  "nt": "Mc 8,22-38",
+  "catecismo": "901-907"
+ },
+ {
+  "dia": 135,
+  "at": "1Sm 20-21",
+  "sabedoria": "Sl 126",
+  "nt": "Mc 9,1-29",
+  "catecismo": "908-913"
+ },
+ {
+  "dia": 136,
+  "at": "1Sm 22-23",
+  "sabedoria": "Sl 127",
+  "nt": "Mc 9,30-50",
+  "catecismo": "914-919"
+ },
+ {
+  "dia": 137,
+  "at": "1Sm 24-25",
+  "sabedoria": "Sl 128",
+  "nt": "Mc 10,1-31",
+  "catecismo": "920-927"
+ },
+ {
+  "dia": 138,
+  "at": "1Sm 26-28",
+  "sabedoria": "Sl 129",
+  "nt": "Mc 10,32-52",
+  "catecismo": "928-933"
+ },
+ {
+  "dia": 139,
+  "at": "1Sm 29-31",
+  "sabedoria": "Sl 130",
+  "nt": "Mc 11,1-14",
+  "catecismo": "934-945"
+ },
+ {
+  "dia": 140,
+  "at": "2Sm 1-2",
+  "sabedoria": "Sl 131",
+  "nt": "Mc 11,15-33",
+  "catecismo": "946-953"
+ },
+ {
+  "dia": 141,
+  "at": "2Sm 3-4",
+  "sabedoria": "Sl 132",
+  "nt": "Mc 12,1-27",
+  "catecismo": "954-959"
+ },
+ {
+  "dia": 142,
+  "at": "2Sm 5-6",
+  "sabedoria": "Sl 133-134",
+  "nt": "Mc 12,28-44",
+  "catecismo": "960-962"
+ },
+ {
+  "dia": 143,
+  "at": "2Sm 7-9",
+  "sabedoria": "Sl 135",
+  "nt": "Mc 13,1-13",
+  "catecismo": "963-970"
+ },
+ {
+  "dia": 144,
+  "at": "2Sm 10-12",
+  "sabedoria": "Sl 136",
+  "nt": "Mc 13,14-37",
+  "catecismo": "971-975"
+ },
+ {
+  "dia": 145,
+  "at": "2Sm 13-14",
+  "sabedoria": "Sl 137",
+  "nt": "Mc 14,1-21",
+  "catecismo": "976-980"
+ },
+ {
+  "dia": 146,
+  "at": "2Sm 15-16",
+  "sabedoria": "Sl 138",
+  "nt": "Mc 14,22-42",
+  "catecismo": "981-987"
+ },
+ {
+  "dia": 147,
+  "at": "2Sm 17-18",
+  "sabedoria": "Sl 139",
+  "nt": "Mc 14,43-72",
+  "catecismo": "988-991"
+ },
+ {
+  "dia": 148,
+  "at": "2Sm 19",
+  "sabedoria": "Sl 140",
+  "nt": "Mc 15,1-20",
+  "catecismo": "992-996"
+ },
+ {
+  "dia": 149,
+  "at": "2Sm 20-21",
+  "sabedoria": "Sl 141",
+  "nt": "Mc 15,21-39",
+  "catecismo": "997-1004"
+ },
+ {
+  "dia": 150,
+  "at": "2Sm 22-23,7",
+  "sabedoria": "Sl 142",
+  "nt": "Mc 15,40-47",
+  "catecismo": "1005-1009"
+ },
+ {
+  "dia": 151,
+  "at": "2Sm 23,8-24,25",
+  "sabedoria": "Sl 143",
+  "nt": "Mc 16",
+  "catecismo": "1010-1014"
+ },
+ {
+  "dia": 152,
+  "at": "1Rs 1",
+  "sabedoria": "Sl 144",
+  "nt": "1Cor 1",
+  "catecismo": "1015-1019"
+ },
+ {
+  "dia": 153,
+  "at": "1Rs 2-3",
+  "sabedoria": "Sl 145",
+  "nt": "1Cor 2",
+  "catecismo": "1020-1022"
+ },
+ {
+  "dia": 154,
+  "at": "1Rs 4-5",
+  "sabedoria": "Sl 146",
+  "nt": "1Cor 3",
+  "catecismo": "1023-1029"
+ },
+ {
+  "dia": 155,
+  "at": "1Rs 6-7",
+  "sabedoria": "Sl 147",
+  "nt": "1Cor 4",
+  "catecismo": "1030-1037"
+ },
+ {
+  "dia": 156,
+  "at": "1Rs 8",
+  "sabedoria": "Sl 148",
+  "nt": "1Cor 5",
+  "catecismo": "1038-1041"
+ },
+ {
+  "dia": 157,
+  "at": "1Rs 9-10",
+  "sabedoria": "Sl 149",
+  "nt": "1Cor 6",
+  "catecismo": "1042-1050"
+ },
+ {
+  "dia": 158,
+  "at": "1Rs 11-12",
+  "sabedoria": "Sl 150",
+  "nt": "1Cor 7,1-24",
+  "catecismo": "1051-1060"
+ },
+ {
+  "dia": 159,
+  "at": "1Rs 13-14",
+  "sabedoria": "Pr 1,1-19",
+  "nt": "1Cor 7,25-40",
+  "catecismo": "1061-1065"
+ },
+ {
+  "dia": 160,
+  "at": "1Rs 15-16",
+  "sabedoria": "Pr 1,20-33",
+  "nt": "1Cor 8",
+  "catecismo": "1066-1070"
+ },
+ {
+  "dia": 161,
+  "at": "1Rs 17-18",
+  "sabedoria": "Pr 2",
+  "nt": "1Cor 9",
+  "catecismo": "1071-1075"
+ },
+ {
+  "dia": 162,
+  "at": "1Rs 19-20",
+  "sabedoria": "Pr 3,1-18",
+  "nt": "1Cor 10",
+  "catecismo": "1076-1083"
+ },
+ {
+  "dia": 163,
+  "at": "1Rs 21-22",
+  "sabedoria": "Pr 3,19-34",
+  "nt": "1Cor 11",
+  "catecismo": "1084-1090"
+ },
+ {
+  "dia": 164,
+  "at": "2Rs 1-3",
+  "sabedoria": "Pr 4,1-18",
+  "nt": "1Cor 12",
+  "catecismo": "1091-1098"
+ },
+ {
+  "dia": 165,
+  "at": "2Rs 4-5",
+  "sabedoria": "Pr 4,20-5,6",
+  "nt": "1Cor 13",
+  "catecismo": "1099-1107"
+ },
+ {
+  "dia": 166,
+  "at": "2Rs 6-7",
+  "sabedoria": "Pr 5,7-23",
+  "nt": "1Cor 14",
+  "catecismo": "1108-1112"
+ },
+ {
+  "dia": 167,
+  "at": "2Rs 8-9",
+  "sabedoria": "Pr 6,1-19",
+  "nt": "1Cor 15,1-34",
+  "catecismo": "1113-1121"
+ },
+ {
+  "dia": 168,
+  "at": "2Rs 10-11",
+  "sabedoria": "Pr 6,20-35",
+  "nt": "1Cor 15,35-58",
+  "catecismo": "1122-1129"
+ },
+ {
+  "dia": 169,
+  "at": "2Rs 12-13",
+  "sabedoria": "Pr 7",
+  "nt": "1Cor 16",
+  "catecismo": "1130-1134"
+ },
+ {
+  "dia": 170,
+  "at": "2Rs 14-15",
+  "sabedoria": "Pr 8,1-21",
+  "nt": "2Cor 1",
+  "catecismo": "1135-1139"
+ },
+ {
+  "dia": 171,
+  "at": "2Rs 16-17",
+  "sabedoria": "Pr 8,22-36",
+  "nt": "2Cor 2",
+  "catecismo": "1140-1144"
+ },
+ {
+  "dia": 172,
+  "at": "2Rs 18-19",
+  "sabedoria": "Pr 9",
+  "nt": "2Cor 3",
+  "catecismo": "1145-1152"
+ },
+ {
+  "dia": 173,
+  "at": "2Rs 20-22",
+  "sabedoria": "Pr 10,1-16",
+  "nt": "2Cor 4",
+  "catecismo": "1153-1158"
+ },
+ {
+  "dia": 174,
+  "at": "2Rs 23",
+  "sabedoria": "Pr 10,17-32",
+  "nt": "2Cor 5",
+  "catecismo": "1159-1162"
+ },
+ {
+  "dia": 175,
+  "at": "2Rs 24-25",
+  "sabedoria": "Pr 11,1-15",
+  "nt": "2Cor 6",
+  "catecismo": "1163-1167"
+ },
+ {
+  "dia": 176,
+  "at": "1Cr 1-2",
+  "sabedoria": "Pr 11,16-31",
+  "nt": "2Cor 7",
+  "catecismo": "1168-1173"
+ },
+ {
+  "dia": 177,
+  "at": "1Cr 3-5",
+  "sabedoria": "Pr 12,1-14",
+  "nt": "2Cor 8",
+  "catecismo": "1174-1178"
+ },
+ {
+  "dia": 178,
+  "at": "1Cr 6-7",
+  "sabedoria": "Pr 12,15-28",
+  "nt": "2Cor 9",
+  "catecismo": "1179-1186"
+ },
+ {
+  "dia": 179,
+  "at": "1Cr 8-10",
+  "sabedoria": "Pr 13,1-12",
+  "nt": "2Cor 10",
+  "catecismo": "1187-1199"
+ },
+ {
+  "dia": 180,
+  "at": "1Cr 11-12",
+  "sabedoria": "Pr 13,13-25",
+  "nt": "2Cor 11",
+  "catecismo": "1200-1209"
+ },
+ {
+  "dia": 181,
+  "at": "1Cr 13-15",
+  "sabedoria": "Pr 14,1-17",
+  "nt": "2Cor 12",
+  "catecismo": "1210-1216"
+ },
+ {
+  "dia": 182,
+  "at": "1Cr 16-17",
+  "sabedoria": "Pr 14,18-35",
+  "nt": "2Cor 13",
+  "catecismo": "1217-1225"
+ },
+ {
+  "dia": 183,
+  "at": "1Cr 18-21",
+  "sabedoria": "Pr 15,1-17",
+  "nt": "Rm 1",
+  "catecismo": "1226-1233"
+ },
+ {
+  "dia": 184,
+  "at": "1Cr 22-24",
+  "sabedoria": "Pr 15,18-33",
+  "nt": "Rm 2",
+  "catecismo": "1234-1245"
+ },
+ {
+  "dia": 185,
+  "at": "1Cr 25-27",
+  "sabedoria": "Pr 16,1-16",
+  "nt": "Rm 3",
+  "catecismo": "1246-1256"
+ },
+ {
+  "dia": 186,
+  "at": "1Cr 28-29",
+  "sabedoria": "Pr 16,17-33",
+  "nt": "Rm 4",
+  "catecismo": "1257-1266"
+ },
+ {
+  "dia": 187,
+  "at": "2Cr 1-3",
+  "sabedoria": "Pr 17,1-15",
+  "nt": "Rm 5",
+  "catecismo": "1267-1274"
+ },
+ {
+  "dia": 188,
+  "at": "2Cr 4-6",
+  "sabedoria": "Pr 17,16-28",
+  "nt": "Rm 6",
+  "catecismo": "1275-1284"
+ },
+ {
+  "dia": 189,
+  "at": "2Cr 7-9",
+  "sabedoria": "Pr 18,1-12",
+  "nt": "Rm 7",
+  "catecismo": "1285-1292"
+ },
+ {
+  "dia": 190,
+  "at": "2Cr 10-12",
+  "sabedoria": "Pr 18,13-24",
+  "nt": "Rm 8",
+  "catecismo": "1293-1301"
+ },
+ {
+  "dia": 191,
+  "at": "2Cr 13-15",
+  "sabedoria": "Pr 19,1-14",
+  "nt": "Rm 9",
+  "catecismo": "1302-1311"
+ },
+ {
+  "dia": 192,
+  "at": "2Cr 16-18",
+  "sabedoria": "Pr 19,15-29",
+  "nt": "Rm 10",
+  "catecismo": "1312-1321"
+ },
+ {
+  "dia": 193,
+  "at": "2Cr 19-21",
+  "sabedoria": "Pr 20,1-15",
+  "nt": "Rm 11",
+  "catecismo": "1322-1332"
+ },
+ {
+  "dia": 194,
+  "at": "2Cr 22-24",
+  "sabedoria": "Pr 20,16-30",
+  "nt": "Rm 12",
+  "catecismo": "1333-1340"
+ },
+ {
+  "dia": 195,
+  "at": "2Cr 25-27",
+  "sabedoria": "Pr 21,1-15",
+  "nt": "Rm 13",
+  "catecismo": "1341-1347"
+ },
+ {
+  "dia": 196,
+  "at": "2Cr 28-29",
+  "sabedoria": "Pr 21,16-31",
+  "nt": "Rm 14",
+  "catecismo": "1348-1355"
+ },
+ {
+  "dia": 197,
+  "at": "2Cr 30-31",
+  "sabedoria": "Pr 22,1-16",
+  "nt": "Rm 15",
+  "catecismo": "1356-1361"
+ },
+ {
+  "dia": 198,
+  "at": "2Cr 32-33",
+  "sabedoria": "Pr 22,17-29",
+  "nt": "Rm 16",
+  "catecismo": "1362-1372"
+ },
+ {
+  "dia": 199,
+  "at": "2Cr 34-35",
+  "sabedoria": "Pr 23,1-21",
+  "nt": "Ef 1",
+  "catecismo": "1373-1381"
+ },
+ {
+  "dia": 200,
+  "at": "2Cr 36",
+  "sabedoria": "Pr 23,22-35",
+  "nt": "Ef 2",
+  "catecismo": "1382-1390"
+ },
+ {
+  "dia": 201,
+  "at": "Esd 1-3",
+  "sabedoria": "Pr 24,1-16",
+  "nt": "Ef 3",
+  "catecismo": "1391-1401"
+ },
+ {
+  "dia": 202,
+  "at": "Esd 4-6",
+  "sabedoria": "Pr 24,17-34",
+  "nt": "Ef 4",
+  "catecismo": "1402-1405"
+ },
+ {
+  "dia": 203,
+  "at": "Esd 7-8",
+  "sabedoria": "Pr 25,1-14",
+  "nt": "Ef 5",
+  "catecismo": "1406-1419"
+ },
+ {
+  "dia": 204,
+  "at": "Esd 9-10",
+  "sabedoria": "Pr 25,15-28",
+  "nt": "Ef 6",
+  "catecismo": "1420-1426"
+ },
+ {
+  "dia": 205,
+  "at": "Ne 1-3",
+  "sabedoria": "Pr 26,1-14",
+  "nt": "Cl 1",
+  "catecismo": "1427-1433"
+ },
+ {
+  "dia": 206,
+  "at": "Ne 4-6",
+  "sabedoria": "Pr 26,15-28",
+  "nt": "Cl 2",
+  "catecismo": "1434-1442"
+ },
+ {
+  "dia": 207,
+  "at": "Ne 7-8",
+  "sabedoria": "Pr 27,1-14",
+  "nt": "Cl 3",
+  "catecismo": "1443-1449"
+ },
+ {
+  "dia": 208,
+  "at": "Ne 9-10",
+  "sabedoria": "Pr 27,15-27",
+  "nt": "Cl 4",
+  "catecismo": "1450-1460"
+ },
+ {
+  "dia": 209,
+  "at": "Ne 11-13",
+  "sabedoria": "Pr 28,1-14",
+  "nt": "Fl 1",
+  "catecismo": "1461-1470"
+ },
+ {
+  "dia": 210,
+  "at": "Tb 1-3",
+  "sabedoria": "Pr 28,15-28",
+  "nt": "Fl 2",
+  "catecismo": "1471-1479"
+ },
+ {
+  "dia": 211,
+  "at": "Tb 4-6",
+  "sabedoria": "Pr 29,1-13",
+  "nt": "Fl 3",
+  "catecismo": "1480-1484"
+ },
+ {
+  "dia": 212,
+  "at": "Tb 7-11",
+  "sabedoria": "Pr 29,14-27",
+  "nt": "Fl 4",
+  "catecismo": "1485-1498"
+ },
+ {
+  "dia": 213,
+  "at": "Tb 12-14",
+  "sabedoria": "Pr 30,1-17",
+  "nt": "Fm",
+  "catecismo": "1499-1505"
+ },
+ {
+  "dia": 214,
+  "at": "Jt 1-3",
+  "sabedoria": "Pr 30,18-33",
+  "nt": "Lc 1,1-25",
+  "catecismo": "1506-1513"
+ },
+ {
+  "dia": 215,
+  "at": "Jt 4-6",
+  "sabedoria": "Pr 31,1-15",
+  "nt": "Lc 1,26-56",
+  "catecismo": "1514-1519"
+ },
+ {
+  "dia": 216,
+  "at": "Jt 7-8",
+  "sabedoria": "Pr 31,16-31",
+  "nt": "Lc 1,57-80",
+  "catecismo": "1520-1525"
+ },
+ {
+  "dia": 217,
+  "at": "Jt 9-11",
+  "sabedoria": "Ecl 1",
+  "nt": "Lc 2,1-35",
+  "catecismo": "1526-1532"
+ },
+ {
+  "dia": 218,
+  "at": "Jt 12-14",
+  "sabedoria": "Ecl 2",
+  "nt": "Lc 2,36-52",
+  "catecismo": "1533-1538"
+ },
+ {
+  "dia": 219,
+  "at": "Jt 15-16",
+  "sabedoria": "Ecl 3",
+  "nt": "Lc 3,1-14",
+  "catecismo": "1539-1547"
+ },
+ {
+  "dia": 220,
+  "at": "Est A (introdução) 1-2",
+  "sabedoria": "Ecl 4",
+  "nt": "Lc 3,15-38",
+  "catecismo": "1548-1553"
+ },
+ {
+  "dia": 221,
+  "at": "Est 3-4",
+  "sabedoria": "Ecl 5",
+  "nt": "Lc 4,1-30",
+  "catecismo": "1554-1561"
+ },
+ {
+  "dia": 222,
+  "at": "Est 5-8",
+  "sabedoria": "Ecl 6",
+  "nt": "Lc 4,31-44",
+  "catecismo": "1562-1571"
+ },
+ {
+  "dia": 223,
+  "at": "Est 9-10",
+  "sabedoria": "Ecl 7",
+  "nt": "Lc 5,1-26",
+  "catecismo": "1572-1580"
+ },
+ {
+  "dia": 224,
+  "at": "1Mc 1",
+  "sabedoria": "Ecl 8",
+  "nt": "Lc 5,27-39",
+  "catecismo": "1581-1589"
+ },
+ {
+  "dia": 225,
+  "at": "1Mc 2",
+  "sabedoria": "Ecl 9",
+  "nt": "Lc 6,1-31",
+  "catecismo": "1590-1600"
+ },
+ {
+  "dia": 226,
+  "at": "1Mc 3",
+  "sabedoria": "Ecl 10",
+  "nt": "Lc 6,32-49",
+  "catecismo": "1601-1608"
+ },
+ {
+  "dia": 227,
+  "at": "1Mc 4",
+  "sabedoria": "Ecl 11",
+  "nt": "Lc 7,1-23",
+  "catecismo": "1609-1620"
+ },
+ {
+  "dia": 228,
+  "at": "1Mc 5",
+  "sabedoria": "Ecl 12",
+  "nt": "Lc 7,24-50",
+  "catecismo": "1621-1632"
+ },
+ {
+  "dia": 229,
+  "at": "1Mc 6",
+  "sabedoria": "Ct 1",
+  "nt": "Lc 8,1-25",
+  "catecismo": "1633-1637"
+ },
+ {
+  "dia": 230,
+  "at": "1Mc 7-8",
+  "sabedoria": "Ct 2",
+  "nt": "Lc 8,26-56",
+  "catecismo": "1638-1645"
+ },
+ {
+  "dia": 231,
+  "at": "1Mc 9",
+  "sabedoria": "Ct 3",
+  "nt": "Lc 9,1-26",
+  "catecismo": "1646-1654"
+ },
+ {
+  "dia": 232,
+  "at": "1Mc 10",
+  "sabedoria": "Ct 4",
+  "nt": "Lc 9,27-45",
+  "catecismo": "1655-1658"
+ },
+ {
+  "dia": 233,
+  "at": "1Mc 11",
+  "sabedoria": "Ct 5",
+  "nt": "Lc 9,46-62",
+  "catecismo": "1659-1666"
+ },
+ {
+  "dia": 234,
+  "at": "1Mc 12",
+  "sabedoria": "Ct 6",
+  "nt": "Lc 10,1-24",
+  "catecismo": "1667-1673"
+ },
+ {
+  "dia": 235,
+  "at": "1Mc 13",
+  "sabedoria": "Ct 7",
+  "nt": "Lc 10,25-42",
+  "catecismo": "1674-1679"
+ },
+ {
+  "dia": 236,
+  "at": "1Mc 14",
+  "sabedoria": "Ct 8",
+  "nt": "Lc 11,1-26",
+  "catecismo": "1680-1690"
+ },
+ {
+  "dia": 237,
+  "at": "1Mc 15-16",
+  "sabedoria": "Sb 1",
+  "nt": "Lc 11,27-54",
+  "catecismo": "1691-1698"
+ },
+ {
+  "dia": 238,
+  "at": "2Mc 1-2",
+  "sabedoria": "Sb 2,1-11",
+  "nt": "Lc 12,1-31",
+  "catecismo": "1699-1715"
+ },
+ {
+  "dia": 239,
+  "at": "2Mc 3-4",
+  "sabedoria": "Sb 2,12-24",
+  "nt": "Lc 12,32-59",
+  "catecismo": "1716-1719"
+ },
+ {
+  "dia": 240,
+  "at": "2Mc 5-6",
+  "sabedoria": "Sb 3,1-9",
+  "nt": "Lc 13",
+  "catecismo": "1720-1729"
+ },
+ {
+  "dia": 241,
+  "at": "2Mc 7-8",
+  "sabedoria": "Sb 3,10-19",
+  "nt": "Lc 14",
+  "catecismo": "1730-1738"
+ },
+ {
+  "dia": 242,
+  "at": "2Mc 9-10",
+  "sabedoria": "Sb 4,1-15",
+  "nt": "Lc 15",
+  "catecismo": "1739-1748"
+ },
+ {
+  "dia": 243,
+  "at": "2Mc 11-12",
+  "sabedoria": "Sb 4,16-19",
+  "nt": "Lc 16",
+  "catecismo": "1749-1761"
+ },
+ {
+  "dia": 244,
+  "at": "2Mc 13-14",
+  "sabedoria": "Sb 4,20-5,16",
+  "nt": "Lc 17",
+  "catecismo": "1762-1775"
+ },
+ {
+  "dia": 245,
+  "at": "2Mc 15",
+  "sabedoria": "Sb 5,17-23",
+  "nt": "Lc 18,1-17",
+  "catecismo": "1776-1782"
+ },
+ {
+  "dia": 246,
+  "at": "Jó 1-3",
+  "sabedoria": "Sb 6,1-11",
+  "nt": "Lc 18,18-43",
+  "catecismo": "1783-1802"
+ },
+ {
+  "dia": 247,
+  "at": "Jó 4-7",
+  "sabedoria": "Sb 6,12-25",
+  "nt": "Lc 19,1-27",
+  "catecismo": "1803-1811"
+ },
+ {
+  "dia": 248,
+  "at": "Jó 8-10",
+  "sabedoria": "Sb 7,1-14",
+  "nt": "Lc 19,28-48",
+  "catecismo": "1812-1821"
+ },
+ {
+  "dia": 249,
+  "at": "Jó 11-14",
+  "sabedoria": "Sb 7,15-30",
+  "nt": "Lc 20,1-26",
+  "catecismo": "1822-1829"
+ },
+ {
+  "dia": 250,
+  "at": "Jó 15-17",
+  "sabedoria": "Sb 8,1-10",
+  "nt": "Lc 20,27-47",
+  "catecismo": "1830-1845"
+ },
+ {
+  "dia": 251,
+  "at": "Jó 18-20",
+  "sabedoria": "Sb 8,11-21",
+  "nt": "Lc 21",
+  "catecismo": "1846-1851"
+ },
+ {
+  "dia": 252,
+  "at": "Jó 21-24",
+  "sabedoria": "Sb 9",
+  "nt": "Lc 22,1-23",
+  "catecismo": "1852-1864"
+ },
+ {
+  "dia": 253,
+  "at": "Jó 25-28",
+  "sabedoria": "Sb 10,1-12",
+  "nt": "Lc 22,24-46",
+  "catecismo": "1865-1876"
+ },
+ {
+  "dia": 254,
+  "at": "Jó 29-31",
+  "sabedoria": "Sb 10,13-21",
+  "nt": "Lc 22,47-71",
+  "catecismo": "1877-1885"
+ },
+ {
+  "dia": 255,
+  "at": "Jó 32-34",
+  "sabedoria": "Sb 11,1-14",
+  "nt": "Lc 23,1-25",
+  "catecismo": "1886-1896"
+ },
+ {
+  "dia": 256,
+  "at": "Jó 35-37",
+  "sabedoria": "Sb 11,15-26",
+  "nt": "Lc 23,26-56",
+  "catecismo": "1897-1904"
+ },
+ {
+  "dia": 257,
+  "at": "Jó 38-39",
+  "sabedoria": "Sb 12,1-11",
+  "nt": "Lc 24,1-27",
+  "catecismo": "1905-1912"
+ },
+ {
+  "dia": 258,
+  "at": "Jó 40-42",
+  "sabedoria": "Sb 12,12-27",
+  "nt": "Lc 24,28-53",
+  "catecismo": "1913-1927"
+ },
+ {
+  "dia": 259,
+  "at": "Is 1-2",
+  "sabedoria": "Sb 13,1-9",
+  "nt": "1Tm 1",
+  "catecismo": "1928-1933"
+ },
+ {
+  "dia": 260,
+  "at": "Is 3-5",
+  "sabedoria": "Sb 13,10-19",
+  "nt": "1Tm 2",
+  "catecismo": "1934-1938"
+ },
+ {
+  "dia": 261,
+  "at": "Is 6-8",
+  "sabedoria": "Sb 14,1-15",
+  "nt": "1Tm 3",
+  "catecismo": "1939-1948"
+ },
+ {
+  "dia": 262,
+  "at": "Is 9-10",
+  "sabedoria": "Sb 14,16-31",
+  "nt": "1Tm 4",
+  "catecismo": "1949-1953"
+ },
+ {
+  "dia": 263,
+  "at": "Is 11-13",
+  "sabedoria": "Sb 15,1-17",
+  "nt": "1Tm 5",
+  "catecismo": "1954-1960"
+ },
+ {
+  "dia": 264,
+  "at": "Is 14-16",
+  "sabedoria": "Sb 15,18-16,14",
+  "nt": "1Tm 6",
+  "catecismo": "1961-1964"
+ },
+ {
+  "dia": 265,
+  "at": "Is 17-19",
+  "sabedoria": "Sb 16,15-29",
+  "nt": "Tt",
+  "catecismo": "1965-1974"
+ },
+ {
+  "dia": 266,
+  "at": "Is 20-22",
+  "sabedoria": "Sb 17,1-10",
+  "nt": "1Pd 1",
+  "catecismo": "1975-1986"
+ },
+ {
+  "dia": 267,
+  "at": "Is 23-24",
+  "sabedoria": "Sb 17,11-21",
+  "nt": "1Pd 2",
+  "catecismo": "1987-1995"
+ },
+ {
+  "dia": 268,
+  "at": "Is 25-27",
+  "sabedoria": "Sb 18,1-9",
+  "nt": "1Pd 3",
+  "catecismo": "1996-2005"
+ },
+ {
+  "dia": 269,
+  "at": "Is 28-29",
+  "sabedoria": "Sb 18,10-25",
+  "nt": "1Pd 4",
+  "catecismo": "2006-2011"
+ },
+ {
+  "dia": 270,
+  "at": "Is 30-31",
+  "sabedoria": "Sb 19,1-12",
+  "nt": "1Pd 5",
+  "catecismo": "2012-2016"
+ },
+ {
+  "dia": 271,
+  "at": "Is 32-33",
+  "sabedoria": "Sb 19,13-22",
+  "nt": "2Pd 1",
+  "catecismo": "2017-2029"
+ },
+ {
+  "dia": 272,
+  "at": "Is 34-36",
+  "sabedoria": "Eclo Prólogo",
+  "nt": "2Pd 2",
+  "catecismo": "2030-2040"
+ },
+ {
+  "dia": 273,
+  "at": "Is 37-38",
+  "sabedoria": "Eclo 1,1-15",
+  "nt": "2Pd 3",
+  "catecismo": "2041-2051"
+ },
+ {
+  "dia": 274,
+  "at": "Is 39-40",
+  "sabedoria": "Eclo 1,16-29",
+  "nt": "Hb 1",
+  "catecismo": "2052-2055"
+ },
+ {
+  "dia": 275,
+  "at": "Is 41-42",
+  "sabedoria": "Eclo 2,1-11",
+  "nt": "Hb 2",
+  "catecismo": "2056-2063"
+ },
+ {
+  "dia": 276,
+  "at": "Is 43-44",
+  "sabedoria": "Eclo 2,12-18",
+  "nt": "Hb 3",
+  "catecismo": "2064-2074"
+ },
+ {
+  "dia": 277,
+  "at": "Is 45-46",
+  "sabedoria": "Eclo 3,1-16",
+  "nt": "Hb 4",
+  "catecismo": "2075-2082"
+ },
+ {
+  "dia": 278,
+  "at": "Is 47-48",
+  "sabedoria": "Eclo 3,17-30",
+  "nt": "Hb 5",
+  "catecismo": "2083-2089"
+ },
+ {
+  "dia": 279,
+  "at": "Is 49-50",
+  "sabedoria": "Eclo 4,1-19",
+  "nt": "Hb 6",
+  "catecismo": "2090-2094"
+ },
+ {
+  "dia": 280,
+  "at": "Is 51-52",
+  "sabedoria": "Eclo 4,20-31",
+  "nt": "Hb 7",
+  "catecismo": "2095-2100"
+ },
+ {
+  "dia": 281,
+  "at": "Is 53-55",
+  "sabedoria": "Eclo 5",
+  "nt": "Hb 8",
+  "catecismo": "2101-2109"
+ },
+ {
+  "dia": 282,
+  "at": "Is 56-57",
+  "sabedoria": "Eclo 6,1-22",
+  "nt": "Hb 9",
+  "catecismo": "2110-2117"
+ },
+ {
+  "dia": 283,
+  "at": "Is 58-59",
+  "sabedoria": "Eclo 6,23-37",
+  "nt": "Hb 10",
+  "catecismo": "2118-2128"
+ },
+ {
+  "dia": 284,
+  "at": "Is 60-61",
+  "sabedoria": "Eclo 7,1-17",
+  "nt": "Hb 11",
+  "catecismo": "2129-2141"
+ },
+ {
+  "dia": 285,
+  "at": "Is 62-64",
+  "sabedoria": "Eclo 7,18-36",
+  "nt": "Hb 12",
+  "catecismo": "2142-2149"
+ },
+ {
+  "dia": 286,
+  "at": "Is 65-66",
+  "sabedoria": "Eclo 8,1-9",
+  "nt": "Hb 13",
+  "catecismo": "2150-2159"
+ },
+ {
+  "dia": 287,
+  "at": "Jr 1-2",
+  "sabedoria": "Eclo 8,10-19",
+  "nt": "2Tm 1",
+  "catecismo": "2160-2167"
+ },
+ {
+  "dia": 288,
+  "at": "Jr 3-4",
+  "sabedoria": "Eclo 9",
+  "nt": "2Tm 2",
+  "catecismo": "2168-2179"
+ },
+ {
+  "dia": 289,
+  "at": "Jr 5-6",
+  "sabedoria": "Eclo 10,1-18",
+  "nt": "2Tm 3",
+  "catecismo": "2180-2183"
+ },
+ {
+  "dia": 290,
+  "at": "Jr 7-8",
+  "sabedoria": "Eclo 10,19-30",
+  "nt": "2Tm 4",
+  "catecismo": "2184-2188"
+ },
+ {
+  "dia": 291,
+  "at": "Jr 9-10",
+  "sabedoria": "Eclo 11,1-17",
+  "nt": "Jd",
+  "catecismo": "2189-2195"
+ },
+ {
+  "dia": 292,
+  "at": "Jr 11-12",
+  "sabedoria": "Eclo 11,18-34",
+  "nt": "Jo 1,1-23",
+  "catecismo": "2196-2200"
+ },
+ {
+  "dia": 293,
+  "at": "Jr 13-14",
+  "sabedoria": "Eclo 12",
+  "nt": "Jo 1,24-51",
+  "catecismo": "2201-2213"
+ },
+ {
+  "dia": 294,
+  "at": "Jr 15-16",
+  "sabedoria": "Eclo 13,1-13",
+  "nt": "Jo 2",
+  "catecismo": "2214-2220"
+ },
+ {
+  "dia": 295,
+  "at": "Jr 17-18",
+  "sabedoria": "Eclo 13,14-27",
+  "nt": "Jo 3,1-21",
+  "catecismo": "2221-2231"
+ },
+ {
+  "dia": 296,
+  "at": "Jr 19-21",
+  "sabedoria": "Eclo 14,1-14",
+  "nt": "Jo 3,22-36",
+  "catecismo": "2232-2243"
+ },
+ {
+  "dia": 297,
+  "at": "Jr 22-23,8",
+  "sabedoria": "Eclo 14,15-27",
+  "nt": "Jo 4,1-26",
+  "catecismo": "2244-2257"
+ },
+ {
+  "dia": 298,
+  "at": "Jr 23,9-24",
+  "sabedoria": "Eclo 15",
+  "nt": "Jo 4,27-54",
+  "catecismo": "2258-2267"
+ },
+ {
+  "dia": 299,
+  "at": "Jr 25-26",
+  "sabedoria": "Eclo 16,1-14",
+  "nt": "Jo 5,1-24",
+  "catecismo": "2268-2275"
+ },
+ {
+  "dia": 300,
+  "at": "Jr 27-29",
+  "sabedoria": "Eclo 16,15-28",
+  "nt": "Jo 5,25-47",
+  "catecismo": "2276-2283"
+ },
+ {
+  "dia": 301,
+  "at": "Jr 30-31,22",
+  "sabedoria": "Eclo 17,1-14",
+  "nt": "Jo 6,1-21",
+  "catecismo": "2284-2291"
+ },
+ {
+  "dia": 302,
+  "at": "Jr 31,23-32,44",
+  "sabedoria": "Eclo 17,15-27",
+  "nt": "Jo 6,22-40",
+  "catecismo": "2292-2301"
+ },
+ {
+  "dia": 303,
+  "at": "Jr 33-34",
+  "sabedoria": "Eclo 18,1-14",
+  "nt": "Jo 6,41-71",
+  "catecismo": "2302-2317"
+ },
+ {
+  "dia": 304,
+  "at": "Jr 35-36",
+  "sabedoria": "Eclo 18,15-33",
+  "nt": "Jo 7,1-24",
+  "catecismo": "2318-2330"
+ },
+ {
+  "dia": 305,
+  "at": "Jr 37-39",
+  "sabedoria": "Eclo 19,1-17",
+  "nt": "Jo 7,25-53",
+  "catecismo": "2331-2345"
+ },
+ {
+  "dia": 306,
+  "at": "Jr 40-42",
+  "sabedoria": "Eclo 19,18-26",
+  "nt": "Jo 8,1-30",
+  "catecismo": "2346-2359"
+ },
+ {
+  "dia": 307,
+  "at": "Jr 43-45",
+  "sabedoria": "Eclo 20,1-17",
+  "nt": "Jo 8,31-59",
+  "catecismo": "2360-2365"
+ },
+ {
+  "dia": 308,
+  "at": "Jr 46-47",
+  "sabedoria": "Eclo 20,18-30",
+  "nt": "Jo 9,1-23",
+  "catecismo": "2366-2379"
+ },
+ {
+  "dia": 309,
+  "at": "Jr 48",
+  "sabedoria": "Eclo 21,1-14",
+  "nt": "Jo 9,24-41",
+  "catecismo": "2380-2386"
+ },
+ {
+  "dia": 310,
+  "at": "Jr 49",
+  "sabedoria": "Eclo 21,15-28",
+  "nt": "Jo 10,1-21",
+  "catecismo": "2387-2400"
+ },
+ {
+  "dia": 311,
+  "at": "Jr 50",
+  "sabedoria": "Eclo 22,1-15",
+  "nt": "Jo 10,22-42",
+  "catecismo": "2401-2406"
+ },
+ {
+  "dia": 312,
+  "at": "Jr 51",
+  "sabedoria": "Eclo 22,16-27",
+  "nt": "Jo 11,1-27",
+  "catecismo": "2407-2418"
+ },
+ {
+  "dia": 313,
+  "at": "Jr 52",
+  "sabedoria": "Eclo 23,1-15",
+  "nt": "Jo 11,28-57",
+  "catecismo": "2419-2425"
+ },
+ {
+  "dia": 314,
+  "at": "Lm 1",
+  "sabedoria": "Eclo 23,16-27",
+  "nt": "Jo 12,1-26",
+  "catecismo": "2426-2436"
+ },
+ {
+  "dia": 315,
+  "at": "Lm 2",
+  "sabedoria": "Eclo 24,1-17",
+  "nt": "Jo 12,27-50",
+  "catecismo": "2437-2442"
+ },
+ {
+  "dia": 316,
+  "at": "Lm 3",
+  "sabedoria": "Eclo 24,18-31",
+  "nt": "Jo 13",
+  "catecismo": "2443-2449"
+ },
+ {
+  "dia": 317,
+  "at": "Lm 4-5",
+  "sabedoria": "Eclo 25,1-11",
+  "nt": "Jo 14",
+  "catecismo": "2450-2463"
+ },
+ {
+  "dia": 318,
+  "at": "Br 1-2",
+  "sabedoria": "Eclo 25,12-25",
+  "nt": "Jo 15",
+  "catecismo": "2464-2470"
+ },
+ {
+  "dia": 319,
+  "at": "Br 3-4",
+  "sabedoria": "Eclo 26",
+  "nt": "Jo 16",
+  "catecismo": "2471-2474"
+ },
+ {
+  "dia": 320,
+  "at": "Br 5-6",
+  "sabedoria": "Eclo 27,1-15",
+  "nt": "Jo 17",
+  "catecismo": "2475-2487"
+ },
+ {
+  "dia": 321,
+  "at": "Ez 1-3",
+  "sabedoria": "Eclo 27,16-30",
+  "nt": "Jo 18",
+  "catecismo": "2488-2499"
+ },
+ {
+  "dia": 322,
+  "at": "Ez 4-7",
+  "sabedoria": "Eclo 28,1-12",
+  "nt": "Jo 19,1-22",
+  "catecismo": "2500-2503"
+ },
+ {
+  "dia": 323,
+  "at": "Ez 8-10",
+  "sabedoria": "Eclo 28,13-26",
+  "nt": "Jo 19,23-42",
+  "catecismo": "2504-2513"
+ },
+ {
+  "dia": 324,
+  "at": "Ez 11-13",
+  "sabedoria": "Eclo 29,1-13",
+  "nt": "Jo 20",
+  "catecismo": "2514-2519"
+ },
+ {
+  "dia": 325,
+  "at": "Ez 14-16",
+  "sabedoria": "Eclo 29,14-28",
+  "nt": "Jo 21",
+  "catecismo": "2520-2533"
+ },
+ {
+  "dia": 326,
+  "at": "Ez 17-18",
+  "sabedoria": "Eclo 30,1-13",
+  "nt": "1Jo 1",
+  "catecismo": "2534-2540"
+ },
+ {
+  "dia": 327,
+  "at": "Ez 19-20",
+  "sabedoria": "Eclo 30,14-25",
+  "nt": "1Jo 2",
+  "catecismo": "2541-2547"
+ },
+ {
+  "dia": 328,
+  "at": "Ez 21-22",
+  "sabedoria": "Eclo 31,1-15",
+  "nt": "1Jo 3",
+  "catecismo": "2548-2557"
+ },
+ {
+  "dia": 329,
+  "at": "Ez 23-24",
+  "sabedoria": "Eclo 31,16-31",
+  "nt": "1Jo 4",
+  "catecismo": "2558-2565"
+ },
+ {
+  "dia": 330,
+  "at": "Ez 25-27,11",
+  "sabedoria": "Eclo 32,1-13",
+  "nt": "1Jo 5",
+  "catecismo": "2566-2573"
+ },
+ {
+  "dia": 331,
+  "at": "Ez 27,12-28,26",
+  "sabedoria": "Eclo 32,14-24",
+  "nt": "2Jo",
+  "catecismo": "2574-2580"
+ },
+ {
+  "dia": 332,
+  "at": "Ez 29-30",
+  "sabedoria": "Eclo 33,1-15",
+  "nt": "3Jo",
+  "catecismo": "2581-2589"
+ },
+ {
+  "dia": 333,
+  "at": "Ez 31-32",
+  "sabedoria": "Eclo 33,16-33",
+  "nt": "Ap 1",
+  "catecismo": "2590-2597"
+ },
+ {
+  "dia": 334,
+  "at": "Ez 33-34",
+  "sabedoria": "Eclo 34,1-12",
+  "nt": "Ap 2",
+  "catecismo": "2598-2606"
+ },
+ {
+  "dia": 335,
+  "at": "Ez 35-37",
+  "sabedoria": "Eclo 34,13-26",
+  "nt": "Ap 3",
+  "catecismo": "2607-2616"
+ },
+ {
+  "dia": 336,
+  "at": "Ez 38-39",
+  "sabedoria": "Eclo 35",
+  "nt": "Ap 4",
+  "catecismo": "2617-2622"
+ },
+ {
+  "dia": 337,
+  "at": "Ez 40-41",
+  "sabedoria": "Eclo 36,1-14",
+  "nt": "Ap 5",
+  "catecismo": "2623-2636"
+ },
+ {
+  "dia": 338,
+  "at": "Ez 42-44",
+  "sabedoria": "Eclo 36,15-27",
+  "nt": "Ap 6",
+  "catecismo": "2637-2649"
+ },
+ {
+  "dia": 339,
+  "at": "Ez 45-46",
+  "sabedoria": "Eclo 37,1-15",
+  "nt": "Ap 7",
+  "catecismo": "2650-2662"
+ },
+ {
+  "dia": 340,
+  "at": "Ez 47-48",
+  "sabedoria": "Eclo 37,16-30",
+  "nt": "Ap 8",
+  "catecismo": "2663-2672"
+ },
+ {
+  "dia": 341,
+  "at": "Dn 1-2",
+  "sabedoria": "Eclo 38,1-23",
+  "nt": "Ap 9",
+  "catecismo": "2673-2682"
+ },
+ {
+  "dia": 342,
+  "at": "Dn 3",
+  "sabedoria": "Eclo 38,24-34",
+  "nt": "Ap 10",
+  "catecismo": "2683-2696"
+ },
+ {
+  "dia": 343,
+  "at": "Dn 4-5",
+  "sabedoria": "Eclo 39,1-16",
+  "nt": "Ap 11",
+  "catecismo": "2697-2708"
+ },
+ {
+  "dia": 344,
+  "at": "Dn 6-7",
+  "sabedoria": "Eclo 39,17-35",
+  "nt": "Ap 12",
+  "catecismo": "2709-2724"
+ },
+ {
+  "dia": 345,
+  "at": "Dn 8-9",
+  "sabedoria": "Eclo 40,1-17",
+  "nt": "Ap 13",
+  "catecismo": "2725-2733"
+ },
+ {
+  "dia": 346,
+  "at": "Dn 10-12",
+  "sabedoria": "Eclo 40,18-30",
+  "nt": "Ap 14",
+  "catecismo": "2734-2741"
+ },
+ {
+  "dia": 347,
+  "at": "Dn 13-14",
+  "sabedoria": "Eclo 41",
+  "nt": "Ap 15",
+  "catecismo": "2742-2745"
+ },
+ {
+  "dia": 348,
+  "at": "Os 1-4",
+  "sabedoria": "Eclo 42,1-14",
+  "nt": "Ap 16",
+  "catecismo": "2746-2758"
+ },
+ {
+  "dia": 349,
+  "at": "Os 5-8",
+  "sabedoria": "Eclo 42,15-25",
+  "nt": "Ap 17",
+  "catecismo": "2759-2764"
+ },
+ {
+  "dia": 350,
+  "at": "Os 9-11",
+  "sabedoria": "Eclo 43,1-12",
+  "nt": "Ap 18",
+  "catecismo": "2765-2772"
+ },
+ {
+  "dia": 351,
+  "at": "Os 12-14",
+  "sabedoria": "Eclo 43,13-35",
+  "nt": "Ap 19",
+  "catecismo": "2773-2776"
+ },
+ {
+  "dia": 352,
+  "at": "Jl",
+  "sabedoria": "Eclo 44,1-11",
+  "nt": "Ap 20",
+  "catecismo": "2777-2778"
+ },
+ {
+  "dia": 353,
+  "at": "Am 1-4",
+  "sabedoria": "Eclo 44,12-23",
+  "nt": "Ap 21",
+  "catecismo": "2779-2785"
+ },
+ {
+  "dia": 354,
+  "at": "Am 5-9",
+  "sabedoria": "Eclo 45,1-14",
+  "nt": "Ap 22",
+  "catecismo": "2786-2793"
+ },
+ {
+  "dia": 355,
+  "at": "Ab",
+  "sabedoria": "Eclo 45,15-26",
+  "nt": "Mt 1,18-2,12",
+  "catecismo": "2794-2802"
+ },
+ {
+  "dia": 356,
+  "at": "Jn",
+  "sabedoria": "Eclo 46",
+  "nt": "Mt 2,13-23",
+  "catecismo": "2803-2806"
+ },
+ {
+  "dia": 357,
+  "at": "Mq",
+  "sabedoria": "Eclo 47,1-11",
+  "nt": "Lc 1,1-25",
+  "catecismo": "2807-2815"
+ },
+ {
+  "dia": 358,
+  "at": "Na",
+  "sabedoria": "Eclo 47,12-25",
+  "nt": "Lc 1,26-56",
+  "catecismo": "2816-2821"
+ },
+ {
+  "dia": 359,
+  "at": "Hab",
+  "sabedoria": "Eclo 48,1-11",
+  "nt": "Lc 1,57-80",
+  "catecismo": "2822-2827"
+ },
+ {
+  "dia": 360,
+  "at": "Sf",
+  "sabedoria": "Eclo 48,12-25",
+  "nt": "Lc 2,1-21",
+  "catecismo": "2828-2837"
+ },
+ {
+  "dia": 361,
+  "at": "Ag",
+  "sabedoria": "Eclo 49",
+  "nt": "Lc 2,22-52",
+  "catecismo": "2838-2841"
+ },
+ {
+  "dia": 362,
+  "at": "Zc 1-5",
+  "sabedoria": "Eclo 50,1-13",
+  "nt": "Jo 1,1-18",
+  "catecismo": "2842-2845"
+ },
+ {
+  "dia": 363,
+  "at": "Zc 6-10",
+  "sabedoria": "Eclo 50,14-29",
+  "nt": "Cl 1,14-23",
+  "catecismo": "2846-2849"
+ },
+ {
+  "dia": 364,
+  "at": "Zc 11-14",
+  "sabedoria": "Eclo 51,1-12",
+  "nt": "Fl 2,5-11",
+  "catecismo": "2850-2856"
+ },
+ {
+  "dia": 365,
+  "at": "Ml",
+  "sabedoria": "Eclo 51,13-30",
+  "nt": "Jo 3,16-21",
+  "catecismo": "2857-2865"
+ }
+]

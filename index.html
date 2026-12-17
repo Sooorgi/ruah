@@ -212,6 +212,58 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
 .ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
 .thm{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
+
+/* ===== computador ===== */
+.hq{display:none}
+@media(min-width:1024px){
+ body{padding-bottom:0;padding-top:64px}
+ .wrap{max-width:1120px;padding:0 32px}
+ nav.tabs{top:0;bottom:auto;border-top:0;border-bottom:1px solid rgba(204,164,89,.3)}
+ nav.tabs .in{max-width:1120px;padding:0 32px;display:flex;align-items:center;gap:6px}
+ nav.tabs .in::before{content:"Ruah";font:600 24px/1 var(--serif);color:var(--cream);margin-right:auto}
+ nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
+ nav.tabs a svg{width:20px;height:20px}
+ nav.tabs a.on::before{top:auto;bottom:-1px;left:16px;right:16px;border-radius:3px 3px 0 0}
+ .thm{position:fixed;top:auto;bottom:18px;right:18px}
+ /* topos */
+ .band{padding:72px 0 76px}
+ .band h1{font-size:clamp(44px,4.6vw,64px);max-width:16ch}
+ .band p{font-size:19px}
+ .band .lead{right:max(24px,calc((100vw - 1120px)/2 + 32px));height:150%}
+ .hero .in{max-width:1120px;grid-template-columns:minmax(0,1fr) 500px;gap:64px;padding:56px 32px 16px}
+ .hero h1{font-size:76px;margin:6px 0 18px}
+ .hero .kicker{font-size:17px}
+ .hq{display:block}.hq p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 22px}
+ /* hoje em duas colunas */
+ #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
+ #h-start{grid-column:1/-1}
+ #h-read{grid-column:1;grid-row:2;scroll-margin-top:84px}
+ #v-hoje .s-hab{grid-column:1;grid-row:3}
+ #v-hoje .s-ter{grid-column:2;grid-row:2/4;margin-top:24px}
+ #v-hoje .s-ter>h2{display:none}
+ #v-hoje .jacb{grid-column:1/-1;grid-row:4}
+ /* livros: trilha em linha */
+ .trail{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:48px;align-items:start;padding-top:34px;border-top:1px solid var(--line)}
+ .trail:first-child{border-top:0}
+ .trail h2{grid-column:1;grid-row:1}.trail>p{grid-column:1;grid-row:2}
+ .trail .shelf{grid-column:2;grid-row:1/4;gap:28px}
+ .book{flex-basis:168px}
+ /* plano */
+ #v-plano>.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}
+ .pside{position:sticky;top:88px}
+ #p-days{margin-top:36px}
+ /* oração */
+ .seg{max-width:560px}
+ #o-oracoes{columns:2;column-gap:56px}
+ #o-oracoes .lvl{break-after:avoid}
+ #o-oracoes details,#o-oracoes .lvl{break-inside:avoid}
+ .jl{columns:2;column-gap:56px}.jl li{break-inside:avoid}
+ #o-hab{max-width:760px}
+ /* grupo */
+ #v-grupo>.wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:56px;align-items:start}
+ #v-grupo .s-min{grid-row:1/4}
+ #v-grupo .note{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -232,13 +284,13 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 <!-- HOJE -->
 <section class="view" id="v-hoje">
  <header class="hero"><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
-  <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1></div></div>
+  <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">
   <div id="h-start"></div>
   <div class="card today" id="h-read"></div>
-  <div class="sec"><h2>Meus hábitos de hoje</h2><div class="card habits" id="h-hab"></div></div>
-  <div class="sec"><h2>Terço de hoje</h2><div class="card" id="h-terco"></div></div>
+  <div class="sec s-hab"><h2>Meus hábitos de hoje</h2><div class="card habits" id="h-hab"></div></div>
+  <div class="sec s-ter"><h2>Terço de hoje</h2><div class="card" id="h-terco"></div></div>
   <div class="sec jacb"><i class="gem"></i><h2>Jaculatória do dia</h2><p class="jac" id="h-jac"></p></div>
  </div>
 </section>
@@ -257,7 +309,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
   <div class="wrap"><h1>Bíblia e Catecismo em 1 ano</h1><p>Uns 15 minutos por dia.</p></div>
  </header>
  <div class="wrap">
-  <div class="sec card" id="p-top"></div>
+  <div class="pside"><div class="sec card" id="p-top"></div>
   <details class="pr"><summary>Como fazer uma boa leitura</summary><div class="tx">1. Prepare o momento: escolha lugar e hora, sem distrações.
 2. Coloque-se na presença de Deus e entregue a Ele esse tempo.
 3. Peça o que você deseja, com confiança.
@@ -269,8 +321,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 O hífen indica sequência. Mt 1,18-25 = Mateus 1, versículos 18 a 25.
 Mt 24,45-25,13 = do capítulo 24, versículo 45, até o capítulo 25, versículo 13.
 Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja Católica.</div></details>
+  <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p></div>
   <ul class="days" id="p-days"></ul>
-  <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p>
  </div>
 </section>
 
@@ -304,7 +356,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
   <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana, em Londrina.</p></div>
  </header>
  <div class="wrap">
-  <div class="sec"><h2>Ministérios</h2><ul class="min" id="g-min"></ul></div>
+  <div class="sec s-min"><h2>Ministérios</h2><ul class="min" id="g-min"></ul></div>
   <div class="sec"><h2>Encontros</h2><p style="font-size:19px;font-weight:500;margin:0">Sextas, às 20h</p><p class="muted" style="margin:2px 0 14px">Algumas sextas não tem encontro. Avisamos nos stories do @jovens_ruah e dos ministérios.</p>
    <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
   <div class="sec"><h2>Instagram</h2>
@@ -435,6 +487,7 @@ function renderHoje(){
  $("#h-read").innerHTML=`<div class="hd"><div class="dn"><b class="num">${n}</b><small>${readCount()} de 365</small></div><div><h2>Leitura do dia ${n}</h2>${done?`<p class="muted small" style="margin:4px 0 0">Feito! Amanhã tem o dia ${n+1}.</p>`:""}${pre}</div></div>${refsHTML(n)}
  <div class="ft"><button class="btn${done?" ghost":""}" data-read="${n}">${done?"Lido. Desmarcar":"Marcar como lido"}</button>
  <span class="streak">${st?`<b class="num">${st}</b> ${st===1?"dia seguido":"dias seguidos"}`:""}</span></div>`;
+ {const r=PLAN[n-1],mm=MYS[WEEK[now.getDay()]];$("#h-quick").innerHTML=`<p>Hoje: dia ${n} do plano, ${esc(r[0])}, ${esc(r[1])} e ${esc(r[2])}. Terço com os mistérios ${mm[0].toLowerCase()}.</p><div class="row"><a class="btn" href="#h-read" data-go="h-read">${done?"Leitura feita":"Ler o dia "+n}</a><a class="btn ghost" href="#oracao" data-t="rosario">Rezar o terço</a></div>`}
  const j=JAC[dayOfYear%JAC.length];$("#h-jac").textContent=j[0];
  const m=MYS[WEEK[now.getDay()]];
  $("#h-terco").innerHTML=`<div class="terc"><p style="margin-top:0">Mistérios ${m[0].toLowerCase()}</p><ol>${m[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
@@ -544,6 +597,7 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+ if(e.target.closest("[data-go]")){e.preventDefault();const g=$("#"+e.target.closest("[data-go]").dataset.go);g&&g.scrollIntoView({behavior:"smooth",block:"start"});return}
  const t=e.target.closest("[data-read],[data-b],[data-close],[data-mode],[data-hab],[data-kind],[data-o],[data-t],#p-go,#t-next,#t-prev,#t-svg,#o-seg button");
  if(!t)return;
  if(t.dataset.read){toggleRead(+t.dataset.read);return}

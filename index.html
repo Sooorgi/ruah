@@ -210,6 +210,17 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 .min li svg{width:14px;height:28px;flex:none;opacity:.8}
 .addr{font-style:normal;line-height:1.7}
+.acc form{display:grid;gap:14px;max-width:420px}
+.fld{display:grid;gap:6px}.fld label{font-size:14.5px;font-weight:500}
+.fld .in{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--paper)}
+.fld .in:focus-within{outline:2px solid var(--tab);outline-offset:1px}
+.fld input{flex:1;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--ink);height:48px;padding:0}
+.fld .at{color:var(--soft);margin-right:1px}
+.acc .err{color:light-dark(#9D352F,#EE9F96);font-size:14.5px;margin:0}
+.acc .who{font-family:var(--serif);font-size:24px;font-weight:600;margin:0}
+.acc .st{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft);margin:4px 0 16px}
+.acc .st i{width:8px;height:8px;border-radius:50%;background:var(--grn)}.acc .st.off i{background:var(--gold)}
+.btn:disabled.busy{opacity:.7}
 .note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
 .ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
 .thm{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
@@ -362,7 +373,8 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
    <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
   <div class="sec"><h2>Instagram</h2>
    <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
-  <p class="note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
+  <div class="sec acc" id="g-conta" hidden></div>
+  <p class="note" id="g-note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
  </div>
 </section>
 </main>
@@ -450,7 +462,8 @@ const GROUP_START="2027-01-01";
 const KEY="ruah.v1";
 let S={mode:"livre",read:{},habits:[],log:{},seen:false};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.em=Date.now();store();if(typeof queue==="function")queue()};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
@@ -625,7 +638,46 @@ window.addEventListener("hashchange",route);
  try{const v=localStorage.getItem("ruah.tema");if(v)R.dataset.theme=v}catch(e){}
  lbl();B.addEventListener("click",()=>{R.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("ruah.tema",R.dataset.theme)}catch(e){}lbl()});}
 
-renderHoje();renderLib();renderPlano();renderOracoes();renderKinds();drawBeads();renderGrupo();route();
+/* ---------- conta: salva o progresso na planilha da coordenação ---------- */
+const API="";
+const AK="ruah.conta";
+let ACC=null,SY="ok",timer=0,AMSG="",AUSER="";
+try{ACC=JSON.parse(localStorage.getItem(AK))}catch(e){}
+const call=q=>fetch(API,{method:"POST",body:JSON.stringify(q),keepalive:q.acao==="salvar"}).then(r=>r.json());
+const ERR={usuario:"Use de 3 a 24 letras, números, ponto ou _.",senha:"A senha precisa ter pelo menos 6 caracteres.",existe:"Esse @ já existe. Escolha outro.",naoexiste:"Não achamos esse @. Confira ou crie uma conta.",senhaerrada:"Senha errada.",bloqueado:"Muitas tentativas. Espere 15 minutos.",sessao:"Entre de novo para continuar salvando.",rede:"Sem conexão. Tente de novo."};
+function rerender(){renderHoje();renderPlano();renderHab()}
+function queue(){if(!ACC)return;SY="wait";clearTimeout(timer);timer=setTimeout(push,1500);renderConta()}
+function push(){if(!ACC)return;clearTimeout(timer);const em=S.em||Date.now();
+ call({acao:"salvar",usuario:ACC.u,token:ACC.t,dados:S,em}).then(r=>{if(r.ok)SY=S.em>em?SY:"ok";else if(r.erro==="sessao")out(ERR.sessao);else SY="off";renderConta()}).catch(()=>{SY="off";renderConta()})}
+function pull(){if(!ACC)return;call({acao:"ler",usuario:ACC.u,token:ACC.t}).then(r=>{
+ if(!r.ok){if(r.erro==="sessao")out(ERR.sessao);return}
+ if(r.dados&&r.em>(S.em||0)){S=Object.assign({mode:"livre",read:{},habits:[],log:{},seen:false},r.dados);store();rerender()}
+ else if((S.em||0)>r.em)push();SY="ok";renderConta()}).catch(()=>{SY="off";renderConta()})}
+function merge(a,b){if(!b)return a;const log=Object.assign({},a.log);for(const d in b.log)log[d]=[...new Set([...(log[d]||[]),...b.log[d]])];
+ return{mode:b.mode||a.mode,read:Object.assign({},a.read,b.read),habits:b.habits&&b.habits.length?b.habits:a.habits,log,seen:a.seen||b.seen}}
+function out(msg){ACC=null;try{localStorage.removeItem(AK)}catch(e){}AMSG=msg||"";renderConta()}
+function renderConta(){const el=$("#g-conta");if(!el||!/^https:\/\/|^http:\/\/localhost/.test(API))return;el.hidden=false;$("#g-note").hidden=true;
+ if(ACC){el.innerHTML=`<h2>Minha conta</h2><p class="who">@${esc(ACC.u)}</p><p class="st${SY==="off"?" off":""}" role="status"><i></i>${SY==="ok"?"Progresso salvo":SY==="wait"?"Salvando…":"Sem internet. Salvamos quando voltar."}</p><button class="btn ghost" type="button" id="acc-out">Sair deste celular</button>`;return}
+ el.innerHTML=`<h2>Salvar meu progresso</h2><p class="muted" style="margin:0 0 16px">Crie uma conta para não perder suas leituras e hábitos se trocar de celular.</p>
+ <form id="acc-f" novalidate><div class="fld"><label for="acc-u">Usuário</label><div class="in"><span class="at">@</span><input id="acc-u" name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" value="${esc(AUSER)}" required></div></div>
+ <div class="fld"><label for="acc-p">Senha</label><div class="in"><input id="acc-p" name="p" type="password" autocomplete="current-password" maxlength="64" required></div></div>
+ ${AMSG?`<p class="err" role="alert">${esc(AMSG)}</p>`:""}
+ <div class="row"><button class="btn" name="a" value="entrar">Entrar</button><button class="btn ghost" name="a" value="cadastrar">Criar conta</button></div>
+ <p class="muted" style="font-size:14px;margin:0">Esqueceu a senha? Fale com a coordenação.</p></form>`}
+document.addEventListener("submit",e=>{if(e.target.id!=="acc-f")return;e.preventDefault();
+ const f=e.target,a=(e.submitter&&e.submitter.value)||"entrar",u=f.u.value.trim().toLowerCase().replace(/^@/,""),pw=f.p.value;AUSER=u;
+ if(!/^[a-z0-9._]{3,24}$/.test(u)){AMSG=ERR.usuario;renderConta();$("#acc-u").focus();return}
+ if(pw.length<6){AMSG=ERR.senha;renderConta();$("#acc-p").focus();return}
+ f.querySelectorAll("button").forEach(b=>b.disabled=true);e.submitter&&(e.submitter.classList.add("busy"),e.submitter.textContent=a==="entrar"?"Entrando…":"Criando…");
+ call({acao:a,usuario:u,senha:pw}).then(r=>{if(!r.ok){AMSG=ERR[r.erro]||ERR.rede;renderConta();return}
+  ACC={u:r.usuario,t:r.token};try{localStorage.setItem(AK,JSON.stringify(ACC))}catch(e){}AMSG="";AUSER="";
+  S=merge(S,r.dados);rerender();save();push()}).catch(()=>{AMSG=ERR.rede;renderConta()})});
+document.addEventListener("click",e=>{if(e.target.id!=="acc-out")return;if(SY!=="ok")push();
+ S={mode:"livre",read:{},habits:[],log:{},seen:false};store();out("");rerender()});
+document.addEventListener("visibilitychange",()=>{if(!ACC)return;if(document.hidden){if(SY!=="ok")push()}else pull()});
+window.addEventListener("online",()=>{if(ACC&&SY==="off")push()});
+
+renderHoje();renderLib();renderPlano();renderOracoes();renderKinds();drawBeads();renderGrupo();renderConta();route();pull();
 }
 </script>
 </body>

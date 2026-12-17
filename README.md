@@ -13,6 +13,7 @@ Tudo fica dentro do `index.html`, no bloco `<script>` do fim do arquivo. Dá par
 |---|---|
 | Livros (título, autor, descrição, link) | `const BOOKS=` |
 | Trilhas dos livros | `const TRAILS=` |
+| Endereço da planilha do progresso | `const API=` (veja planilha/LEIA-ME-PLANILHA.md) |
 | Orações | `const PRAYERS=` |
 | Jaculatórias | `const JAC=` |
 | Hábitos | `const HABITS=` |

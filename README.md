@@ -17,7 +17,8 @@ Tudo fica dentro do `index.html`, no bloco `<script>` do fim do arquivo. Dá par
 | Jaculatórias | `const JAC=` |
 | Hábitos | `const HABITS=` |
 | Data de início do grupo no plano | `const GROUP_START=` |
-| Dia e horário dos encontros | `Dia e horário a confirmar` |
+| Dia e horário dos encontros | `Sextas, às 20h` |
+| Ministérios (apelido e Instagram) | `const MIN=` |
 
 As capas dos livros ficam em `capas/` (300×440 px, formato .webp). A ordem delas está em `const CAPA=`.
 

@@ -65,4 +65,4 @@ Emojis, Inter, #000, brilho neon, gradiente roxo, três cartões iguais em linha
 - Pouco texto: cada topo de aba tem só o título e no máximo uma frase curta. Nada de explicar o que o botão já diz. Sem gíria.
 
 ## 10. Vitral de fundo (17/12)
-Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou máscara transparente) quase da cor do fundo: Hoje=Pentecostes, Livros=Cordeiro, Plano=Chi-Rô, Oração=Eucaristia, Grupo=Pães e peixes. Arquivos `img/vitral-*.webp`, aplicados por CSS mask (`.vit`). Fica fixo atrás do conteúdo: no celular centralizado, no computador ao lado, sempre atrás dos cartões. Pendentes: chaves de Pedro (Grupo) e correções no cordeiro e nos peixes.
+Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou máscara transparente) quase da cor do fundo: Hoje=Pentecostes, Livros=Cordeiro, Plano=Chi-Rô, Oração=Eucaristia, Grupo=Pães e peixes. Arquivos `img/vitral-*.webp`, aplicados por CSS mask (`.vit`). No celular fica inteiro no fim da aba (Sorgi preferiu assim, testado o fixo); no computador fica fixo ao lado, atrás dos cartões. Pendentes: chaves de Pedro (Grupo) e correções no cordeiro e nos peixes.

@@ -639,7 +639,7 @@ window.addEventListener("hashchange",route);
  lbl();B.addEventListener("click",()=>{R.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("ruah.tema",R.dataset.theme)}catch(e){}lbl()});}
 
 /* ---------- conta: salva o progresso na planilha da coordenação ---------- */
-const API="";
+const API="https://script.google.com/macros/s/AKfycby2vl-iIDug794LzxDn7M8srezcQJy1QuFqgQ-HplB7SyCSseDTmpFgGMGGEn065S7IqQ/exec";
 const AK="ruah.conta";
 let ACC=null,SY="ok",timer=0,AMSG="",AUSER="";
 try{ACC=JSON.parse(localStorage.getItem(AK))}catch(e){}

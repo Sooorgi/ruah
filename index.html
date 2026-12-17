@@ -64,17 +64,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 
 /* hero da tela Hoje */
 .hero{background:var(--bg);padding-top:env(safe-area-inset-top)}
-.hero .win{width:min(76vw,310px);margin:26px auto 0;position:relative}
-.win .cap{display:block;width:100%;height:auto;color:var(--gold);overflow:visible}
-.win::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;aspect-ratio:1;border:1.2px solid var(--goldl);opacity:.85;border-radius:2px;pointer-events:none}
-.win .gl{fill:color-mix(in srgb,var(--grn) 13%,transparent);stroke:none}
-.hero .art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0 0 4px 4px}
+.hero .art{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 30%}
 .hero .wrap{padding-top:22px}
 .hero .kicker{font-size:15px;color:var(--soft)}
 .hero h1{margin:4px 0 8px;color:light-dark(var(--navy2),var(--ink))}
 .hero p{color:var(--soft);max-width:38ch;margin:0}
 @media(min-width:760px){.hero .in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:48px;padding:40px 20px 8px}
- .hero .win{order:2;width:100%;margin:0}
+ .hero .art{aspect-ratio:1;border-radius:6px;order:2}
  .hero .wrap{margin:0;padding:0}}
 
 /* navegação */
@@ -304,7 +300,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 <main>
 <!-- HOJE -->
 <section class="view" id="v-hoje">
- <header class="hero"><div class="in"><div class="win"><svg class="cap" viewBox="0 0 100 34" aria-hidden="true"><path class="gl" d="M.8 34C.8 14 28 5 50 .8 72 5 99.2 14 99.2 34Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"><path d="M.8 34C.8 14 28 5 50 .8 72 5 99.2 14 99.2 34Z"/><path d="M6 34C6 17 30 9 50 5.5 70 9 94 17 94 34" opacity=".55"/><circle cx="50" cy="19" r="11"/><circle cx="50.00" cy="12.80" r="5.2"/><circle cx="55.37" cy="15.90" r="5.2"/><circle cx="55.37" cy="22.10" r="5.2"/><circle cx="50.00" cy="25.20" r="5.2"/><circle cx="44.63" cy="22.10" r="5.2"/><circle cx="44.63" cy="15.90" r="5.2"/><circle cx="50" cy="19" r="1.6"/><path d="M50 30V34M24 34V28M76 34V28" opacity=".7"/></g></svg><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000"></div>
+ <header class="hero"><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
   <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">

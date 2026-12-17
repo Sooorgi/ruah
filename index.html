@@ -59,6 +59,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .band .kicker{font-size:14.5px;opacity:.85}
 .band h1{margin:8px 0 10px;max-width:12ch;font-size:clamp(30px,7.5vw,44px)}
 .band p{opacity:.92;max-width:30ch;margin:0}
+@media(max-width:1023px){.band{min-height:calc(196px + env(safe-area-inset-top))}.band .lead{top:calc(62px + env(safe-area-inset-top));transform:none;height:auto;width:124px;right:-12px}.band h1,.band p{max-width:min(12ch,calc(100% - 110px))}.band p{max-width:calc(100% - 118px)}}
 @media(min-width:760px){.band p{max-width:44ch}}
 
 /* hero da tela Hoje */
@@ -297,7 +298,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 <!-- BIBLIOTECA -->
 <section class="view" id="v-biblioteca">
- <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V150A160 160 0 0 1 100 11.4A160 160 0 0 1 180 150V260"/><path d="M32 260V170A64 64 0 0 1 64 114.6A64 64 0 0 1 96 170V260M104 260V170A64 64 0 0 1 136 114.6A64 64 0 0 1 168 170V260"/><path d="M100 44A17 17 0 0 1 124 68A17 17 0 0 1 100 92A17 17 0 0 1 76 68A17 17 0 0 1 100 44Z"/><path d="M32 215H96M104 215H168M64 114.6V260M136 114.6V260" opacity=".7"/></g></svg>
   <div class="wrap"><h1>Livros para crescer na fé</h1><p>Comece pela primeira trilha.</p></div>
  </header>
  <div class="wrap" id="lib"></div>
@@ -305,7 +306,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 <!-- PLANO -->
 <section class="view" id="v-plano">
- <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V100A80 80 0 0 1 180 100V260"/><circle cx="100" cy="98" r="56"/><circle cx="100" cy="98" r="38"/><circle cx="100" cy="98" r="14"/><path d="M114 98L156 98M112.1 105L148.5 126M107 110.1L128 146.5M100 112L100 154M93 110.1L72 146.5M87.9 105L51.5 126M86 98L44 98M87.9 91L51.5 70M93 85.9L72 49.5M100 84L100 42M107 85.9L128 49.5M112.1 91L148.5 70"/><circle cx="145.4" cy="110.2" r="5"/><circle cx="133.2" cy="131.2" r="5"/><circle cx="112.2" cy="143.4" r="5"/><circle cx="87.8" cy="143.4" r="5"/><circle cx="66.8" cy="131.2" r="5"/><circle cx="54.6" cy="110.2" r="5"/><circle cx="54.6" cy="85.8" r="5"/><circle cx="66.8" cy="64.8" r="5"/><circle cx="87.8" cy="52.6" r="5"/><circle cx="112.2" cy="52.6" r="5"/><circle cx="133.2" cy="64.8" r="5"/><circle cx="145.4" cy="85.8" r="5"/><path d="M20 190H180M60 190V260M100 190V260M140 190V260"/></g></svg>
   <div class="wrap"><h1>Bíblia e Catecismo em 1 ano</h1><p>Uns 15 minutos por dia.</p></div>
  </header>
  <div class="wrap">
@@ -328,7 +329,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 
 <!-- ORACAO -->
 <section class="view" id="v-oracao">
- <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V150A160 160 0 0 1 100 11.4A160 160 0 0 1 180 150V260"/><path d="M20 168H180"/><circle cx="100" cy="62" r="6"/><circle cx="120" cy="68.5" r="6"/><circle cx="132.3" cy="85.5" r="6"/><circle cx="132.3" cy="106.5" r="6"/><circle cx="120" cy="123.5" r="6"/><circle cx="100" cy="130" r="6"/><circle cx="80" cy="123.5" r="6"/><circle cx="67.7" cy="106.5" r="6"/><circle cx="67.7" cy="85.5" r="6"/><circle cx="80" cy="68.5" r="6"/><circle cx="100" cy="96" r="12"/><path d="M100 88V104M93 95H107"/><path d="M20 228L52 260M20 200L52 168M20 188L92 260M20 240L92 168M40 168L132 260M40 260L132 168M80 168L172 260M80 260L172 168M120 168L180 228M120 260L180 200M160 168L180 188M160 260L180 240" opacity=".75"/></g></svg>
   <div class="wrap"><h1>Rezar todo dia</h1></div>
  </header>
  <div class="wrap">
@@ -352,7 +353,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 
 <!-- GRUPO -->
 <section class="view" id="v-grupo">
- <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 260V100a80 80 0 0 1 160 0v160"/><path d="M100 20v240M20 168h160M60 260v-92M140 260v-92M20 214h160"/><circle cx="100" cy="98" r="36"/><path d="M74.5 72.5l51 51M125.5 72.5l-51 51M64 98h72"/></g></svg>
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V110A80 80 0 0 1 180 110V260"/><path d="M30 260V160A22 22 0 0 1 74 160V260M78 260V140A22 22 0 0 1 122 140V260M126 260V160A22 22 0 0 1 170 160V260"/><circle cx="100" cy="55" r="11"/><circle cx="109.5" cy="71.5" r="11"/><circle cx="90.5" cy="71.5" r="11"/><circle cx="100" cy="66" r="30"/><path d="M30 215H74M78 205H122M126 215H170" opacity=".7"/></g></svg>
   <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana, em Londrina.</p></div>
  </header>
  <div class="wrap">

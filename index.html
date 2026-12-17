@@ -64,13 +64,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 
 /* hero da tela Hoje */
 .hero{background:var(--bg);padding-top:env(safe-area-inset-top)}
-.hero .art{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 30%}
+.hero .win{width:min(76vw,310px);margin:26px auto 0;position:relative}
+.win .cap{display:block;width:100%;height:auto;color:var(--gold);overflow:visible}
+.win::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;aspect-ratio:1;border:1.2px solid var(--goldl);opacity:.85;border-radius:2px;pointer-events:none}
+.win .gl{fill:color-mix(in srgb,var(--grn) 13%,transparent);stroke:none}
+.hero .art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0 0 4px 4px}
 .hero .wrap{padding-top:22px}
 .hero .kicker{font-size:15px;color:var(--soft)}
 .hero h1{margin:4px 0 8px;color:light-dark(var(--navy2),var(--ink))}
 .hero p{color:var(--soft);max-width:38ch;margin:0}
 @media(min-width:760px){.hero .in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:48px;padding:40px 20px 8px}
- .hero .art{aspect-ratio:1;border-radius:6px;order:2}
+ .hero .win{order:2;width:100%;margin:0}
  .hero .wrap{margin:0;padding:0}}
 
 /* navegação */
@@ -130,7 +134,7 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 @media(min-width:760px){.shelf{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}.book{flex-basis:150px}}
 
 /* folha do livro */
-.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet{position:fixed;inset:0;z-index:40;display:none}
 .sheet.on{display:block}
 .sheet .bg{position:absolute;inset:0;background:rgba(18,14,45,.6)}
 .sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;animation:up .28s ease}
@@ -210,7 +214,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 .min li svg{width:14px;height:28px;flex:none;opacity:.8}
 .addr{font-style:normal;line-height:1.7}
-.acc form{display:grid;gap:14px;max-width:420px}
+.acc{max-width:420px}.acc form{display:grid;gap:14px}.acc h2{padding-right:44px}
 .fld{display:grid;gap:6px}.fld label{font-size:14.5px;font-weight:500}
 .fld .in{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--paper)}
 .fld .in:focus-within{outline:2px solid var(--tab);outline-offset:1px}
@@ -223,7 +227,10 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .btn:disabled.busy{opacity:.7}
 .note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
 .ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
-.thm{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
+.acb,.thm{position:fixed;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
+.acb{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;font-weight:500;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acb.on{border-color:var(--goldl)}
+.thm{bottom:calc(86px + env(safe-area-inset-bottom));right:10px;top:auto;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -236,7 +243,9 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
  nav.tabs a svg{width:20px;height:20px}
  nav.tabs a.on::before{top:auto;bottom:-1px;left:16px;right:16px;border-radius:3px 3px 0 0}
- .thm{position:fixed;top:auto;bottom:18px;right:18px}
+ .thm{bottom:18px;right:18px}
+ .acb{position:fixed;top:10px;right:max(32px,calc((100vw - 1120px)/2 + 32px));z-index:30}
+ nav.tabs .in::after{content:"";flex:none;width:118px}
  /* topos */
  .band{padding:72px 0 76px}
  .band h1{font-size:clamp(44px,4.6vw,64px);max-width:16ch}
@@ -295,7 +304,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 <main>
 <!-- HOJE -->
 <section class="view" id="v-hoje">
- <header class="hero"><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
+ <header class="hero"><div class="in"><div class="win"><svg class="cap" viewBox="0 0 100 34" aria-hidden="true"><path class="gl" d="M.8 34C.8 14 28 5 50 .8 72 5 99.2 14 99.2 34Z"/><g fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"><path d="M.8 34C.8 14 28 5 50 .8 72 5 99.2 14 99.2 34Z"/><path d="M6 34C6 17 30 9 50 5.5 70 9 94 17 94 34" opacity=".55"/><circle cx="50" cy="19" r="11"/><circle cx="50.00" cy="12.80" r="5.2"/><circle cx="55.37" cy="15.90" r="5.2"/><circle cx="55.37" cy="22.10" r="5.2"/><circle cx="50.00" cy="25.20" r="5.2"/><circle cx="44.63" cy="22.10" r="5.2"/><circle cx="44.63" cy="15.90" r="5.2"/><circle cx="50" cy="19" r="1.6"/><path d="M50 30V34M24 34V28M76 34V28" opacity=".7"/></g></svg><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000"></div>
   <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">
@@ -373,7 +382,6 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
    <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
   <div class="sec"><h2>Instagram</h2>
    <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
-  <div class="sec acc" id="g-conta" hidden></div>
   <p class="note" id="g-note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
  </div>
 </section>
@@ -381,6 +389,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="pn"><button class="x" data-close aria-label="Fechar">×</button><div id="sheet-c"></div></div></div>
 
+<button class="acb" id="acb" type="button" hidden>Entrar</button>
 <button class="thm" id="thm" type="button" title="Botão temporário para comparar os temas">Tema claro</button>
 <nav class="tabs" aria-label="Seções"><div class="in">
  <a href="#hoje" data-v="hoje" style="--c:var(--grn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Hoje</a>
@@ -656,14 +665,19 @@ function pull(){if(!ACC)return;call({acao:"ler",usuario:ACC.u,token:ACC.t}).then
 function merge(a,b){if(!b)return a;const log=Object.assign({},a.log);for(const d in b.log)log[d]=[...new Set([...(log[d]||[]),...b.log[d]])];
  return{mode:b.mode||a.mode,read:Object.assign({},a.read,b.read),habits:b.habits&&b.habits.length?b.habits:a.habits,log,seen:a.seen||b.seen}}
 function out(msg){ACC=null;try{localStorage.removeItem(AK)}catch(e){}AMSG=msg||"";renderConta()}
-function renderConta(){const el=$("#g-conta");if(!el||!/^https:\/\/|^http:\/\/localhost/.test(API))return;el.hidden=false;$("#g-note").hidden=true;
+function contaBox(){const c=$("#sheet-c");return $("#sheet").classList.contains("on")&&c.firstElementChild&&c.firstElementChild.classList.contains("acc")?c.firstElementChild:null}
+function openConta(){$("#sheet-c").innerHTML='<div class="acc"></div>';$("#sheet").classList.add("on");renderConta();const f=$("#acc-u");if(f)f.focus();else $("#sheet .x").focus()}
+function renderConta(){if(!/^https:\/\/|^http:\/\/localhost/.test(API))return;const bt=$("#acb");bt.hidden=false;bt.textContent=ACC?"@"+ACC.u:"Entrar";bt.classList.toggle("on",!!ACC);bt.setAttribute("aria-label",ACC?"Minha conta, @"+ACC.u:"Entrar ou criar conta");
+ const nt=$("#g-note");if(nt)nt.textContent="Seu progresso fica salvo neste celular. Toque em Entrar, no topo, para guardar também online.";
+ const el=contaBox();if(!el)return;
  if(ACC){el.innerHTML=`<h2>Minha conta</h2><p class="who">@${esc(ACC.u)}</p><p class="st${SY==="off"?" off":""}" role="status"><i></i>${SY==="ok"?"Progresso salvo":SY==="wait"?"Salvando…":"Sem internet. Salvamos quando voltar."}</p><button class="btn ghost" type="button" id="acc-out">Sair deste celular</button>`;return}
- el.innerHTML=`<h2>Salvar meu progresso</h2><p class="muted" style="margin:0 0 16px">Crie uma conta para não perder suas leituras e hábitos se trocar de celular.</p>
+ el.innerHTML=`<h2>Salvar meu progresso</h2><p class="muted" style="margin:6px 0 16px">Entre ou crie uma conta. Suas leituras e hábitos ficam guardados e aparecem em qualquer celular.</p>
  <form id="acc-f" novalidate><div class="fld"><label for="acc-u">Usuário</label><div class="in"><span class="at">@</span><input id="acc-u" name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" value="${esc(AUSER)}" required></div></div>
  <div class="fld"><label for="acc-p">Senha</label><div class="in"><input id="acc-p" name="p" type="password" autocomplete="current-password" maxlength="64" required></div></div>
  ${AMSG?`<p class="err" role="alert">${esc(AMSG)}</p>`:""}
  <div class="row"><button class="btn" name="a" value="entrar">Entrar</button><button class="btn ghost" name="a" value="cadastrar">Criar conta</button></div>
  <p class="muted" style="font-size:14px;margin:0">Esqueceu a senha? Fale com a coordenação.</p></form>`}
+document.addEventListener("click",e=>{if(e.target.closest("#acb"))openConta()});
 document.addEventListener("submit",e=>{if(e.target.id!=="acc-f")return;e.preventDefault();
  const f=e.target,a=(e.submitter&&e.submitter.value)||"entrar",u=f.u.value.trim().toLowerCase().replace(/^@/,""),pw=f.p.value;AUSER=u;
  if(!/^[a-z0-9._]{3,24}$/.test(u)){AMSG=ERR.usuario;renderConta();$("#acc-u").focus();return}

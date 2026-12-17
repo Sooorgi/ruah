@@ -230,7 +230,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 /* vitral de fundo: desenho em linha, quase da cor do fundo */
 #v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.672}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.676}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.64}
-.vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
+.vit{background:light-dark(rgba(33,22,80,.1),rgba(239,231,214,.085));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;position:fixed;left:50%;transform:translateX(-50%);top:70px;bottom:calc(84px + env(safe-area-inset-bottom));width:min(92vw,420px);pointer-events:none;z-index:0}
+.view>*:not(.vit){position:relative;z-index:1}
 
 /* ===== computador ===== */
 .hq{display:none}

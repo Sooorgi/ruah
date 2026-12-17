@@ -9,7 +9,7 @@ Site de uso diário no celular, para adolescentes a partir de 14 anos. Calma e c
 Caminho escolhido em 16/12: o minimalismo limpo do Cartaz com o clima do Vitral. Fundo claro (creme de papel), poucos detalhes, campos de cor chapada e linhas douradas finas como o chumbo de um vitral. Tom de voz: meio-termo, direto e acolhedor, sem gíria.
 
 ## 1b. Elemento-assinatura
-**A janela do Sopro**: cada aba é um vidro de uma cor de ministério, com o desenho de uma janela de vitral em linha dourada fina por cima.
+**A janela do Sopro**: cada aba é um vidro de uma cor de ministério, com o desenho de uma janela de vitral em linha dourada fina por cima. Cada aba tem a sua janela: Livros (arco gótico, duas lancetas e quadrifólio), Plano (rosácea de 12 raios, os 12 meses), Oração (contas do terço em volta de uma cruz, treliça em losango), Grupo (arco redondo, três lancetas e trifólio). No celular a janela fica abaixo do botão de tema e à direita do texto, sem sobrepor.
 Camada: cor e ilustração. Vem do símbolo do grupo (a pomba, que aparece sobre as seis faixas na tela Hoje) e do vitral como imagem da Igreja.
 Aparece em: topo de cada aba, cor dos botões e marcações da aba, marcador da barra de navegação, lista de ministérios na aba Grupo.
 

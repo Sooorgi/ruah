@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#F1F0F7,#14131A);--paper:light-dark(#FFFFFF,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
---navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F8F6FC;
+--bg:light-dark(#F6EFE3,#14131A);--paper:light-dark(#FCF8F0,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
+--navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F6EFE3;
 --line:light-dark(rgba(33,22,80,.13),rgba(239,231,214,.14));
 --red:#9D352F;--blk:#22232E;--sky:#589AC7;--grn:#116E56;--pur:#593888;--pink:#A84E7C;
 --serif:"Fraunces",ui-serif,serif;--sans:"Source Sans 3",system-ui,sans-serif;--r:12px}
@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .muted{color:var(--soft)}
 .small{font-size:14.5px}
 .tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 11px;border-radius:999px;background:var(--line)}
-.card{background:var(--paper);border-radius:var(--r);padding:22px}
+.card{background:var(--paper);border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--line)}
 .sec{margin:36px 0}
 .sec>h2{margin-bottom:14px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -103,7 +103,7 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .jacb h2{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
 .jac{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.3;font-weight:500;margin:10px auto 8px;max-width:24ch}
 .jacb .gem{display:block;width:10px;height:10px;margin:0 auto 14px;transform:rotate(45deg);background:var(--goldl)}
-.start{background:var(--paper);border-radius:var(--r);padding:22px}
+.start{background:var(--paper);border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--line)}
 .start ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
 .start li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
 .start li::before{content:counter(s);position:absolute;left:2px;top:-3px;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--gold)}
@@ -153,7 +153,14 @@ dl.info dd{margin:4px 0 0;font-size:17px}
 .mode{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent}
 .chip.on{background:var(--tab);color:var(--on);border-color:transparent}
-.days{list-style:none;margin:14px 0 0;padding:0}
+.days{list-style:none;margin:0 0 10px;padding:0}
+details.mes{border-bottom:1px solid var(--line)}
+details.mes summary{list-style:none;min-height:62px;display:flex;align-items:center;gap:12px;cursor:pointer}
+details.mes summary::-webkit-details-marker{display:none}
+details.mes .mn{font-family:var(--serif);font-weight:600;font-size:21px}
+details.mes summary small{margin-left:auto;color:var(--soft);font-size:14px}
+details.mes summary::after{content:"+";font-size:24px;color:var(--gold);width:20px;text-align:center}
+details.mes[open] summary::after{content:"–"}
 .days li{display:grid;grid-template-columns:46px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .days li.cur{background:color-mix(in srgb,var(--tab) 12%,transparent);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-color:transparent}
 .days .n{font-family:var(--serif);font-weight:600;font-size:20px;text-align:center}
@@ -194,12 +201,12 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .beads{width:100%;max-width:320px;margin:0 auto;display:block;touch-action:manipulation;cursor:pointer}
 .beads .b{fill:var(--bg);stroke:var(--gold);stroke-width:1.6;transition:fill .2s}
 .beads .b.done{fill:var(--gold)}
-.beads .b.now{fill:light-dark(var(--navy2),#F8F6FC);stroke:var(--gold);stroke-width:2.2}
+.beads .b.now{fill:light-dark(var(--navy2),#F6EFE3);stroke:var(--gold);stroke-width:2.2}
 .beads .halo{color:var(--gold);transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.halo{animation:none!important}.view.on,.sheet .pn{animation:none}.book .cover{transition:none}}
 .beads .cord{fill:none;stroke:var(--gold);stroke-width:1;opacity:.5}
-.say{min-height:200px;background:var(--paper);border-radius:var(--r);padding:20px 22px}
+.say{min-height:200px;background:var(--paper);border-radius:var(--r);padding:20px 22px;box-shadow:0 0 0 1px var(--line)}
 .say .st{font-size:14px;color:var(--soft)}
 .say h3{font-size:24px;margin:6px 0 10px}
 .say .tx{white-space:pre-line;font-size:17px;line-height:1.7}
@@ -253,7 +260,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .view>*:not(.vit){position:relative;z-index:1}
  .vit{position:fixed;z-index:0;top:84px;height:calc(100vh - 110px);width:auto;max-width:44vw;right:max(16px,calc((100vw - 1440px)/2));margin:0}
  .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);mask-composite:intersect}
- #v-hoje .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%)}
+ #v-hoje .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);-webkit-mask-composite:source-in;mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);mask-composite:intersect}
  #v-hoje .vit{right:auto;left:max(16px,calc((100vw - 1440px)/2))}
  /* topos */
  .band{padding:72px 0 76px}
@@ -354,7 +361,7 @@ O hífen indica sequência. Mt 1,18-25 = Mateus 1, versículos 18 a 25.
 Mt 24,45-25,13 = do capítulo 24, versículo 45, até o capítulo 25, versículo 13.
 Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja Católica.</div></details>
   <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p></div>
-  <ul class="days" id="p-days"></ul>
+  <div id="p-days"></div>
  </div>
 <div class="vit" aria-hidden="true"></div>
 </section>
@@ -549,6 +556,8 @@ function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
  $("#sheet").classList.add("on");$("#sheet .x").focus()}
 
 /* ---------- plano ---------- */
+let OPENM=null;
+const snapM=()=>{OPENM=new Set([...document.querySelectorAll("#p-days details.mes[open]")].map(d=>+d.dataset.m))};
 function renderPlano(){
  const c=readCount(),p=c/365,R=48,C=2*Math.PI*R,cur=currentDay();
  $("#p-top").innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">  <circle cx="60" cy="60" r="${R}" fill="var(--paper)" stroke="var(--line)" stroke-width="8"/>
@@ -560,9 +569,13 @@ function renderPlano(){
    <button class="chip${S.mode==="livre"?" on":""}" data-mode="livre" role="radio" aria-checked="${S.mode==="livre"}">No meu ritmo</button>
    <button class="chip${S.mode==="grupo"?" on":""}" data-mode="grupo" role="radio" aria-checked="${S.mode==="grupo"}">Com o grupo, desde 1º/1/2027</button></div>
 `;
- let h="";
- PLAN.forEach((r,i)=>{const n=i+1;if(n%30===1&&n<361)h+=`<li class="mon" aria-hidden="true">Dias ${n} a ${Math.min(n+29,365)}</li>`;
-  h+=`<li id="d${n}" class="${n===cur?"cur":""}"><span class="n num">${n}</span><span class="r">${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}<br><em>Catecismo ${esc(r[3])}</em></span><button class="tick${S.read[n]?" on":""}" data-read="${n}" aria-pressed="${!!S.read[n]}" aria-label="Dia ${n} lido">${CHECK}</button></li>`});
+ const MN=[["Janeiro",31],["Fevereiro",28],["Março",31],["Abril",30],["Maio",31],["Junho",30],["Julho",31],["Agosto",31],["Setembro",30],["Outubro",31],["Novembro",30],["Dezembro",31]];
+ let h="",st=1;
+ MN.forEach(([nm,len],k)=>{const a=st,z=a+len-1;st=z+1;let rows="",lidos=0;
+  for(let n=a;n<=z;n++){const r=PLAN[n-1];if(S.read[n])lidos++;
+   rows+=`<li id="d${n}" class="${n===cur?"cur":""}"><span class="n num">${n}</span><span class="r">${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}<br><em>Catecismo ${esc(r[3])}</em></span><button class="tick${S.read[n]?" on":""}" data-read="${n}" aria-pressed="${!!S.read[n]}" aria-label="Dia ${n} lido">${CHECK}</button></li>`}
+  const open=OPENM?OPENM.has(k):(cur>=a&&cur<=z);
+  h+=`<details class="mes" data-m="${k}"${open?" open":""}><summary><span class="mn">${nm}</span><small class="num">dias ${a} a ${z} · ${lidos} lidos</small></summary><ul class="days">${rows}</ul></details>`});
  $("#p-days").innerHTML=h;
 }
 
@@ -634,6 +647,7 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+ if(e.target.closest("#p-days summary")){setTimeout(snapM,0);return}
  if(e.target.closest("[data-go]")){e.preventDefault();const g=$("#"+e.target.closest("[data-go]").dataset.go);g&&g.scrollIntoView({behavior:"smooth",block:"start"});return}
  const t=e.target.closest("[data-read],[data-b],[data-close],[data-mode],[data-hab],[data-kind],[data-o],[data-t],#p-go,#t-next,#t-prev,#t-svg,#o-seg button");
  if(!t)return;
@@ -645,7 +659,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.kind){setKind(t.dataset.kind);return}
  if(t.dataset.o){seg(t.dataset.o);return}
  if(t.dataset.t){seg("terco");setKind(t.dataset.t);return}
- if(t.id==="p-go"){const el=$("#d"+currentDay());el&&el.scrollIntoView({block:"center"});return}
+ if(t.id==="p-go"){const el=$("#d"+currentDay()),dt=el&&el.closest("details");if(dt&&!dt.open){dt.open=true;snapM()}el&&el.scrollIntoView({block:"center"});return}
  if(t.id==="t-next"||t.id==="t-svg"){step(1);return}
  if(t.id==="t-prev"){step(-1);return}
  if(t.dataset.s){seg(t.dataset.s)}

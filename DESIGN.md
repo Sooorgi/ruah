@@ -16,7 +16,7 @@ Aparece em: topo de cada aba, cor dos botões e marcações da aba, marcador da 
 ## 2. Paleta e papéis
 Paleta refeita em 16/12: as seis cores dos ministérios são tons de joia da mesma família (mesma força, leve puxada para o frio do marinho), cada uma com um tom claro para fundos.
 - **Marinho Ruah** (#211650) — cor do grupo; campos cheios, navegação, títulos.
-- **Papel de missal** (#F1F0F7 claro, cartões #FFFFFF) — fundo de leitura. Tingido para o marinho do grupo (#211650), não para o bege: o creme + serifa + dourado é o padrão de segunda geração dos sites gerados. (18/12)
+- **Creme papel** (#F6EFE3, cartões #FCF8F0) — fundo de leitura. Justificativa: lembra o papel de missal e das capas da Minha Biblioteca Católica, referência do grupo. Um fundo lilás foi testado em 18/12 e o Sorgi pediu para voltar ao creme.
 - **Tinta** (#1C1838) — texto sobre creme (nunca #000).
 - **Dourado** (#CCA459 no escuro, #AA7D2D sobre creme) — ornamentos, contas, foco. Único acento.
 - Ministérios (cor · tom claro · cor do texto por cima):
@@ -78,3 +78,4 @@ Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou más
 - Tema: botão flutuante saiu; agora há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo.
 - Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.
 - Pendente (imagens): ver /mnt/project-files/site-ruah/texturas/NOTAS-IMAGENS.md.
+- Plano: os 365 dias são agrupados por mês (Janeiro a Dezembro, dias 1 a 365 em 2027) em seções que abrem e fecham; abre só o mês do dia atual. (18/12)

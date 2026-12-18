@@ -14,21 +14,22 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#F6EFE3,#14131A);--paper:light-dark(#FCF8F0,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
---navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F6EFE3;
+--bg:light-dark(#F1F0F7,#14131A);--paper:light-dark(#FFFFFF,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
+--navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F8F6FC;
 --line:light-dark(rgba(33,22,80,.13),rgba(239,231,214,.14));
 --red:#9D352F;--blk:#22232E;--sky:#589AC7;--grn:#116E56;--pur:#593888;--pink:#A84E7C;
---serif:"Fraunces",ui-serif,serif;--sans:"Outfit",system-ui,sans-serif;--r:16px}
+--serif:"Fraunces",ui-serif,serif;--sans:"Source Sans 3",system-ui,sans-serif;--r:12px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;font-optical-sizing:auto}
 h1{font-size:clamp(34px,8.5vw,52px)}h2{font-size:clamp(22px,5vw,27px)}h3{font-size:19px}
-p{margin:.4em 0}
+p{margin:.4em 0;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--goldl);outline-offset:3px}
@@ -38,12 +39,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--tab,var(--navy2));color:var(--on,var(--cream));font-weight:500;transition:transform .15s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
+.lnk{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px;font-weight:500}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.gold{background:var(--goldl);color:#1C1838}
 .muted{color:var(--soft)}
 .small{font-size:14.5px}
 .tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 11px;border-radius:999px;background:var(--line)}
-.card{background:var(--paper);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);border-radius:var(--r);padding:22px}
+.card{background:var(--paper);border-radius:var(--r);padding:22px}
 .sec{margin:36px 0}
 .sec>h2{margin-bottom:14px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -63,14 +65,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 @media(min-width:760px){.band p{max-width:44ch}}
 
 /* hero da tela Hoje */
-.hero{background:var(--bg);padding-top:env(safe-area-inset-top)}
+.hero{padding-top:env(safe-area-inset-top)}
 .hero .art{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 30%}
 .hero .wrap{padding-top:22px}
 .hero .kicker{font-size:15px;color:var(--soft)}
 .hero h1{margin:4px 0 8px;color:light-dark(var(--navy2),var(--ink))}
 .hero p{color:var(--soft);max-width:38ch;margin:0}
 @media(min-width:760px){.hero .in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:center;gap:48px;padding:40px 20px 8px}
- .hero .art{aspect-ratio:1;border-radius:6px;order:2}
+ .hero .art{aspect-ratio:1;border-radius:var(--r);order:2}
  .hero .wrap{margin:0;padding:0}}
 
 /* navegação */
@@ -101,7 +103,7 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .jacb h2{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
 .jac{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.3;font-weight:500;margin:10px auto 8px;max-width:24ch}
 .jacb .gem{display:block;width:10px;height:10px;margin:0 auto 14px;transform:rotate(45deg);background:var(--goldl)}
-.start{background:var(--paper);border-radius:var(--r);padding:22px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.start{background:var(--paper);border-radius:var(--r);padding:22px}
 .start ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
 .start li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
 .start li::before{content:counter(s);position:absolute;left:2px;top:-3px;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--gold)}
@@ -123,6 +125,9 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
 .shelf::-webkit-scrollbar{display:none}
 .book{flex:0 0 138px;align-self:flex-start;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left}
+.book.first{flex-basis:188px}
+.book .fi{display:block;font-size:13px;font-weight:600;color:var(--gold);margin-top:10px}
+.book .fi+.bt{margin-top:2px}
 .book .bt{display:block;font-size:14.5px;font-weight:500;line-height:1.3;margin-top:10px}
 .book .ba{display:block;font-size:13px;color:var(--soft);line-height:1.3;margin-top:2px}
 .cover{display:block;width:100%;aspect-ratio:300/440;height:auto;object-fit:cover;border-radius:3px 6px 6px 3px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(18,14,45,.2),0 14px 24px -14px rgba(18,14,45,.6);transition:transform .2s}
@@ -133,7 +138,7 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .sheet{position:fixed;inset:0;z-index:40;display:none}
 .sheet.on{display:block}
 .sheet .bg{position:absolute;inset:0;background:rgba(18,14,45,.6)}
-.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;animation:up .28s ease}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow:auto;background:var(--bg);border-radius:var(--r) var(--r) 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;animation:up .28s ease}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 .sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);font-size:22px;line-height:1}
 .bk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:end;margin-bottom:8px;padding-right:40px}
@@ -162,8 +167,9 @@ dl.info dd{margin:4px 0 0;font-size:17px}
 
 /* oração */
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:999px;margin:22px 0}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg button{min-height:44px;border:0;border-radius:999px;background:transparent;font-size:14.5px}
-.seg button.on{background:var(--paper);font-weight:600;box-shadow:0 1px 3px rgba(18,14,45,.15)}
+.seg button.on{background:var(--paper);font-weight:600}
 .lvl{margin:30px 0 8px;display:flex;align-items:baseline;gap:10px}
 .lvl small{color:var(--soft);font-size:14.5px}
 details.pr{border-bottom:1px solid var(--line)}
@@ -188,12 +194,12 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .beads{width:100%;max-width:320px;margin:0 auto;display:block;touch-action:manipulation;cursor:pointer}
 .beads .b{fill:var(--bg);stroke:var(--gold);stroke-width:1.6;transition:fill .2s}
 .beads .b.done{fill:var(--gold)}
-.beads .b.now{fill:light-dark(var(--navy2),#F6EFE3);stroke:var(--gold);stroke-width:2.2}
+.beads .b.now{fill:light-dark(var(--navy2),#F8F6FC);stroke:var(--gold);stroke-width:2.2}
 .beads .halo{color:var(--gold);transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.halo{animation:none!important}.view.on,.sheet .pn{animation:none}.book .cover{transition:none}}
 .beads .cord{fill:none;stroke:var(--gold);stroke-width:1;opacity:.5}
-.say{min-height:200px;background:var(--paper);border-radius:var(--r);padding:20px 22px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
+.say{min-height:200px;background:var(--paper);border-radius:var(--r);padding:20px 22px}
 .say .st{font-size:14px;color:var(--soft)}
 .say h3{font-size:24px;margin:6px 0 10px}
 .say .tx{white-space:pre-line;font-size:17px;line-height:1.7}
@@ -202,8 +208,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 /* grupo */
 .min{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.min li{border-radius:4px 14px 14px 4px;background:var(--c);color:var(--cream);font-weight:500;font-size:17px}
-.min a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 20px;color:inherit;text-decoration:none;border-radius:4px 14px 14px 4px;background:var(--c);color:var(--cream);font-weight:500;font-size:17px}
+.min li{border-radius:var(--r);background:var(--c);color:var(--cream);font-weight:500;font-size:17px}
+.min a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 20px;color:inherit;text-decoration:none;border-radius:var(--r);background:var(--c);color:var(--cream);font-weight:500;font-size:17px}
 .min li.lt{color:var(--navy)}
 .min em{font-style:normal;font-weight:400;opacity:.85}
 .min li small{display:block;font-size:13px;font-weight:400;opacity:.85;line-height:1.2}
@@ -223,10 +229,9 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .btn:disabled.busy{opacity:.7}
 .note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
 .ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
-.acb,.thm{position:fixed;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
+.acb{position:fixed;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14.5px}
 .acb{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;font-weight:500;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acb.on{border-color:var(--goldl)}
-.thm{bottom:calc(86px + env(safe-area-inset-bottom));right:10px;top:auto;z-index:15;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:13.5px;box-shadow:0 4px 14px -6px rgba(18,14,45,.4)}
 
 /* vitral de fundo: desenho em linha, quase da cor do fundo */
 #v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.672}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.676}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.64}
@@ -243,11 +248,12 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
  nav.tabs a svg{width:20px;height:20px}
  nav.tabs a.on::before{top:auto;bottom:-1px;left:16px;right:16px;border-radius:3px 3px 0 0}
- .thm{bottom:18px;right:18px}
  .acb{position:fixed;top:10px;right:max(32px,calc((100vw - 1120px)/2 + 32px));z-index:30}
  nav.tabs .in::after{content:"";flex:none;width:118px}
  .view>*:not(.vit){position:relative;z-index:1}
  .vit{position:fixed;z-index:0;top:84px;height:calc(100vh - 110px);width:auto;max-width:44vw;right:max(16px,calc((100vw - 1440px)/2));margin:0}
+ .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);mask-composite:intersect}
+ #v-hoje .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%)}
  #v-hoje .vit{right:auto;left:max(16px,calc((100vw - 1440px)/2))}
  /* topos */
  .band{padding:72px 0 76px}
@@ -260,18 +266,18 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .hq{display:block}.hq p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 22px}
  /* hoje em duas colunas */
  #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
- #h-start{grid-column:1/-1}
- #h-read{grid-column:1;grid-row:2;scroll-margin-top:84px}
- #v-hoje .s-hab{grid-column:1;grid-row:3}
- #v-hoje .s-ter{grid-column:2;grid-row:2/4;margin-top:24px}
+ #h-start{grid-column:1;grid-row:1}
+ #h-read{grid-column:2;grid-row:1;scroll-margin-top:84px}
+ #v-hoje .s-hab{grid-column:1;grid-row:2}
+ #v-hoje .s-ter{grid-column:2;grid-row:2;margin-top:24px}
  #v-hoje .s-ter>h2{display:none}
- #v-hoje .jacb{grid-column:1/-1;grid-row:4}
+ #v-hoje .jacb{grid-column:1/-1;grid-row:3}
  /* livros: trilha em linha */
  .trail{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:48px;align-items:start;padding-top:34px;border-top:1px solid var(--line)}
  .trail:first-child{border-top:0}
  .trail h2{grid-column:1;grid-row:1}.trail>p{grid-column:1;grid-row:2}
  .trail .shelf{grid-column:2;grid-row:1/4;gap:28px}
- .book{flex-basis:168px}
+ .book{flex-basis:168px}.book.first{flex-basis:236px}
  /* plano */
  #v-plano>.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}
  .pside{position:sticky;top:88px}
@@ -389,6 +395,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
    <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
   <div class="sec"><h2>Instagram</h2>
    <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
+  <div class="sec"><h2>Aparência</h2><div class="seg s3" id="g-tema" role="group" aria-label="Tema"><button type="button" data-t="auto">Automático</button><button type="button" data-t="light">Claro</button><button type="button" data-t="dark">Escuro</button></div></div>
   <p class="note" id="g-note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
  </div>
 <div class="vit" aria-hidden="true"></div>
@@ -398,13 +405,12 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="pn"><button class="x" data-close aria-label="Fechar">×</button><div id="sheet-c"></div></div></div>
 
 <button class="acb" id="acb" type="button" hidden>Entrar</button>
-<button class="thm" id="thm" type="button" title="Botão temporário para comparar os temas">Tema claro</button>
 <nav class="tabs" aria-label="Seções"><div class="in">
  <a href="#hoje" data-v="hoje" style="--c:var(--grn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Hoje</a>
  <a href="#biblioteca" data-v="biblioteca" style="--c:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.5-1 3 15-3.5 1z"/></svg>Livros</a>
  <a href="#plano" data-v="plano" style="--c:var(--pur)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Plano</a>
- <a href="#oracao" data-v="oracao" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="3" r="1"/><circle cx="6" cy="9" r="1"/><circle cx="18" cy="9" r="1"/><path d="M12 15v3M10 20h4M12 18v4"/></svg>Oração</a>
- <a href="#grupo" data-v="grupo" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-2 3-5 4-5 8a5 5 0 0010 0c0-4-3-5-5-8z"/><path d="M12 14c-1 1-1.5 2-1 3.5"/></svg>Grupo</a>
+ <a href="#oracao" data-v="oracao" style="--c:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="3" r="1"/><circle cx="16.2" cy="4.8" r="1"/><circle cx="18" cy="9" r="1"/><circle cx="16.2" cy="13.2" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="7.8" cy="13.2" r="1"/><circle cx="6" cy="9" r="1"/><circle cx="7.8" cy="4.8" r="1"/><path d="M12 16.5v2M12 18.5v3.5M10.2 20h3.6"/></svg>Oração</a>
+ <a href="#grupo" data-v="grupo" style="--c:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7.5" r="3"/><circle cx="4.8" cy="9.5" r="2.2"/><circle cx="19.2" cy="9.5" r="2.2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM1.8 18.5v-.8a3.6 3.6 0 0 1 3.6-3.6M22.2 18.5v-.8a3.6 3.6 0 0 0-3.6-3.6"/></svg>Grupo</a>
 </div></nav>
 
 <script>
@@ -419,16 +425,16 @@ const TRAILS=[
  {id:"a",name:"Aprofundando",color:"--pur",desc:"Para ir mais fundo na oração."}];
 const MBC="https://bibliotecacatolica.com.br/loja/produtos/",AMZ="https://www.amazon.com.br/s?k=";
 const BOOKS=[
- {t:"A Fé Explicada",a:"Pe. Leo J. Trese",tr:"c",s:"Explica o Credo, os Mandamentos, os sacramentos e a oração em linguagem simples.",h:"Entender o que a Igreja ensina e saber responder às dúvidas dos amigos.",l:"https://lp.bibliotecacatolica.com.br/fe-explicada",w:"Minha Biblioteca Católica"},
- {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"c",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Ver, numa história que prende, por que a fé católica tem base na Bíblia.",l:AMZ+"Todos+os+caminhos+levam+a+Roma+Scott+Hahn",w:"Amazon"},
- {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"c",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Rezar 5 minutos por dia com um ponto só, sem precisar ler muito.",l:AMZ+"Caminho+Sulco+e+Forja+Quadrante",w:"Amazon"},
- {t:"O Banquete do Cordeiro",a:"Scott Hahn",tr:"r",s:"Mostra a Missa à luz do Apocalipse: o céu acontecendo no altar.",h:"Parar de achar a Missa repetitiva e entender cada parte dela.",l:AMZ+"O+Banquete+do+Cordeiro+Scott+Hahn",w:"Amazon"},
- {t:"História da Igreja",a:"Edição Minha Biblioteca Católica",tr:"r",s:"Os 2 mil anos da Igreja, das origens até hoje.",h:"Responder a acusações comuns, como Cruzadas e Inquisição, e ver que a Igreja atravessou crises piores.",l:MBC+"historia-da-igreja-marcas-da-presenca-de-cristo-no-mundo",w:"Minha Biblioteca Católica"},
- {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"r",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Transformar o amor a Jesus em atitudes concretas: paciência, humildade, perdão.",l:MBC+"a-pratica-do-amor-a-jesus-cristo",w:"Minha Biblioteca Católica"},
- {t:"Catecismo Maior de São Pio X",a:"São Pio X",tr:"r",s:"A doutrina em perguntas e respostas curtas, publicado em 1905.",h:"Tirar uma dúvida rápida. Para a doutrina atual, a referência é o Catecismo da Igreja Católica, que já está no plano de leitura.",l:AMZ+"Catecismo+Maior+de+S%C3%A3o+Pio+X",w:"Amazon"},
- {t:"Jesus de Nazaré",a:"Joseph Ratzinger (Bento XVI)",tr:"a",s:"Um papa teólogo lê os Evangelhos para mostrar quem Jesus realmente é.",h:"Conhecer Jesus com profundidade e ter firmeza diante de quem diz que os Evangelhos são lenda.",l:MBC+"jesus-de-nazare",w:"Minha Biblioteca Católica"},
- {t:"As Moradas do Castelo Interior",a:"Santa Teresa d'Ávila",tr:"a",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Entender as etapas da vida de oração e onde você está nela.",l:MBC+"as-moradas-do-castelo-interior",w:"Minha Biblioteca Católica"},
- {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"a",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Aprender a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:AMZ+"Exerc%C3%ADcios+Espirituais+Santo+In%C3%A1cio+de+Loyola",w:"Amazon"}];
+ {t:"A Fé Explicada",a:"Pe. Leo J. Trese",tr:"c",s:"Explica o Credo, os Mandamentos, os sacramentos e a oração em linguagem simples.",h:"Para entender o que a Igreja ensina e responder às dúvidas dos amigos.",l:"https://lp.bibliotecacatolica.com.br/fe-explicada",w:"Minha Biblioteca Católica"},
+ {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"c",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Mostra, numa história que prende, onde a fé católica se apoia na Bíblia.",l:AMZ+"Todos+os+caminhos+levam+a+Roma+Scott+Hahn",w:"Amazon"},
+ {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"c",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Cinco minutos de oração por dia, com um ponto só e sem muita leitura.",l:AMZ+"Caminho+Sulco+e+Forja+Quadrante",w:"Amazon"},
+ {t:"O Banquete do Cordeiro",a:"Scott Hahn",tr:"r",s:"Mostra a Missa à luz do Apocalipse: o céu acontecendo no altar.",h:"Depois dele a Missa deixa de parecer repetitiva: cada parte tem sentido.",l:AMZ+"O+Banquete+do+Cordeiro+Scott+Hahn",w:"Amazon"},
+ {t:"História da Igreja",a:"Edição Minha Biblioteca Católica",tr:"r",s:"Os 2 mil anos da Igreja, das origens até hoje.",h:"Responde às acusações mais comuns, como Cruzadas e Inquisição, e mostra que a Igreja já passou por crises piores.",l:MBC+"historia-da-igreja-marcas-da-presenca-de-cristo-no-mundo",w:"Minha Biblioteca Católica"},
+ {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"r",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Põe o amor a Jesus em atitudes do dia a dia, como ter paciência e saber perdoar.",l:MBC+"a-pratica-do-amor-a-jesus-cristo",w:"Minha Biblioteca Católica"},
+ {t:"Catecismo Maior de São Pio X",a:"São Pio X",tr:"r",s:"A doutrina em perguntas e respostas curtas, publicado em 1905.",h:"Boa para tirar uma dúvida rápida. Para a doutrina atual, use o Catecismo da Igreja Católica, que já está no plano de leitura.",l:AMZ+"Catecismo+Maior+de+S%C3%A3o+Pio+X",w:"Amazon"},
+ {t:"Jesus de Nazaré",a:"Joseph Ratzinger (Bento XVI)",tr:"a",s:"Um papa teólogo lê os Evangelhos para mostrar quem Jesus realmente é.",h:"Ajuda a conhecer Jesus a fundo e a ter firmeza diante de quem chama os Evangelhos de lenda.",l:MBC+"jesus-de-nazare",w:"Minha Biblioteca Católica"},
+ {t:"As Moradas do Castelo Interior",a:"Santa Teresa d'Ávila",tr:"a",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Mostra as etapas da vida de oração e ajuda a ver em qual delas você está.",l:MBC+"as-moradas-do-castelo-interior",w:"Minha Biblioteca Católica"},
+ {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"a",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Ensina a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:AMZ+"Exerc%C3%ADcios+Espirituais+Santo+In%C3%A1cio+de+Loyola",w:"Amazon"}];
 
 const PN="Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.";
 const AM="Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.";
@@ -518,7 +524,7 @@ function renderHoje(){
  $("#h-read").innerHTML=`<div class="hd"><div class="dn"><b class="num">${n}</b><small>${readCount()} de 365</small></div><div><h2>Leitura do dia ${n}</h2>${done?`<p class="muted small" style="margin:4px 0 0">Feito! Amanhã tem o dia ${n+1}.</p>`:""}${pre}</div></div>${refsHTML(n)}
  <div class="ft"><button class="btn${done?" ghost":""}" data-read="${n}">${done?"Lido. Desmarcar":"Marcar como lido"}</button>
  <span class="streak">${st?`<b class="num">${st}</b> ${st===1?"dia seguido":"dias seguidos"}`:""}</span></div>`;
- {const r=PLAN[n-1],mm=MYS[WEEK[now.getDay()]];$("#h-quick").innerHTML=`<p>Hoje: dia ${n} do plano, ${esc(r[0])}, ${esc(r[1])} e ${esc(r[2])}. Terço com os mistérios ${mm[0].toLowerCase()}.</p><div class="row"><a class="btn" href="#h-read" data-go="h-read">${done?"Leitura feita":"Ler o dia "+n}</a><a class="btn ghost" href="#oracao" data-t="rosario">Rezar o terço</a></div>`}
+ {const r=PLAN[n-1],mm=MYS[WEEK[now.getDay()]];$("#h-quick").innerHTML=`<p>Hoje: dia ${n} do plano, ${nb(r[0])}, ${nb(r[1])} e ${nb(r[2])}. Terço com os mistérios ${mm[0].toLowerCase()}.</p><div class="row"><a class="btn" href="#h-read" data-go="h-read">${done?"Leitura feita":"Ler o dia "+n}</a><a class="lnk" href="#oracao" data-t="rosario">Rezar o terço</a></div>`}
  const j=JAC[dayOfYear%JAC.length];$("#h-jac").textContent=j[0];
  const m=MYS[WEEK[now.getDay()]];
  $("#h-terco").innerHTML=`<div class="terc"><p style="margin-top:0">Mistérios ${m[0].toLowerCase()}</p><ol>${m[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
@@ -530,10 +536,11 @@ function renderHoje(){
 
 /* ---------- biblioteca ---------- */
 const CAPA=["fe","roma","caminho","banquete","historia","pratica","piox","jesus","castelo","exercicios"];
+const nb=t=>`<span style="white-space:nowrap">${esc(t)}</span>`;
 const RIB=c=>`<svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" fill="var(${c})"/></svg>`;
 function cover(b,i){return `<img class="cover" src="capas/${CAPA[i]}.webp" alt="Capa de ${esc(b.t)}" width="300" height="440" loading="lazy">`}
 function renderLib(){
- $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book" data-b="${i}">${cover(b,i)}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
+ $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book${BOOKS.findIndex(x=>x.tr===t.id)===i?" first":""}" data-b="${i}">${cover(b,i)}${BOOKS.findIndex(x=>x.tr===t.id)===i?'<span class="fi">Comece por este</span>':""}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
 }
 function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
  $("#sheet-c").innerHTML=`<div class="bk">${cover(b,i)}<div><span class="tag">Trilha ${tr.name.toLowerCase()}</span><h3 style="margin-top:8px">${esc(b.t)}</h3><div class="muted">${esc(b.a)}</div></div></div>
@@ -544,8 +551,7 @@ function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
 /* ---------- plano ---------- */
 function renderPlano(){
  const c=readCount(),p=c/365,R=48,C=2*Math.PI*R,cur=currentDay();
- $("#p-top").innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(-40 -40) scale(1)" style="color:var(--gold);opacity:.5"><use href="#rays"/></g>
-  <circle cx="60" cy="60" r="${R}" fill="var(--paper)" stroke="var(--line)" stroke-width="8"/>
+ $("#p-top").innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">  <circle cx="60" cy="60" r="${R}" fill="var(--paper)" stroke="var(--line)" stroke-width="8"/>
   <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/>
   <text x="60" y="58" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="26" fill="currentColor">${c}</text><text x="60" y="78" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">de 365</text></svg>
   <div><h2>${c?`Você está no dia ${cur}`:"Comece pelo dia 1"}</h2><p class="muted small">${streak()?`${streak()} ${streak()===1?"dia seguido":"dias seguidos"}`:""}</p>
@@ -617,7 +623,7 @@ function step(d){if(TS[TI].end&&d>0){TI=0}else TI=Math.max(0,Math.min(TS.length-
 function seg(name){document.querySelectorAll("#o-seg button").forEach(b=>{const on=b.dataset.s===name;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  ["terco","oracoes","jac","hab"].forEach(n=>$("#o-"+n).hidden=n!==name)}
 
-function renderGrupo(){$("#g-min").innerHTML=MIN.map(m=>`<li style="--c:var(${m[1]})"${m[1]==="--sky"?' class="lt"':""}><a href="https://www.instagram.com/${m[3]}/" target="_blank" rel="noopener"><span>${m[0]}${m[2]?` <em>(${m[2]})</em>`:""}<small>@${m[3]}</small></span><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" fill="currentColor"/></svg></a></li>`).join("")}
+function renderGrupo(){$("#g-min").innerHTML=MIN.map(m=>`<li style="--c:var(${m[1]})"${m[1]==="--sky"?' class="lt"':""}><a href="https://www.instagram.com/${m[3]}/" target="_blank" rel="noopener"><span>${m[0]}${m[2]?` <em>(${m[2]})</em>`:""}<small>@${m[3]}</small></span></a></li>`).join("")}
 
 /* ---------- routing ---------- */
 const VIEWS=["hoje","biblioteca","plano","oracao","grupo"];
@@ -649,11 +655,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sheet").classLis
  if($("#v-oracao").classList.contains("on")&&!$("#o-terco").hidden&&!e.target.closest("input")){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}});
 window.addEventListener("hashchange",route);
 /* botão temporário de tema */
-{const R=document.documentElement,B=$("#thm");
- const cur=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
- const lbl=()=>B.textContent=cur()==="dark"?"Ver tema claro":"Ver tema escuro";
- try{const v=localStorage.getItem("ruah.tema");if(v)R.dataset.theme=v}catch(e){}
- lbl();B.addEventListener("click",()=>{R.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("ruah.tema",R.dataset.theme)}catch(e){}lbl()});}
+{const R=document.documentElement,T=$("#g-tema");
+ let v="auto";try{v=localStorage.getItem("ruah.tema")||"auto"}catch(e){}
+ const set=x=>{v=x;if(x==="auto")delete R.dataset.theme;else R.dataset.theme=x;try{localStorage.setItem("ruah.tema",x)}catch(e){}T.querySelectorAll("button").forEach(b=>{const on=b.dataset.t===x;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})};
+ set(v);T.addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.t)})}
 
 /* ---------- conta: salva o progresso na planilha da coordenação ---------- */
 const API="https://script.google.com/macros/s/AKfycby2vl-iIDug794LzxDn7M8srezcQJy1QuFqgQ-HplB7SyCSseDTmpFgGMGGEn065S7IqQ/exec";

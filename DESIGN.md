@@ -16,7 +16,7 @@ Aparece em: topo de cada aba, cor dos botões e marcações da aba, marcador da 
 ## 2. Paleta e papéis
 Paleta refeita em 16/12: as seis cores dos ministérios são tons de joia da mesma família (mesma força, leve puxada para o frio do marinho), cada uma com um tom claro para fundos.
 - **Marinho Ruah** (#211650) — cor do grupo; campos cheios, navegação, títulos.
-- **Creme papel** (#F6EFE3) — fundo de leitura.
+- **Papel de missal** (#F1F0F7 claro, cartões #FFFFFF) — fundo de leitura. Tingido para o marinho do grupo (#211650), não para o bege: o creme + serifa + dourado é o padrão de segunda geração dos sites gerados. (18/12)
 - **Tinta** (#1C1838) — texto sobre creme (nunca #000).
 - **Dourado** (#CCA459 no escuro, #AA7D2D sobre creme) — ornamentos, contas, foco. Único acento.
 - Ministérios (cor · tom claro · cor do texto por cima):
@@ -31,8 +31,8 @@ Paleta refeita em 16/12: as seis cores dos ministérios são tons de joia da mes
 
 ## 3. Tipografia
 - Títulos: Fraunces (serifada moderna, peso 600), tracking levemente fechado, 28–44px.
-- Texto: Outfit 400/500, 16–17px, entrelinha 1.6, até 65 caracteres.
-- Números de dia e referências bíblicas: Outfit com algarismos tabulares.
+- Texto: Source Sans 3 400/500, 17px, entrelinha 1.6, até 65 caracteres.
+- Números de dia e referências bíblicas: Source Sans 3 (zero sem corte, números claros).
 - Proibido: Inter, serifas genéricas (Times, Georgia) como display, Big Shoulders e outras letras condensadas de cartaz.
 
 ## 4. Componentes
@@ -66,3 +66,15 @@ Emojis, Inter, #000, brilho neon, gradiente roxo, três cartões iguais em linha
 
 ## 10. Vitral de fundo (17/12)
 Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou máscara transparente) quase da cor do fundo: Hoje=Pentecostes, Livros=Cordeiro, Plano=Chi-Rô, Oração=Eucaristia, Grupo=Pães e peixes. Arquivos `img/vitral-*.webp`, aplicados por CSS mask (`.vit`). No celular fica inteiro no fim da aba (Sorgi preferiu assim, testado o fixo); no computador fica fixo ao lado, atrás dos cartões. Pendentes: chaves de Pedro (Grupo) e correções no cordeiro e nos peixes.
+
+## 11. Ajustes da auditoria antislop (18/12)
+- Fonte do texto: Source Sans 3 (desenhada para leitura longa em tela, com números claros). Troca do Outfit, que está na lista de padrões. Testei a Atkinson Hyperlegible, mas o zero cortado em datas e telefone ficou estranho.
+- Um raio só: 12px (`--r`) para cartões, folha do livro, faixas de ministério e campos. Totalmente redondo só em botões, etiquetas e controles segmentados. Capas de livro seguem o objeto real.
+- Um material só: cartões separados por preenchimento branco, sem borda e sem sombra. Sombra só nas capas dos livros (objeto físico). Filetes só dentro de listas.
+- Raios dourados só na pomba do cartaz e no halo da conta atual do terço. Saíram do anel do Plano.
+- Títulos com `text-wrap:balance` (sem palavra órfã).
+- Livros: a primeira capa de cada trilha é maior e marcada "Comece por este".
+- Faixas dos ministérios sem fita; ícones do menu: terço (Oração) e pessoas (Grupo).
+- Tema: botão flutuante saiu; agora há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo.
+- Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.
+- Pendente (imagens): ver /mnt/project-files/site-ruah/texturas/NOTAS-IMAGENS.md.

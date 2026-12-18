@@ -79,3 +79,8 @@ Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou más
 - Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.
 - Pendente (imagens): ver /mnt/project-files/site-ruah/texturas/NOTAS-IMAGENS.md.
 - Plano: os 365 dias são agrupados por mês (Janeiro a Dezembro, dias 1 a 365 em 2027) em seções que abrem e fecham; abre só o mês do dia atual. (18/12)
+
+## 12. Missal (18/12, opção A aprofundada)
+- Régua dupla dourada na base de cada faixa; fita marcadora na cor da aba nos cartões principais; moldura interna (filete duplo) em cartões, faixas de ministério e folha do livro; mistérios em romano vermelho; prateleira dourada sob as capas; ornamento (dois filetes e um ponto) sob os títulos de seção; legendas em itálico vermelho ("rubricas"); cantos de 4px; grão de papel bem fraco.
+- Inicial decorada (Cinzel Decorative, vermelho) só nas orações longas (a partir de 350 caracteres: Credo, Salve Rainha, Vinde Espírito Santo). Nunca em textos curtos, no terço, em listas ou em avisos.
+- Modo escuro: topo da aba Oração usa texto creme e filetes dourados (o marinho não tinha contraste); rubricas em salmão #E58A80.

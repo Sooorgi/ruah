@@ -243,9 +243,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 #v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.702}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.737}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.66}@media(max-width:1023px){#v-grupo .vit2{display:none}}#v-grupo .vit2{--vit:url(img/vitral-chaves.webp);--vr:0.737;margin-top:0}
 .vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
 
-.logo{position:absolute;right:22px;top:calc(66px + env(safe-area-inset-top));width:104px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;pointer-events:none}
+.logo{position:absolute;right:22px;top:calc(58px + env(safe-area-inset-top));width:88px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;pointer-events:none}
 @media(min-width:1024px){.logo{right:max(40px,calc((100vw - 1120px)/2 + 40px));top:50%;transform:translateY(-50%);width:130px}}
-#v-grupo .band .wrap{padding-right:140px}
 .min li.lt a{color:var(--navy)}
 .ck[style*="--sky"][aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23211650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
@@ -428,7 +427,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 <!-- GRUPO -->
 <section class="view" id="v-grupo">
  <header class="band"><div class="logo" role="img" aria-label="Sopro do Espírito, Ruah"></div>
-  <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana, em Londrina.</p></div>
+  <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana.</p></div>
  </header>
  <div class="wrap">
   <div class="sec s-min"><h2>Ministérios</h2><ul class="min" id="g-min"></ul></div>
@@ -500,25 +499,26 @@ const PRAYERS=[
  ["s","Vinde, Espírito Santo","Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Enviai o vosso Espírito e tudo será criado, e renovareis a face da terra.\nOremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que, no mesmo Espírito, saibamos o que é reto e gozemos sempre da sua consolação. Por Cristo, Senhor nosso. Amém."],
  ["s","Salve Rainha",SR],
  ["s","Ato de contrição","Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois infinitamente bom e amável. Prometo, com a vossa graça, esforçar-me para ser bom. Meu Jesus, misericórdia!"],
- ["s","Antes das refeições","Abençoai, Senhor, a nós e a estes alimentos que vamos tomar. Dai pão a quem tem fome e fome de justiça a quem tem pão. Amém."],
- ["r","Credo",CR],
  ["r","Oferecimento do dia","Ó meu Deus, eu vos ofereço todas as orações, trabalhos, alegrias e sofrimentos deste dia, em união com o Sagrado Coração de Jesus, pelas intenções do Santo Padre e de toda a Igreja. Amém."],
  ["r","Ângelus (meio-dia)","V. O Anjo do Senhor anunciou a Maria.\nR. E ela concebeu do Espírito Santo. Ave Maria...\nV. Eis aqui a serva do Senhor.\nR. Faça-se em mim segundo a vossa palavra. Ave Maria...\nV. E o Verbo se fez carne.\nR. E habitou entre nós. Ave Maria...\nV. Rogai por nós, Santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo.\nOremos: Infundi, Senhor, nós vos pedimos, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Cristo, vosso Filho, por sua paixão e morte sejamos conduzidos à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém."],
  ["r","À vossa proteção","À vossa proteção recorremos, Santa Mãe de Deus. Não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém."],
  ["r","Consagração a Nossa Senhora","Ó minha Senhora, ó minha Mãe, eu me ofereço todo a vós, e em prova da minha devoção para convosco, vos consagro neste dia meus olhos, meus ouvidos, minha boca, meu coração e inteiramente todo o meu ser. E porque assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Amém."],
  ["r","São Miguel Arcanjo","São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos, e vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém."],
  ["r","Comunhão espiritual","Eu quisera, Senhor, receber-vos com aquela pureza, humildade e devoção com que vos recebeu a vossa Santíssima Mãe, com o espírito e o fervor dos santos.\n(Para quando não dá para comungar.)"],
+ ["f","Credo (Símbolo dos Apóstolos)",CR],
+ ["f","Credo Niceno-Constantinopolitano","Creio em um só Deus, Pai todo-poderoso, criador do céu e da terra, de todas as coisas visíveis e invisíveis. Creio em um só Senhor, Jesus Cristo, Filho Unigênito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, Luz da Luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por ele todas as coisas foram feitas. E por nós, homens, e para nossa salvação, desceu dos céus: e se encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado. Ressuscitou ao terceiro dia, conforme as Escrituras, e subiu aos céus, onde está sentado à direita do Pai. E de novo há de vir, em sua glória, para julgar os vivos e os mortos; e o seu reino não terá fim.\nCreio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: ele que falou pelos profetas. Creio na Igreja, una, santa, católica e apostólica. Professo um só batismo para remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há de vir. Amém."],
  ["f","Lembrai-vos","Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado. Animado eu, pois, com igual confiança, a vós, ó Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Verbo de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém."],
  ["f","Alma de Cristo","Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro de vossas chagas, escondei-me. Não permitais que me separe de vós. Do espírito maligno, defendei-me. Na hora da minha morte, chamai-me e mandai-me ir para vós, para que com os vossos santos vos louve por todos os séculos dos séculos. Amém.\n(Para depois da Comunhão.)"]];
 
+const OBR=["ms","mt"];
 const LV={s:["Semente","para quem está começando"],r:["Raiz","para firmar"],f:["Fruto","para ir mais fundo"]};
 
 const JAC=[["Meu Jesus, eu confio em vós!"],["Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso."],["Sagrado Coração de Jesus, eu confio em vós."],["Vinde, Espírito Santo!"],["Senhor, aumentai a minha fé."],["Meu Deus e meu tudo!","São Francisco de Assis"],["Senhor, que eu veja!","Mc 10,51"],["Senhor, tu sabes tudo, tu sabes que eu te amo.","Jo 21,17"],["Fala, Senhor, que o teu servo escuta.","1Sm 3,10"],["Doce Coração de Maria, sede a minha salvação."],["Ó Maria concebida sem pecado, rogai por nós que recorremos a vós."],["Mãe, a ti me entrego."],["São José, rogai por nós."],["Tudo por Jesus, nada sem Maria."],["Jesus, Maria, José, minha família vossa é."],["Bendito seja Deus!"],["Seja feita a vossa vontade."],["Jesus, eu vos amo."]];
 
 const HABITS=[
- ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","30 min","s"],["rf","Oração antes das refeições","Nas refeições","30 s","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
- ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["cf","Confissão","Uma vez por mês","","r"],
- ["mt","Pequena mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
+ ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","30 min","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
+ ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["cf","Confissão","","","r"],
+ ["mt","Mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
 
 const MYS={
  g:["Gozosos",["A Anunciação do Anjo a Maria","A visita de Maria a Isabel","O nascimento de Jesus em Belém","A apresentação de Jesus no Templo","Jesus perdido e encontrado no Templo"]],
@@ -574,9 +574,8 @@ function renderHoje(){
  const m=MYS[WEEK[now.getDay()]];
  $("#h-terco").innerHTML=`<div class="terc"><p style="margin-top:0">Mistérios ${m[0].toLowerCase()}</p><ol>${m[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
  <div class="row"><a class="btn" href="#oracao" data-t="rosario">Rezar o terço</a><a class="btn ghost" href="#oracao" data-t="amor">Terço do Amor</a></div>`;
- const hb=S.habits.map(id=>HABITS.find(h=>h[0]===id)).filter(Boolean);const lg=S.log[TODAY]||[];
- $("#h-hab").innerHTML=hb.length?hb.map(h=>`<label><input type="checkbox" data-h="${h[0]}"${lg.includes(h[0])?" checked":""}><span>${esc(h[1])}</span><span class="t">${esc(h[2])}</span></label>`).join("")
-  :`<p style="margin:0 0 12px">Escolha até 3 para marcar aqui todo dia.</p><a class="btn" href="#oracao" data-o="hab">Escolher hábitos</a>`;
+ const hb=OBR.concat(S.habits.filter(i=>!OBR.includes(i))).map(id=>HABITS.find(h=>h[0]===id)).filter(Boolean);const lg=S.log[TODAY]||[];
+ $("#h-hab").innerHTML=hb.map(h=>`<label><input type="checkbox" data-h="${h[0]}"${lg.includes(h[0])?" checked":""}><span>${esc(h[1])}</span><span class="t">${esc(h[2])}</span></label>`).join("")+(S.habits.length?"":`<p style="margin:14px 0 12px">Escolha até 3 para marcar aqui todo dia, além dos obrigatórios.</p><a class="btn" href="#oracao" data-o="hab">Escolher hábitos</a>`);
 }
 
 /* ---------- biblioteca ---------- */
@@ -625,7 +624,8 @@ function renderOracoes(){
 let HM=false;
 function renderHab(){
  $("#o-hab").innerHTML=`<h2>Meus hábitos</h2><p class="muted">Escolha até 3. Eles aparecem na tela Hoje.</p>`+(HM?`<p class="hmsg" id="hab-msg" role="status">Você já tem 3. Tire um para escolher outro.</p>`:"")+
- Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button></div>`}).join("")).join("")+
+ `<div class="lvl"><h3>Obrigatórios</h3></div>`+OBR.map(id=>HABITS.find(h=>h[0]===id)).map(h=>`<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><span class="muted small">Sempre em Hoje</span></div>`).join("")+
+ Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k&&!OBR.includes(h[0])).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button></div>`}).join("")).join("")+
  `<div class="sec ex"><h2>Exame de consciência rápido</h2><ol><li>Agradeça: o que de bom aconteceu hoje?</li><li>Peça luz: "Vinde, Espírito Santo, mostrai-me o meu dia como vós o vedes."</li><li>Reveja o dia: com Deus (rezei?), com os outros (como tratei minha família e meus amigos?), comigo (o que vi, o que disse, como usei o tempo e o celular?).</li><li>Peça perdão com o ato de contrição.</li><li>Proponha uma coisa só para amanhã.</li></ol></div>`;
 }
 

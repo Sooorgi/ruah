@@ -93,7 +93,12 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .today .hd h2{font-size:22px}
 .refs{list-style:none;margin:8px 0 0;padding:0 22px}
 .refs li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
-.refs li i{width:10px;height:10px;border-radius:2px;transform:rotate(45deg) translateY(-1px)}
+.refs li{grid-template-columns:44px minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:2px 0}
+.ck{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:var(--r)}
+.ck::before{content:"";width:22px;height:22px;box-sizing:border-box;border:2px solid var(--c);border-radius:var(--r);background:transparent;transition:background .15s}
+.ck[aria-pressed=true]::before{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ck:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.refs li.ok span,.refs li.ok b{opacity:.55}
 .refs li span{color:var(--soft);font-size:14px}
 .refs li b{font-weight:500;font-size:17px;text-align:right}
 .today .ft{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 22px 22px;border-top:1px solid var(--line)}
@@ -120,7 +125,6 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
 .shelf::-webkit-scrollbar{display:none}
 .book{flex:0 0 138px;align-self:flex-start;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left}
-.book.first{flex-basis:188px}
 .book .fi{display:block;font-size:13px;font-weight:600;color:var(--gold);margin-top:10px}
 .book .fi+.bt{margin-top:2px}
 .book .bt{display:block;font-size:14.5px;font-weight:500;line-height:1.3;margin-top:10px}
@@ -236,7 +240,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .acb.on{border-color:var(--goldl)}
 
 /* vitral de fundo: desenho em linha, quase da cor do fundo */
-#v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.731}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.737}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.66}#v-grupo .vit2{--vit:url(img/vitral-chaves.webp);--vr:0.737;margin-top:0}
+#v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.702}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.737}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.66}@media(max-width:1023px){#v-grupo .vit2{display:none}}#v-grupo .vit2{--vit:url(img/vitral-chaves.webp);--vr:0.737;margin-top:0}
 .vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
 
 .logo{width:130px;aspect-ratio:242/312;margin:0 0 22px -14px;background:var(--navy2,var(--ink));background:light-dark(var(--navy),var(--cream));-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
@@ -280,7 +284,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .trail:first-child{border-top:0}
  .trail h2{grid-column:1;grid-row:1}.trail>p{grid-column:1;grid-row:2}
  .trail .shelf{grid-column:2;grid-row:1/4;gap:28px}
- .book{flex-basis:168px}.book.first{flex-basis:236px}
+ .book{flex-basis:168px}
  /* plano */
  #v-plano>.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}
  .pside{position:sticky;top:88px}
@@ -471,7 +475,7 @@ const BOOKS=[
  {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"o",c:"pratica",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Põe o amor a Jesus em atitudes do dia a dia, como ter paciência e saber perdoar.",l:MF+"a-pratica-do-amor-de-jesus-cristo---aos-que-desejam-caminhar-rumo-a-perfeicao-1109083/p",w:"Martins Fontes"},
  {t:"Castelo Interior",a:"Santa Teresa d'Ávila",tr:"o",c:"castelo",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Mostra as etapas da vida de oração e ajuda a ver em qual delas você está.",l:MF+"castelo-interior-ou-moradas-991435/p",w:"Martins Fontes"},
  {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"m",c:"exercicios",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Ensina a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:MF+"exercicios-espirituais-1143034/p",w:"Martins Fontes"},
- {t:"Hora Santa",a:"Fulton J. Sheen",tr:"m",c:"horasanta",s:"Meditações para uma hora de adoração diante do Santíssimo, prática que Sheen manteve todos os dias por 60 anos.",h:"Ensina a ficar uma hora com Jesus sem se perder em distrações.",l:AMZ+"8554875796",w:"Amazon"},
+ {t:"Hora Santa",a:"Fulton J. Sheen",tr:"m",c:"horasanta",s:"Meditações para uma hora de adoração diante do Santíssimo, prática que Sheen manteve todos os dias por 60 anos.",h:"Ensina a ficar uma hora com Jesus sem se perder em distrações.",l:"https://www.amazon.com.br/dp/1998229653",w:"Amazon"},
  {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"m",c:"caminho",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Cinco minutos de oração por dia, com um ponto só e sem muita leitura.",l:MF+"caminho--sulco--forja-963850/p",w:"Martins Fontes"},
  {t:"Confissões",a:"Santo Agostinho",tr:"t",c:"confissoes",s:"A vida de Agostinho, da juventude longe de Deus até a conversão, contada como uma oração.",h:"Para quando a fé esfria ou o coração fica inquieto: ele passou por isso e achou resposta.",l:MF+"confissoes-de-santo-agostinho-805571/p",w:"Martins Fontes"},
  {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"t",c:"roma",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Mostra, numa história que prende, onde a fé católica se apoia na Bíblia.",l:MF+"todos-os-caminhos-levam-a-roma-973957/p",w:"Martins Fontes"},
@@ -525,7 +529,7 @@ const GROUP_START="2027-01-01";
 
 /* ---------- state ---------- */
 const KEY="ruah.v1";
-let S={mode:"livre",read:{},habits:[],log:{},seen:false};
+let S={mode:"livre",read:{},rp:{},habits:[],log:{},seen:false};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{S.em=Date.now();store();if(typeof queue==="function")queue()};
@@ -545,13 +549,12 @@ function nextUnread(){for(let i=1;i<=365;i++)if(!S.read[i])return i;return 365}
 function groupDay(){const d=Math.floor((parse(TODAY)-parse(GROUP_START))/864e5)+1;return d}
 function currentDay(){if(S.mode==="grupo"){const g=groupDay();return g<1?1:Math.min(g,365)}const td=Object.keys(S.read).filter(k=>S.read[k]===TODAY).map(Number);return td.length?Math.max(...td):nextUnread()}
 function streak(){const ds=new Set(Object.values(S.read));let n=0,d=parse(TODAY);if(!ds.has(iso(d)))d.setDate(d.getDate()-1);while(ds.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
-function toggleRead(n){if(S.read[n])delete S.read[n];else S.read[n]=TODAY;S.seen=true;save();renderHoje();renderPlano()}
+function toggleRead(n){S.rp=S.rp||{};if(S.read[n]){delete S.read[n];delete S.rp[n]}else{S.read[n]=TODAY;S.rp[n]=[1,1,1,1]}S.seen=true;save();renderHoje();renderPlano()}
+function toggleLine(n,i){S.rp=S.rp||{};const a=S.read[n]?[1,1,1,1]:(S.rp[n]||[0,0,0,0]).slice();a[i]=a[i]?0:1;if(a.every(Boolean)){S.read[n]=TODAY;S.rp[n]=a}else{delete S.read[n];S.rp[n]=a}S.seen=true;save();renderHoje();renderPlano()}
 
-function refsHTML(n){const r=PLAN[n-1];return `<ul class="refs">
- <li><i style="background:var(--red)"></i><span>Antigo Testamento</span><b>${esc(r[0])}</b></li>
- <li><i style="background:var(--pur)"></i><span>${/^(Sl)/.test(r[1])?"Salmos":"Sabedoria"}</span><b>${esc(r[1])}</b></li>
- <li><i style="background:var(--grn)"></i><span>Novo Testamento</span><b>${esc(r[2])}</b></li>
- <li><i style="background:var(--sky)"></i><span>Catecismo, §</span><b class="num">${esc(r[3])}</b></li></ul>`}
+function refsHTML(n){const r=PLAN[n-1],a=S.read[n]?[1,1,1,1]:((S.rp||{})[n]||[0,0,0,0]);
+ const L=[["Antigo Testamento",r[0],"--red"],[/^Sl/.test(r[1])?"Salmo":"Sabedoria",r[1],"--pur"],["Novo Testamento",r[2],"--grn"],["Catecismo, §",r[3],"--sky"]];
+ return `<ul class="refs">${L.map((x,k)=>`<li class="${a[k]?"ok":""}"><button type="button" class="ck" data-rp="${n},${k}" aria-pressed="${a[k]?"true":"false"}" aria-label="Concluir: ${esc(x[0])} ${esc(x[1])}" style="--c:var(${x[2]})"></button><span>${x[0]}</span><b${k===3?' class="num"':""}>${esc(x[1])}</b></li>`).join("")}</ul>`}
 
 /* ---------- hoje ---------- */
 function renderHoje(){
@@ -577,7 +580,7 @@ const nb=t=>`<span style="white-space:nowrap">${esc(t)}</span>`;
 const RIB=c=>`<svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:${c==="--blk"?"light-dark(var(--blk),#8E90A6)":`var(${c})`}"/></svg>`;
 function cover(b,i){return `<img class="cover" src="capas/${b.c}.webp" alt="Capa de ${esc(b.t)}" width="300" height="440" loading="lazy">`}
 function renderLib(){
- $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book${BOOKS.findIndex(x=>x.tr===t.id)===i?" first":""}" data-b="${i}">${cover(b,i)}${i===0?'<span class="fi">Comece por este</span>':""}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
+ $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book" data-b="${i}">${cover(b,i)}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
 }
 function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
  $("#sheet-c").innerHTML=`<div class="bk">${cover(b,i)}<div><span class="tag">${tr.name}</span><h3 style="margin-top:8px">${esc(b.t)}</h3><div class="muted">${esc(b.a)}</div></div></div>
@@ -679,8 +682,9 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
 document.addEventListener("click",e=>{
  if(e.target.closest("#p-days summary")){setTimeout(snapM,0);return}
  if(e.target.closest("[data-go]")){e.preventDefault();const g=$("#"+e.target.closest("[data-go]").dataset.go);g&&g.scrollIntoView({behavior:"smooth",block:"start"});return}
- const t=e.target.closest("[data-read],[data-b],[data-close],[data-mode],[data-hab],[data-kind],[data-o],[data-t],#p-go,#t-next,#t-prev,#t-svg,#o-seg button");
+ const t=e.target.closest("[data-read],[data-rp],[data-b],[data-close],[data-mode],[data-hab],[data-kind],[data-o],[data-t],#p-go,#t-next,#t-prev,#t-svg,#o-seg button");
  if(!t)return;
+ if(t.dataset.rp){const [n,k]=t.dataset.rp.split(",").map(Number);toggleLine(n,k);return}
  if(t.dataset.read){toggleRead(+t.dataset.read);return}
  if(t.dataset.b){openBook(+t.dataset.b);return}
  if(t.hasAttribute("data-close")){$("#sheet").classList.remove("on");return}
@@ -717,10 +721,10 @@ function push(){if(!ACC)return;clearTimeout(timer);const em=S.em||Date.now();
  call({acao:"salvar",usuario:ACC.u,token:ACC.t,dados:S,em}).then(r=>{if(r.ok)SY=S.em>em?SY:"ok";else if(r.erro==="sessao")out(ERR.sessao);else SY="off";renderConta()}).catch(()=>{SY="off";renderConta()})}
 function pull(){if(!ACC)return;call({acao:"ler",usuario:ACC.u,token:ACC.t}).then(r=>{
  if(!r.ok){if(r.erro==="sessao")out(ERR.sessao);return}
- if(r.dados&&r.em>(S.em||0)){S=Object.assign({mode:"livre",read:{},habits:[],log:{},seen:false},r.dados);store();rerender()}
+ if(r.dados&&r.em>(S.em||0)){S=Object.assign({mode:"livre",read:{},rp:{},habits:[],log:{},seen:false},r.dados);store();rerender()}
  else if((S.em||0)>r.em)push();SY="ok";renderConta()}).catch(()=>{SY="off";renderConta()})}
 function merge(a,b){if(!b)return a;const log=Object.assign({},a.log);for(const d in b.log)log[d]=[...new Set([...(log[d]||[]),...b.log[d]])];
- return{mode:b.mode||a.mode,read:Object.assign({},a.read,b.read),habits:b.habits&&b.habits.length?b.habits:a.habits,log,seen:a.seen||b.seen}}
+ return{mode:b.mode||a.mode,read:Object.assign({},a.read,b.read),rp:Object.assign({},a.rp,b.rp),habits:b.habits&&b.habits.length?b.habits:a.habits,log,seen:a.seen||b.seen}}
 function out(msg){ACC=null;try{localStorage.removeItem(AK)}catch(e){}AMSG=msg||"";renderConta()}
 function contaBox(){const c=$("#sheet-c");return $("#sheet").classList.contains("on")&&c.firstElementChild&&c.firstElementChild.classList.contains("acc")?c.firstElementChild:null}
 function openConta(){$("#sheet-c").innerHTML='<div class="acc"></div>';$("#sheet").classList.add("on");renderConta();const f=$("#acc-u");if(f)f.focus();else $("#sheet .x").focus()}
@@ -744,7 +748,7 @@ document.addEventListener("submit",e=>{if(e.target.id!=="acc-f")return;e.prevent
   ACC={u:r.usuario,t:r.token};try{localStorage.setItem(AK,JSON.stringify(ACC))}catch(e){}AMSG="";AUSER="";
   S=merge(S,r.dados);rerender();save();push()}).catch(()=>{AMSG=ERR.rede;renderConta()})});
 document.addEventListener("click",e=>{if(e.target.id!=="acc-out")return;if(SY!=="ok")push();
- S={mode:"livre",read:{},habits:[],log:{},seen:false};store();out("");rerender()});
+ S={mode:"livre",read:{},rp:{},habits:[],log:{},seen:false};store();out("");rerender()});
 document.addEventListener("visibilitychange",()=>{if(!ACC)return;if(document.hidden){if(SY!=="ok")push()}else pull()});
 window.addEventListener("online",()=>{if(ACC&&SY==="off")push()});
 

@@ -73,7 +73,9 @@ Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou más
 - Um material só: cartões separados por preenchimento branco, sem borda e sem sombra. Sombra só nas capas dos livros (objeto físico). Filetes só dentro de listas.
 - Raios dourados só na pomba do cartaz e no halo da conta atual do terço. Saíram do anel do Plano.
 - Títulos com `text-wrap:balance` (sem palavra órfã).
-- Livros: a primeira capa de cada trilha é maior e marcada "Comece por este".
+- Livros: 6 categorias, cada uma com a cor de um ministério (Doutrina=roxo, Escritura e História=vermelho, Oração=azul-claro, Meditação=verde, Testemunhos=rosa, Vidas=preto). A primeira capa de cada categoria é maior; só a primeira de todas leva "Comece por este". Edições de editoras comuns (Martins Fontes, Amazon); só História da Igreja, Padre Pio e Tesouro em Vaso de Barro são da Minha Biblioteca Católica.
+- Itálico vermelho só em rubricas de verdade (passos do terço, "Na cruz"); ornamento sob o título só nas categorias de livros; raio único de canto (--r).
+- Logo: palavra tipográfica "Sopro do / RU AH / Espírito" entre colchetes, em img/logo-ruah.svg, na aba Grupo; ícone do navegador em img/icone-*.png.
 - Faixas dos ministérios sem fita; ícones do menu: terço (Oração) e pessoas (Grupo).
 - Tema: botão flutuante saiu; agora há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo.
 - Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.

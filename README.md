@@ -12,7 +12,7 @@ Tudo fica dentro do `index.html`, no bloco `<script>` do fim do arquivo. Dá par
 | Quero mudar | Procure por |
 |---|---|
 | Livros (título, autor, descrição, link) | `const BOOKS=` |
-| Trilhas dos livros | `const TRAILS=` |
+| Categorias dos livros | `const TRAILS=` (cada livro tem a capa em `capas/<c>.webp`) |
 | Endereço da planilha do progresso | `const API=` (veja planilha/LEIA-ME-PLANILHA.md) |
 | Orações | `const PRAYERS=` |
 | Jaculatórias | `const JAC=` |

@@ -103,11 +103,6 @@ nav.tabs a.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;h
 .jacb h2{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
 .jac{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.3;font-weight:500;margin:10px auto 8px;max-width:24ch}
 .jacb .gem{display:block;width:10px;height:10px;margin:0 auto 14px;transform:rotate(45deg);background:var(--goldl)}
-.start{background:var(--paper);border-radius:var(--r);padding:22px;box-shadow:0 0 0 1px var(--line)}
-.start ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
-.start li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
-.start li::before{content:counter(s);position:absolute;left:2px;top:-3px;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--gold)}
-.start a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px;display:inline-block;padding:11px 2px;margin:-11px -2px}
 .terc{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .terc ol{list-style:none;margin:6px 0 18px;padding:0;counter-reset:m}
 .terc li{counter-increment:m;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
@@ -162,7 +157,7 @@ details.mes summary small{margin-left:auto;color:var(--soft);font-size:14px}
 details.mes summary::after{content:"+";font-size:24px;color:var(--gold);width:20px;text-align:center}
 details.mes[open] summary::after{content:"–"}
 .days li{display:grid;grid-template-columns:46px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.days li.cur{background:color-mix(in srgb,var(--tab) 12%,transparent);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-color:transparent}
+.days li.cur{background:color-mix(in srgb,var(--tab) 12%,transparent);border-radius:var(--r);padding-inline:10px;margin-inline:-10px;border-color:transparent}
 .days .n{font-family:var(--serif);font-weight:600;font-size:20px;text-align:center}
 .days .r{font-size:15px;line-height:1.45}
 .days .r em{font-style:normal;color:var(--soft)}
@@ -188,7 +183,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .jl{list-style:none;padding:0;margin:0}
 .jl li{font-family:var(--serif);font-size:20px;line-height:1.35;padding:16px 0;border-bottom:1px solid var(--line)}
 .jl li small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--soft);margin-top:4px}
-.hmsg{background:color-mix(in srgb,var(--goldl) 22%,transparent);border-radius:12px;padding:12px 14px;font-weight:500}
+.hmsg{background:color-mix(in srgb,var(--goldl) 22%,transparent);border-radius:var(--r);padding:12px 14px;font-weight:500}
 .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .hb small{grid-column:1;color:var(--soft);font-size:13.5px}
 .hb button{grid-row:1/3;grid-column:2}
@@ -225,7 +220,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .addr{font-style:normal;line-height:1.7}
 .acc{max-width:420px}.acc form{display:grid;gap:14px}.acc h2{padding-right:44px}
 .fld{display:grid;gap:6px}.fld label{font-size:14.5px;font-weight:500}
-.fld .in{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--paper)}
+.fld .in{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--paper)}
 .fld .in:focus-within{outline:2px solid var(--tab);outline-offset:1px}
 .fld input{flex:1;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--ink);height:48px;padding:0}
 .fld .at{color:var(--soft);margin-right:1px}
@@ -235,14 +230,16 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .acc .st i{width:8px;height:8px;border-radius:50%;background:var(--grn)}.acc .st.off i{background:var(--gold)}
 .btn:disabled.busy{opacity:.7}
 .note{font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:36px}
-.ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:6px}
+.ph{background:color-mix(in srgb,var(--goldl) 22%,transparent);padding:1px 7px;border-radius:var(--r)}
 .acb{position:fixed;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14.5px}
 .acb{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;font-weight:500;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acb.on{border-color:var(--goldl)}
 
 /* vitral de fundo: desenho em linha, quase da cor do fundo */
-#v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.672}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.676}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.64}
+#v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.731}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.737}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.66}#v-grupo .vit2{--vit:url(img/vitral-chaves.webp);--vr:0.737;margin-top:0}
 .vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
+
+.logo{width:130px;aspect-ratio:242/312;margin:0 0 22px -14px;background:var(--navy2,var(--ink));background:light-dark(var(--navy),var(--cream));-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -261,7 +258,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .vit{position:fixed;z-index:0;top:84px;height:calc(100vh - 110px);width:auto;max-width:44vw;right:max(16px,calc((100vw - 1440px)/2));margin:0}
  .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);-webkit-mask-composite:source-in;mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,#000 55%);mask-composite:intersect}
  #v-hoje .vit{-webkit-mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);-webkit-mask-composite:source-in;mask:var(--vit) center/contain no-repeat,linear-gradient(to bottom,transparent 0,transparent 45%,#000 80%);mask-composite:intersect}
- #v-hoje .vit{right:auto;left:max(16px,calc((100vw - 1440px)/2))}
+ #v-hoje .vit,#v-grupo .vit2{right:auto;left:max(16px,calc((100vw - 1440px)/2))}
  /* topos */
  .band{padding:72px 0 76px}
  .band h1{font-size:clamp(44px,4.6vw,64px);max-width:16ch}
@@ -273,10 +270,9 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .hq{display:block}.hq p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 22px}
  /* hoje em duas colunas */
  #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
- #h-start{grid-column:1;grid-row:1}
- #h-read{grid-column:2;grid-row:1;scroll-margin-top:84px}
+ #h-read{grid-column:1;grid-row:1;scroll-margin-top:84px}
  #v-hoje .s-hab{grid-column:1;grid-row:2}
- #v-hoje .s-ter{grid-column:2;grid-row:2;margin-top:24px}
+ #v-hoje .s-ter{grid-column:2;grid-row:1/3;margin-top:0}
  #v-hoje .s-ter>h2{display:none}
  #v-hoje .jacb{grid-column:1/-1;grid-row:3}
  /* livros: trilha em linha */
@@ -305,18 +301,18 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 /* ===== missal (18/12): régua dupla, fitas marcadoras, romanos, ornamentos ===== */
 :root{--rub:light-dark(#9D352F,#E58A80);--fio:color-mix(in srgb,var(--gold) 58%,transparent);--r:4px}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.card,.start,.say{position:relative;border-radius:3px;box-shadow:0 0 0 1px var(--fio),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--fio)}
-.card,.start,.say{padding:28px}
+.card,.say{position:relative;border-radius:3px;box-shadow:0 0 0 1px var(--fio),inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--fio)}
+.card,.say{padding:28px}
 .today{padding:0}.today .hd{padding:32px 30px 6px}.today .ft{padding:16px 30px 28px}.refs{padding:0 30px}
-.today::before,.say::before,.start::before{content:"";position:absolute;top:0;right:30px;width:20px;height:56px;background:var(--tab,var(--navy2));clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:2}
+.today::before,.say::before{content:"";position:absolute;top:0;right:30px;width:20px;height:56px;background:var(--tab,var(--navy2));clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:2}
 .btn,.chip,.tag,.acb,.seg,.seg button,.hmsg,.fld .in{border-radius:3px}
 .cover{border-radius:2px 3px 3px 2px}
 .band::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:4px;border-top:1px solid color-mix(in srgb,var(--goldl) 80%,transparent);border-bottom:1px solid color-mix(in srgb,var(--goldl) 80%,transparent);pointer-events:none}
 #v-oracao .band{color:light-dark(var(--navy),var(--cream))}
 #v-oracao .band::after{border-color:light-dark(rgba(33,22,80,.45),color-mix(in srgb,var(--goldl) 80%,transparent))}
-.hero .kicker,.book .fi,.say .st,.dn small,.jacb h2,.lvl small{color:var(--rub)}
-.hero .kicker,.book .fi,.say .st,.dn small,.lvl small{font-style:italic}
-.sec>h2::after,.trail>h2::after{content:"";display:block;height:9px;width:96px;margin-top:9px;background:linear-gradient(var(--gold),var(--gold)) left center/38px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right center/38px 1px no-repeat,radial-gradient(circle,var(--gold) 2.6px,transparent 3.4px) center/10px 9px no-repeat}
+.say .st,.jacb h2{color:var(--rub)}
+.say .st{font-style:italic}
+.trail>h2::after{content:"";display:block;height:9px;width:96px;margin-top:9px;background:linear-gradient(var(--gold),var(--gold)) left center/38px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right center/38px 1px no-repeat,radial-gradient(circle,var(--gold) 2.6px,transparent 3.4px) center/10px 9px no-repeat}
 .trail h2{flex-wrap:wrap}.trail h2::after{flex:none;width:96px;margin-right:100%}
 .s-ter>h2::after,.jacb>h2::after{display:none}
 .tx.dc::first-letter{font-family:"Cinzel Decorative",var(--serif);font-weight:700;font-size:3.3em;float:left;line-height:.8;padding:5px 10px 0 0;color:var(--rub)}
@@ -355,7 +351,6 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
   <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">
-  <div id="h-start"></div>
   <div class="card today" id="h-read"></div>
   <div class="sec s-hab"><h2>Meus hábitos de hoje</h2><div class="card habits" id="h-hab"></div></div>
   <div class="sec s-ter"><h2>Terço de hoje</h2><div class="card" id="h-terco"></div></div>
@@ -367,7 +362,7 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <!-- BIBLIOTECA -->
 <section class="view" id="v-biblioteca">
  <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V150A160 160 0 0 1 100 11.4A160 160 0 0 1 180 150V260"/><path d="M32 260V170A64 64 0 0 1 64 114.6A64 64 0 0 1 96 170V260M104 260V170A64 64 0 0 1 136 114.6A64 64 0 0 1 168 170V260"/><path d="M100 44A17 17 0 0 1 124 68A17 17 0 0 1 100 92A17 17 0 0 1 76 68A17 17 0 0 1 100 44Z"/><path d="M32 215H96M104 215H168M64 114.6V260M136 114.6V260" opacity=".7"/></g></svg>
-  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Comece pela primeira trilha.</p></div>
+  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Escolha por assunto.</p></div>
  </header>
  <div class="wrap" id="lib"></div>
 <div class="vit" aria-hidden="true"></div>
@@ -376,7 +371,7 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <!-- PLANO -->
 <section class="view" id="v-plano">
  <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V100A80 80 0 0 1 180 100V260"/><circle cx="100" cy="98" r="56"/><circle cx="100" cy="98" r="38"/><circle cx="100" cy="98" r="14"/><path d="M114 98L156 98M112.1 105L148.5 126M107 110.1L128 146.5M100 112L100 154M93 110.1L72 146.5M87.9 105L51.5 126M86 98L44 98M87.9 91L51.5 70M93 85.9L72 49.5M100 84L100 42M107 85.9L128 49.5M112.1 91L148.5 70"/><circle cx="145.4" cy="110.2" r="5"/><circle cx="133.2" cy="131.2" r="5"/><circle cx="112.2" cy="143.4" r="5"/><circle cx="87.8" cy="143.4" r="5"/><circle cx="66.8" cy="131.2" r="5"/><circle cx="54.6" cy="110.2" r="5"/><circle cx="54.6" cy="85.8" r="5"/><circle cx="66.8" cy="64.8" r="5"/><circle cx="87.8" cy="52.6" r="5"/><circle cx="112.2" cy="52.6" r="5"/><circle cx="133.2" cy="64.8" r="5"/><circle cx="145.4" cy="85.8" r="5"/><path d="M20 190H180M60 190V260M100 190V260M140 190V260"/></g></svg>
-  <div class="wrap"><h1>Bíblia e Catecismo em 1 ano</h1><p>Uns 15 minutos por dia.</p></div>
+  <div class="wrap"><h1>Bíblia e Catecismo em 1 ano</h1><p>Uns 30 minutos por dia.</p></div>
  </header>
  <div class="wrap">
   <div class="pside"><div class="sec card" id="p-top"></div>
@@ -429,7 +424,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
  </header>
  <div class="wrap">
   <div class="sec s-min"><h2>Ministérios</h2><ul class="min" id="g-min"></ul></div>
-  <div class="sec"><h2>Encontros</h2><p style="font-size:19px;font-weight:500;margin:0">Sextas, às 20h</p><p class="muted" style="margin:2px 0 14px">Algumas sextas não tem encontro. Avisamos nos stories do @jovens_ruah e dos ministérios.</p>
+  <div class="sec"><div class="logo" role="img" aria-label="Sopro do Espírito, Ruah"></div><h2>Encontros</h2><p style="font-size:19px;font-weight:500;margin:0">Sextas, às 20h</p><p class="muted" style="margin:2px 0 14px">Algumas sextas não tem encontro. Avisamos nos stories do @jovens_ruah e dos ministérios.</p>
    <address class="addr">Paróquia Sant'Ana<br>Rua Ruy Ferraz de Carvalho, 280<br>Terras de Santana II, Londrina (PR), 86055-210<br>(43) 98478-1305</address></div>
   <div class="sec"><h2>Instagram</h2>
    <div class="row"><a class="btn" href="https://www.instagram.com/jovens_ruah/" target="_blank" rel="noopener">@jovens_ruah</a><a class="btn ghost" href="https://www.instagram.com/paroquiasantanalondrina/" target="_blank" rel="noopener">@paroquiasantanalondrina</a></div></div>
@@ -437,6 +432,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
   <p class="note" id="g-note">Seu progresso fica salvo só neste celular, sem cadastro.</p>
  </div>
 <div class="vit" aria-hidden="true"></div>
+<div class="vit vit2" aria-hidden="true"></div>
 </section>
 </main>
 
@@ -458,21 +454,29 @@ const PLAN="Gn 1|Sl 1|Mt 1,1-17|Intro.;Gn 2|Sl 2|Mt 1,18-25|1-10;Gn 3|Sl 3|Mt 2|
 const MIN=[["Promoção humana","--red","PH","phdoruah"],["Música","--blk","","musicaruah"],["Intercessão","--sky","Inter","interdoruah"],["Pastoreio","--grn","Past","pastoreioruah"],["Palavra","--pur","","palavra.ruah"],["Crescimento","--pink","Cresci","crescidoruah"]];
 
 const TRAILS=[
- {id:"c",name:"Começando",color:"--pink",desc:"O básico da fé."},
- {id:"r",name:"Crescendo",color:"--grn",desc:"A Missa, a história da Igreja e a fé no dia a dia."},
- {id:"a",name:"Aprofundando",color:"--pur",desc:"Para ir mais fundo na oração."}];
-const MBC="https://bibliotecacatolica.com.br/loja/produtos/",AMZ="https://www.amazon.com.br/s?k=";
+ {id:"d",name:"Doutrina e Liturgia",color:"--pur",desc:"O que a Igreja ensina e o que acontece na Missa."},
+ {id:"e",name:"Sagrada Escritura e História da Igreja",color:"--red",desc:"Jesus nos Evangelhos e os 2 mil anos da Igreja."},
+ {id:"o",name:"Espiritualidade e Vida de Oração",color:"--sky",desc:"Para rezar melhor no dia a dia."},
+ {id:"m",name:"Meditação",color:"--grn",desc:"Textos para ler devagar e rezar."},
+ {id:"t",name:"Testemunhos e Conversão",color:"--pink",desc:"Quem voltou para Deus conta como foi."},
+ {id:"v",name:"Vidas e Biografias",color:"--blk",desc:"Santos e pastores que viveram o que ensinaram."}];
+const MBC="https://bibliotecacatolica.com.br/loja/produtos/",MF="https://www.martinsfontespaulista.com.br/",AMZ="https://www.amazon.com.br/dp/";
 const BOOKS=[
- {t:"A Fé Explicada",a:"Pe. Leo J. Trese",tr:"c",s:"Explica o Credo, os Mandamentos, os sacramentos e a oração em linguagem simples.",h:"Para entender o que a Igreja ensina e responder às dúvidas dos amigos.",l:"https://lp.bibliotecacatolica.com.br/fe-explicada",w:"Minha Biblioteca Católica"},
- {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"c",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Mostra, numa história que prende, onde a fé católica se apoia na Bíblia.",l:AMZ+"Todos+os+caminhos+levam+a+Roma+Scott+Hahn",w:"Amazon"},
- {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"c",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Cinco minutos de oração por dia, com um ponto só e sem muita leitura.",l:AMZ+"Caminho+Sulco+e+Forja+Quadrante",w:"Amazon"},
- {t:"O Banquete do Cordeiro",a:"Scott Hahn",tr:"r",s:"Mostra a Missa à luz do Apocalipse: o céu acontecendo no altar.",h:"Depois dele a Missa deixa de parecer repetitiva: cada parte tem sentido.",l:AMZ+"O+Banquete+do+Cordeiro+Scott+Hahn",w:"Amazon"},
- {t:"História da Igreja",a:"Edição Minha Biblioteca Católica",tr:"r",s:"Os 2 mil anos da Igreja, das origens até hoje.",h:"Responde às acusações mais comuns, como Cruzadas e Inquisição, e mostra que a Igreja já passou por crises piores.",l:MBC+"historia-da-igreja-marcas-da-presenca-de-cristo-no-mundo",w:"Minha Biblioteca Católica"},
- {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"r",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Põe o amor a Jesus em atitudes do dia a dia, como ter paciência e saber perdoar.",l:MBC+"a-pratica-do-amor-a-jesus-cristo",w:"Minha Biblioteca Católica"},
- {t:"Catecismo Maior de São Pio X",a:"São Pio X",tr:"r",s:"A doutrina em perguntas e respostas curtas, publicado em 1905.",h:"Boa para tirar uma dúvida rápida. Para a doutrina atual, use o Catecismo da Igreja Católica, que já está no plano de leitura.",l:AMZ+"Catecismo+Maior+de+S%C3%A3o+Pio+X",w:"Amazon"},
- {t:"Jesus de Nazaré",a:"Joseph Ratzinger (Bento XVI)",tr:"a",s:"Um papa teólogo lê os Evangelhos para mostrar quem Jesus realmente é.",h:"Ajuda a conhecer Jesus a fundo e a ter firmeza diante de quem chama os Evangelhos de lenda.",l:MBC+"jesus-de-nazare",w:"Minha Biblioteca Católica"},
- {t:"As Moradas do Castelo Interior",a:"Santa Teresa d'Ávila",tr:"a",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Mostra as etapas da vida de oração e ajuda a ver em qual delas você está.",l:MBC+"as-moradas-do-castelo-interior",w:"Minha Biblioteca Católica"},
- {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"a",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Ensina a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:AMZ+"Exerc%C3%ADcios+Espirituais+Santo+In%C3%A1cio+de+Loyola",w:"Amazon"}];
+ {t:"A Fé Explicada",a:"Pe. Leo J. Trese",tr:"d",c:"fe",s:"Explica o Credo, os Mandamentos, os sacramentos e a oração em linguagem simples.",h:"Para entender o que a Igreja ensina e responder às dúvidas dos amigos.",l:MF+"a-fe-explicada-932734/p",w:"Martins Fontes"},
+ {t:"Catecismo Maior de São Pio X",a:"São Pio X",tr:"d",c:"piox",s:"A doutrina em perguntas e respostas curtas, publicado em 1905.",h:"Boa para tirar uma dúvida rápida. Para a doutrina atual, use o Catecismo da Igreja Católica, que já está no plano de leitura.",l:MF+"catecismo-maior-de-sao-pio-x-1021216/p",w:"Martins Fontes"},
+ {t:"O Banquete do Cordeiro",a:"Scott Hahn",tr:"d",c:"banquete",s:"Mostra a Missa à luz do Apocalipse: o céu acontecendo no altar.",h:"Depois dele a Missa deixa de parecer repetitiva: cada parte tem sentido.",l:MF+"banquete-do-cordeiro--o----a-missa-segundo-um-convertido-753966/p",w:"Martins Fontes"},
+ {t:"Jesus de Nazaré",a:"Joseph Ratzinger (Bento XVI)",tr:"e",c:"jesus",s:"Um papa teólogo lê os Evangelhos para mostrar quem Jesus realmente é.",h:"Ajuda a conhecer Jesus a fundo e a ter firmeza diante de quem chama os Evangelhos de lenda.",l:MF+"jesus-de-nazare-804125/p",w:"Martins Fontes"},
+ {t:"História da Igreja",a:"Edição Minha Biblioteca Católica",tr:"e",c:"historia",s:"Os 2 mil anos da Igreja, das origens até hoje.",h:"Responde às acusações mais comuns, como Cruzadas e Inquisição, e mostra que a Igreja já passou por crises piores.",l:MBC+"historia-da-igreja-marcas-da-presenca-de-cristo-no-mundo",w:"Minha Biblioteca Católica"},
+ {t:"Filoteia",a:"São Francisco de Sales",tr:"o",c:"filoteia",s:"Conselhos de São Francisco de Sales para viver a santidade no meio do mundo, e não só no convento.",h:"Mostra que dá para rezar e ser santo com estudo, amigos e vida normal.",l:MF+"filoteia--introducao-a-vida-devota-912048/p",w:"Martins Fontes"},
+ {t:"A Prática do Amor a Jesus Cristo",a:"Santo Afonso de Ligório",tr:"o",c:"pratica",s:"Comenta o hino da caridade de São Paulo (1Cor 13) aplicado à vida com Jesus.",h:"Põe o amor a Jesus em atitudes do dia a dia, como ter paciência e saber perdoar.",l:MF+"a-pratica-do-amor-de-jesus-cristo---aos-que-desejam-caminhar-rumo-a-perfeicao-1109083/p",w:"Martins Fontes"},
+ {t:"Castelo Interior",a:"Santa Teresa d'Ávila",tr:"o",c:"castelo",s:"A alma como um castelo de sete moradas, que vão até a união com Deus.",h:"Mostra as etapas da vida de oração e ajuda a ver em qual delas você está.",l:MF+"castelo-interior-ou-moradas-991435/p",w:"Martins Fontes"},
+ {t:"Exercícios Espirituais",a:"Santo Inácio de Loyola",tr:"m",c:"exercicios",s:"O roteiro de retiro de quatro semanas que formou santos por 500 anos.",h:"Ensina a discernir o que Deus pede. Rende mais com um orientador ou num retiro.",l:MF+"exercicios-espirituais-1143034/p",w:"Martins Fontes"},
+ {t:"Hora Santa",a:"Fulton J. Sheen",tr:"m",c:"horasanta",s:"Meditações para uma hora de adoração diante do Santíssimo, prática que Sheen manteve todos os dias por 60 anos.",h:"Ensina a ficar uma hora com Jesus sem se perder em distrações.",l:AMZ+"8554875796",w:"Amazon"},
+ {t:"Caminho, Sulco e Forja",a:"São Josemaria Escrivá",tr:"m",c:"caminho",s:"Três livros de pensamentos curtos e numerados, para meditar.",h:"Cinco minutos de oração por dia, com um ponto só e sem muita leitura.",l:MF+"caminho--sulco--forja-963850/p",w:"Martins Fontes"},
+ {t:"Confissões",a:"Santo Agostinho",tr:"t",c:"confissoes",s:"A vida de Agostinho, da juventude longe de Deus até a conversão, contada como uma oração.",h:"Para quando a fé esfria ou o coração fica inquieto: ele passou por isso e achou resposta.",l:MF+"confissoes-de-santo-agostinho-805571/p",w:"Martins Fontes"},
+ {t:"Todos os Caminhos Levam a Roma",a:"Scott e Kimberly Hahn",tr:"t",c:"roma",s:"A história real de um pastor protestante e da esposa que se tornam católicos.",h:"Mostra, numa história que prende, onde a fé católica se apoia na Bíblia.",l:MF+"todos-os-caminhos-levam-a-roma-973957/p",w:"Martins Fontes"},
+ {t:"Padre Pio: A História Definitiva",a:"C. Bernard Ruffin",tr:"v",c:"padrepio",s:"A biografia mais completa do frade estigmatizado, com os principais episódios da vida e os milagres.",h:"Mostra a santidade no dia a dia: oração, confissão e entrega, mesmo no meio da dor.",l:MBC+"padre-pio-a-historia-definitiva",w:"Minha Biblioteca Católica"},
+ {t:"Tesouro em Vaso de Barro",a:"Fulton J. Sheen",tr:"v",c:"tesouro",s:"A autobiografia do bispo Fulton Sheen: sua fé, a Cruz e a vida de oração que sustentaram a missão no rádio e na TV.",h:"Mostra como a Eucaristia diária e a oração sustentam quem tem uma missão.",l:MBC+"autobiografia-de-fulton-j-sheen-tesouro-em-vaso-de-barro",w:"Minha Biblioteca Católica"}];
 
 const PN="Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.";
 const AM="Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.";
@@ -504,7 +508,7 @@ const LV={s:["Semente","para quem está começando"],r:["Raiz","para firmar"],f:
 const JAC=[["Meu Jesus, eu confio em vós!"],["Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso."],["Sagrado Coração de Jesus, eu confio em vós."],["Vinde, Espírito Santo!"],["Senhor, aumentai a minha fé."],["Meu Deus e meu tudo!","São Francisco de Assis"],["Senhor, que eu veja!","Mc 10,51"],["Senhor, tu sabes tudo, tu sabes que eu te amo.","Jo 21,17"],["Fala, Senhor, que o teu servo escuta.","1Sm 3,10"],["Doce Coração de Maria, sede a minha salvação."],["Ó Maria concebida sem pecado, rogai por nós que recorremos a vós."],["Mãe, a ti me entrego."],["São José, rogai por nós."],["Tudo por Jesus, nada sem Maria."],["Jesus, Maria, José, minha família vossa é."],["Bendito seja Deus!"],["Seja feita a vossa vontade."],["Jesus, eu vos amo."]];
 
 const HABITS=[
- ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","15 min","s"],["rf","Oração antes das refeições","Nas refeições","30 s","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
+ ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","30 min","s"],["rf","Oração antes das refeições","Nas refeições","30 s","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
  ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["cf","Confissão","Uma vez por mês","","r"],
  ["mt","Pequena mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
 
@@ -552,10 +556,6 @@ function refsHTML(n){const r=PLAN[n-1];return `<ul class="refs">
 /* ---------- hoje ---------- */
 function renderHoje(){
  $("#h-date").textContent=WD[now.getDay()]+", "+now.getDate()+" de "+MONTHS[now.getMonth()];
- $("#h-start").innerHTML=(!S.seen&&readCount()===0&&!S.habits.length)?`<div class="start sec"><h2>Comece por aqui</h2><ol>
-  <li>Reze o <a href="#oracao" data-o="oracoes">Vinde, Espírito Santo</a>.</li>
-  <li>Escolha até 3 <a href="#oracao" data-o="hab">hábitos</a>.</li>
-  <li>Leia o dia 1 do plano.</li></ol></div>`:"";
  const n=currentDay(),done=!!S.read[n],st=streak();
  let pre="";
  if(S.mode==="grupo"&&groupDay()<1){const f=parse(GROUP_START);pre=`<p class="muted small">O grupo começa junto em ${f.getDate()} de ${MONTHS[f.getMonth()]}.</p>`}
@@ -573,15 +573,14 @@ function renderHoje(){
 }
 
 /* ---------- biblioteca ---------- */
-const CAPA=["fe","roma","caminho","banquete","historia","pratica","piox","jesus","castelo","exercicios"];
 const nb=t=>`<span style="white-space:nowrap">${esc(t)}</span>`;
-const RIB=c=>`<svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" fill="var(${c})"/></svg>`;
-function cover(b,i){return `<img class="cover" src="capas/${CAPA[i]}.webp" alt="Capa de ${esc(b.t)}" width="300" height="440" loading="lazy">`}
+const RIB=c=>`<svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:${c==="--blk"?"light-dark(var(--blk),#8E90A6)":`var(${c})`}"/></svg>`;
+function cover(b,i){return `<img class="cover" src="capas/${b.c}.webp" alt="Capa de ${esc(b.t)}" width="300" height="440" loading="lazy">`}
 function renderLib(){
- $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book${BOOKS.findIndex(x=>x.tr===t.id)===i?" first":""}" data-b="${i}">${cover(b,i)}${BOOKS.findIndex(x=>x.tr===t.id)===i?'<span class="fi">Comece por este</span>':""}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
+ $("#lib").innerHTML=TRAILS.map(t=>`<div class="trail"><h2>${RIB(t.color)}${t.name}</h2><p>${t.desc}</p><div class="shelf">${BOOKS.map((b,i)=>b.tr===t.id?`<button class="book${BOOKS.findIndex(x=>x.tr===t.id)===i?" first":""}" data-b="${i}">${cover(b,i)}${i===0?'<span class="fi">Comece por este</span>':""}<span class="bt">${esc(b.t)}</span><span class="ba">${esc(b.a)}</span></button>`:"").join("")}</div></div>`).join("");
 }
 function openBook(i){const b=BOOKS[i],tr=TRAILS.find(t=>t.id===b.tr);
- $("#sheet-c").innerHTML=`<div class="bk">${cover(b,i)}<div><span class="tag">Trilha ${tr.name.toLowerCase()}</span><h3 style="margin-top:8px">${esc(b.t)}</h3><div class="muted">${esc(b.a)}</div></div></div>
+ $("#sheet-c").innerHTML=`<div class="bk">${cover(b,i)}<div><span class="tag">${tr.name}</span><h3 style="margin-top:8px">${esc(b.t)}</h3><div class="muted">${esc(b.a)}</div></div></div>
  <dl class="info"><dt>Sobre o livro</dt><dd>${esc(b.s)}</dd><dt>No que te ajuda</dt><dd>${esc(b.h)}</dd></dl>
  <p style="margin-top:20px"><a class="btn" href="${esc(b.l)}" target="_blank" rel="noopener">Comprar na ${esc(b.w)}</a></p>`;
  $("#sheet").classList.add("on");$("#sheet .x").focus()}

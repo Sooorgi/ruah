@@ -104,12 +104,11 @@ Reza-se num terço comum, de preferência às 15h, a hora da morte de Jesus. In�
 
 ### Terço do Amor (Semente) — o mais curtinho
 Devoção ligada à Venerável Consolata Betrone (1903-1946), religiosa capuchinha italiana. Reza-se num terço comum e leva uns 10 minutos.
-- Início: Sinal da Cruz, Credo, Pai-Nosso, 3 Ave-Marias (em louvor à Santíssima Trindade) e Glória.
-- Nas contas grandes: "Doce Coração de Jesus, sede o meu amor! Doce Coração de Maria, sede a minha salvação!"
-- Nas 10 contas pequenas: "Jesus, Maria, eu vos amo! Salvai almas!"
-- Depois de cada dezena: Glória.
+- Início: Sinal da Cruz, Credo, Pai-Nosso e Ave-Maria.
+- Nas contas grandes (onde se reza o Pai-Nosso): "Doce Coração de Jesus, sede meu amor! Doce Coração de Maria, sede minha salvação!"
+- Nas 10 contas pequenas de cada dezena: "Jesus, Maria, eu vos amo! Salvai as almas!"
 - No fim, 3 vezes: "Sagrado Coração de Jesus, fazei que eu vos ame cada vez mais!"
-(Algumas versões dizem "Salvai nossas almas" e terminam com "Sagrados Corações de Jesus, Maria e José, fazei que eu vos ame cada vez mais". Vale usar a forma que o grupo já conhece.)
+(Segundo a devoção, cada vez que se reza "Jesus, Maria, eu vos amo! Salvai as almas!" uma alma é salva. Algumas fontes trazem "Imaculado Coração de Maria" na conta grande.)
 
 ### Coroinha de São Miguel Arcanjo (Fruto)
 Nove saudações aos coros dos anjos, cada uma com 1 Pai-Nosso e 3 Ave-Marias, e no fim 4 Pai-Nossos em honra de São Miguel, São Gabriel, São Rafael e do Anjo da Guarda. Texto completo a incluir depois que o grupo confirmar se usa.

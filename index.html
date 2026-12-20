@@ -393,7 +393,7 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 O hífen indica sequência. Mt 1,18-25 = Mateus 1, versículos 18 a 25.
 Mt 24,45-25,13 = do capítulo 24, versículo 45, até o capítulo 25, versículo 13.
 Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja Católica.</div></details>
-  <p class="note">Plano usado pela Paróquia Sant'Ana, com base no material da Paróquia Rainha dos Apóstolos.</p></div>
+</div>
   <div id="p-days"></div>
  </div>
 <div class="vit" aria-hidden="true"></div>
@@ -575,7 +575,7 @@ function renderHoje(){
  $("#h-terco").innerHTML=`<div class="terc"><p style="margin-top:0">Mistérios ${m[0].toLowerCase()}</p><ol>${m[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
  <div class="row"><a class="btn" href="#oracao" data-t="rosario">Rezar o terço</a><a class="btn ghost" href="#oracao" data-t="amor">Terço do Amor</a></div>`;
  const hb=OBR.concat(S.habits.filter(i=>!OBR.includes(i))).map(id=>HABITS.find(h=>h[0]===id)).filter(Boolean);const lg=S.log[TODAY]||[];
- $("#h-hab").innerHTML=hb.map(h=>`<label><input type="checkbox" data-h="${h[0]}"${lg.includes(h[0])?" checked":""}><span>${esc(h[1])}</span><span class="t">${esc(h[2])}</span></label>`).join("")+(S.habits.length?"":`<p style="margin:14px 0 12px">Escolha até 3 para marcar aqui todo dia, além dos obrigatórios.</p><a class="btn" href="#oracao" data-o="hab">Escolher hábitos</a>`);
+ $("#h-hab").innerHTML=hb.map(h=>`<label><input type="checkbox" data-h="${h[0]}"${lg.includes(h[0])?" checked":""}><span>${esc(h[1])}</span><span class="t">${esc(h[2])}</span></label>`).join("")+(S.habits.length?"":`<p style="margin:14px 0 12px">Escolha até 3 hábitos para marcar aqui.</p><a class="btn" href="#oracao" data-o="hab">Escolher hábitos</a>`);
 }
 
 /* ---------- biblioteca ---------- */
@@ -635,15 +635,16 @@ function rosarySteps(kind){
  const amor=kind==="amor";
  s.push({b:"x",h:"Início",t:"Sinal da Cruz",x:SC+"\n\n"+CR,st:"Na cruz"});
  s.push({b:"p0",h:"Pai-Nosso",t:"Pai-Nosso",x:PN,st:"Abertura"});
- ["pela fé","pela esperança","pela caridade"].forEach((w,i)=>s.push({b:"p"+(i+1),h:"Ave-Maria",t:"Ave-Maria "+(amor?"em louvor à Santíssima Trindade":w),x:AM,st:"Abertura · "+(i+1)+" de 3"}));
- s.push({b:"p4",h:"Glória",t:"Glória ao Pai",x:GL,st:"Abertura"});
+ if(amor)s.push({b:"p1",h:"Ave-Maria",t:"Ave-Maria",x:AM,st:"Abertura"});
+ else ["pela fé","pela esperança","pela caridade"].forEach((w,i)=>s.push({b:"p"+(i+1),h:"Ave-Maria",t:"Ave-Maria "+(amor?"em louvor à Santíssima Trindade":w),x:AM,st:"Abertura · "+(i+1)+" de 3"}));
+ if(!amor)s.push({b:"p4",h:"Glória",t:"Glória ao Pai",x:GL,st:"Abertura"});
  for(let d=0;d<5;d++){
-  if(amor)s.push({b:"L"+d,h:"Conta grande",t:"Dezena "+(d+1),x:"Doce Coração de Jesus, sede o meu amor!\nDoce Coração de Maria, sede a minha salvação!",st:"Dezena "+(d+1)+" de 5"});
+  if(amor)s.push({b:"L"+d,h:"Conta grande",t:"Dezena "+(d+1),x:"Doce Coração de Jesus, sede meu amor!\nDoce Coração de Maria, sede minha salvação!",st:"Dezena "+(d+1)+" de 5"});
   else s.push({b:"L"+d,h:ORD[d]+" mistério "+m[0].toLowerCase().replace(/s$/,""),t:m[1][d],x:"Contemple a cena por um instante.\n\n"+PN,st:"Dezena "+(d+1)+" de 5"});
-  for(let k=0;k<10;k++)s.push({b:"S"+d+"_"+k,h:amor?"Conta pequena":"Ave-Maria",t:amor?"Jesus, Maria, eu vos amo!":"Ave-Maria",x:amor?"Jesus, Maria, eu vos amo! Salvai almas!":AM,st:"Dezena "+(d+1)+" · "+(k+1)+" de 10"});
-  s.push({b:"S"+d+"_9",h:"Fim da dezena",t:"Glória ao Pai",x:GL+(amor?"":"\n\n"+FAT),st:"Dezena "+(d+1)+" de 5"});
+  for(let k=0;k<10;k++)s.push({b:"S"+d+"_"+k,h:amor?"Conta pequena":"Ave-Maria",t:amor?"Ato de amor":"Ave-Maria",x:amor?"Jesus, Maria, eu vos amo! Salvai as almas!":AM,st:"Dezena "+(d+1)+" · "+(k+1)+" de 10"});
+  if(!amor)s.push({b:"S"+d+"_9",h:"Fim da dezena",t:"Glória ao Pai",x:GL+(amor?"":"\n\n"+FAT),st:"Dezena "+(d+1)+" de 5"});
  }
- s.push({b:"p4",h:"Encerramento",t:amor?"Três vezes":"Salve Rainha",x:amor?"Sagrado Coração de Jesus, fazei que eu vos ame cada vez mais!\n(3 vezes)":SR,st:"Final"});
+ s.push({b:"p4",h:"Encerramento",t:amor?"Três vezes":"Salve Rainha",x:amor?"Sagrado Coração de Jesus, fazei que eu vos ame cada vez mais!\n(Repita 3 vezes)":SR,st:"Final"});
  s.push({b:"x",h:"Amém",t:"Terço concluído",x:"Que bom que você rezou hoje. Em nome do Pai, e do Filho e do Espírito Santo. Amém.",st:"Concluído",end:1});
  return s}
 let TK="rosario",TS=rosarySteps(TK),TI=0;

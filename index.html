@@ -195,6 +195,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
 .hb small{grid-column:1;color:var(--soft);font-size:13.5px}
 .hb button{grid-row:1/3;grid-column:2}
+.hw{grid-column:1/-1;margin-top:6px}.hw summary{cursor:pointer;font-size:14.5px;color:var(--gold);min-height:32px;display:flex;align-items:center}
+.hw[open] summary{margin-bottom:4px}.hw p{margin:4px 0;color:var(--soft)}.hw ol{margin:6px 0 4px;padding-left:22px}.hw li{margin:4px 0}.hw .hwx{margin-top:10px;font-style:italic}
 .ex ol{padding-left:20px;margin:8px 0}
 .ex li{margin:8px 0}
 
@@ -585,6 +587,27 @@ const PRAYERS=[
  ["f","Lembrai-vos","Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado. Animado eu, pois, com igual confiança, a vós, ó Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Verbo de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém."],
  ["f","Alma de Cristo","Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro de vossas chagas, escondei-me. Não permitais que me separe de vós. Do espírito maligno, defendei-me. Na hora da minha morte, chamai-me e mandai-me ir para vós, para que com os vossos santos vos louve por todos os séculos dos séculos. Amém.\n(Para depois da Comunhão.)"]];
 
+
+const HW={
+ of:["Uma oração curta ao acordar para entregar o dia a Deus: os estudos, o cansaço, as alegrias.",["Antes de pegar o celular, faça o sinal da cruz.","Reze o Oferecimento do dia, que está na aba Orações. Leva um minuto."]],
+ pl:["Ler um trecho da Bíblia e do Catecismo todos os dias, seguindo o plano de um ano.",["Abra a tela Hoje e leia os quatro trechos: Antigo Testamento, Salmo, Novo Testamento e Catecismo.","São uns 30 minutos. Se perder um dia, continue de onde parou, sem tentar recuperar tudo de uma vez."]],
+ dz:["Rezar um dos cinco mistérios do terço: um Pai-Nosso, dez Ave-Marias e um Glória.",["Escolha um horário fixo, como o caminho da escola.","Enquanto reza, imagine a cena do mistério. O terço guiado da aba Oração mostra os mistérios do dia."]],
+ ex:["Olhar o dia com Deus antes de dormir, para agradecer, pedir perdão e recomeçar.",["Reserve três minutos.","Agradeça uma coisa boa, reveja o que fez bem e o que fez mal, peça perdão e escolha uma coisa para amanhã.","O roteiro completo está no fim desta lista."]],
+ ms:["Participar da Missa inteira todo domingo. Por isso este hábito vem marcado como obrigatório.",["Chegue uns minutos antes e deixe o celular guardado.","Acompanhe as leituras e a homilia. Se estiver viajando, procure uma igreja no destino."]],
+ tc:["Os cinco mistérios do dia, com 50 Ave-Marias. Leva uns 20 minutos.",["Use o terço guiado da aba Oração, que já mostra os mistérios do dia da semana.","Dá para dividir: duas dezenas de manhã e três à noite."]],
+ an:["Oração do meio-dia que lembra a Anunciação, quando o anjo disse a Maria que Deus ia se fazer homem.",["Programe um alarme para o meio-dia.","Pare o que estiver fazendo e reze o Ângelus, que está na aba Orações. Leva dois minutos."]],
+ si:["Ficar dez minutos a sós com Deus, sem texto pronto. Santo Antônio Maria Claret chamava de oração mental e a ensinava a quem não tinha um padre por perto.",["Sente-se, faça o sinal da cruz e lembre que Deus está ali. Peça ajuda ao Espírito Santo.","Leia devagar um trecho curto, como o Evangelho do dia. Leia como se fosse dito a você.","Pare numa frase. O que ela mostra sobre Deus e sobre a sua vida? Imagine a cena.","Fale com Jesus ou com Maria usando suas palavras: agradeça, peça, prometa.","Termine com um propósito pequeno para hoje e um Pai-Nosso."],"Depois, confira: comecei lembrando que Deus estava ali? Li com calma? Saí com um propósito concreto? Se deu sono, distração ou secura, não desanime: continuar ali, mesmo sem sentir nada, também conta como oração."],
+ le:["Ler dez minutos de um livro que ajuda a rezar e a conhecer a fé: vida de santo, meditação ou catecismo.",["Escolha um livro da aba Livros.","Leia sempre no mesmo horário e anote uma frase que chamou a atenção."]],
+ vs:["Passar um tempo diante de Jesus presente na Eucaristia, numa igreja ou capela de adoração.",["Entre, sente ou ajoelhe em silêncio.","Converse com Ele como com um amigo. Não precisa de oração pronta.","Pergunte na paróquia os horários em que a capela fica aberta."]],
+ pr:["Uma decisão pequena e concreta, tirada da oração, para cumprir no mesmo dia.",["No fim da oração ou da leitura, escreva uma frase, como \"Hoje vou ouvir minha mãe sem responder\".","À noite, no exame de consciência, veja se cumpriu."]],
+ pd:["Lembrar de Deus no meio das tarefas, repetindo uma frase curta ao longo do dia.",["Escolha uma jaculatória. A aba Orações tem várias, e a da tela Hoje serve de começo.","Use quando trocar de atividade: ao sair de casa, antes de abrir o celular, na fila."]],
+ cf:["O sacramento em que Deus perdoa os pecados por meio do padre.",["Faça antes o exame de consciência.","Conte os pecados com clareza, ouça o padre e cumpra a penitência.","A Igreja pede ao menos uma confissão por ano. Muita gente vai todo mês."]],
+ mt:["Abrir mão de algo pequeno e bom por amor a Jesus, para treinar a vontade. Neste hábito, a sexta-feira lembra a morte de Jesus.",["Escolha uma coisa por sexta: ficar sem doce, passar uma hora longe da rede social, comer sem reclamar o que não gosta.","Ofereça por uma intenção, dizendo a Deus por quem ou por que você faz isso."]],
+ mw:["Ir à Missa em um dia comum, além do domingo.",["Veja o horário da paróquia. A Missa de semana costuma ser mais curta.","Marque um dia fixo, para virar rotina."]],
+ mi:["Oração a Jesus Misericordioso, que Santa Faustina recebeu. Reza-se às 15h, a hora da morte de Jesus.",["Use um terço comum.","Nas contas grandes: \"Eterno Pai, eu vos ofereço o Corpo e Sangue, Alma e Divindade do vosso dileto Filho, nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.\"","Nas pequenas, dez vezes: \"Pela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.\""]],
+ de:["Conversar com regularidade com um padre ou com uma pessoa experiente na fé, que ajuda a enxergar o caminho de Deus para você.",["Peça a um padre da paróquia um horário por mês.","Leve o que está vivendo na oração e as suas dúvidas. Ele pode ajudar a montar um plano de vida."]]
+};
+function HWD(id){const w=HW[id];if(!w)return"";return `<details class="hw"><summary>O que é e como fazer</summary><p>${esc(w[0])}</p><ol>${w[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${w[2]?`<p class="hwx">${esc(w[2])}</p>`:""}</details>`}
 const OBR=["ms","mt"];
 const LV={s:["Semente","para quem está começando"],r:["Raiz","para firmar"],f:["Fruto","para ir mais fundo"]};
 
@@ -592,7 +615,7 @@ const JAC=[["Meu Jesus, eu confio em vós!"],["Jesus, manso e humilde de coraç�
 
 const HABITS=[
  ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","30 min","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
- ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["cf","Confissão","","","r"],
+ ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["pr","Propósito do dia","Ao fim da oração","1 min","r"],["pd","Presença de Deus","Durante o dia","1 min","r"],["cf","Confissão","","","r"],
  ["mt","Mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
 
 const MYS={
@@ -700,9 +723,9 @@ function renderOracoes(){
 let HM=false;
 function renderHab(){
  $("#o-hab").innerHTML=`<h2>Meus hábitos</h2><p class="muted">Escolha até 3. Eles aparecem na tela Hoje.</p>`+(HM?`<p class="hmsg" id="hab-msg" role="status">Você já tem 3. Tire um para escolher outro.</p>`:"")+
- `<div class="lvl"><h3>Obrigatórios</h3></div>`+OBR.map(id=>HABITS.find(h=>h[0]===id)).map(h=>`<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><span class="muted small">Sempre em Hoje</span></div>`).join("")+
- Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k&&!OBR.includes(h[0])).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button></div>`}).join("")).join("")+
- `<div class="sec ex"><h2>Exame de consciência rápido</h2><ol><li>Agradeça: o que de bom aconteceu hoje?</li><li>Peça luz: "Vinde, Espírito Santo, mostrai-me o meu dia como vós o vedes."</li><li>Reveja o dia: com Deus (rezei?), com os outros (como tratei minha família e meus amigos?), comigo (o que vi, o que disse, como usei o tempo e o celular?).</li><li>Peça perdão com o ato de contrição.</li><li>Proponha uma coisa só para amanhã.</li></ol></div>`;
+ `<div class="lvl"><h3>Obrigatórios</h3></div>`+OBR.map(id=>HABITS.find(h=>h[0]===id)).map(h=>`<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><span class="muted small">Sempre em Hoje</span>${HWD(h[0])}</div>`).join("")+
+ Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k&&!OBR.includes(h[0])).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button>${HWD(h[0])}</div>`}).join("")).join("")+
+ `<div class="sec ex"><h2>Exame de consciência rápido</h2><ol><li>Agradeça: o que de bom aconteceu hoje?</li><li>Peça luz: "Vinde, Espírito Santo, mostrai-me o meu dia como vós o vedes."</li><li>Reveja o dia: com Deus (rezei?), com os outros (como tratei minha família e meus amigos?), comigo (o que vi, o que disse, como usei o tempo e o celular?).</li><li>Peça perdão com o ato de contrição.</li><li>Proponha uma coisa só para amanhã.</li></ol><p class="muted" style="margin-top:14px">Se quiser ir mais fundo, pergunte-se:</p><ul><li>Quando me lembrei de Deus durante o dia?</li><li>O que fiz por obrigação e o que fiz por amor?</li><li>Cumpri o propósito de hoje?</li><li>Onde a preguiça ou o celular me levaram?</li></ul></div>`;
 }
 
 /* ---------- terco ---------- */

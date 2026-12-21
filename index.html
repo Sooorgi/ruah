@@ -247,10 +247,15 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 @media(min-width:1024px){.logo{right:max(40px,calc((100vw - 1120px)/2 + 40px));top:50%;transform:translateY(-50%);width:130px}}
 
 /* logo em destaque: faixa no topo da aba Hoje, selo pequeno nas outras abas */
-.brandbar{background:var(--blk);padding:calc(22px + env(safe-area-inset-top)) 0 20px;display:flex;justify-content:center;border-bottom:1px solid rgba(204,164,89,.45)}
-.brandbar i{display:block;width:78px;aspect-ratio:242/312;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
-.band:not(#v-grupo .band) .wrap::before{content:"";display:block;width:40px;aspect-ratio:242/312;background:var(--goldl);opacity:.9;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+.hero{background:var(--blk);color:var(--cream);position:relative}
+.hero::after{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--red) 0 16.66%,#3A3B4A 0 33.33%,var(--sky) 0 50%,var(--grn) 0 66.66%,var(--pur) 0 83.33%,var(--pink) 0)}
+.hero .kicker{color:rgba(246,239,227,.85);text-align:center}
+.hero .wrap{padding:0 20px 22px}
+.brandbar{padding:calc(30px + env(safe-area-inset-top)) 0 16px;display:flex;justify-content:center}
+.brandbar i{display:block;width:116px;aspect-ratio:242/312;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+.band:not(#v-grupo .band) .wrap::before{content:"";display:block;width:64px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
 #v-grupo .band .wrap::before{content:none}
+#v-oracao .band .wrap::before{background:var(--navy)!important}
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .min li.lt a{color:var(--navy)}
 .ck[style*="--sky"][aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23211650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -264,8 +269,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  nav.tabs .in{max-width:1120px;padding:0 32px;display:flex;align-items:center;gap:6px}
  nav.tabs .in::before{content:"";width:34px;height:44px;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;margin-right:auto}
  .band .wrap::before{content:none!important}
- .brandbar{padding:18px 0 16px}
- .brandbar i{width:80px}
+ .brandbar{padding:34px 0 18px}
+ .brandbar i{width:110px}
  nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
  nav.tabs a svg{width:20px;height:20px}
  nav.tabs a.on::before{top:auto;bottom:-1px;left:16px;right:16px;border-radius:3px 3px 0 0}
@@ -281,10 +286,10 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .band h1{font-size:clamp(44px,4.6vw,64px);max-width:16ch}
  .band p{font-size:19px}
  .band .lead{right:max(24px,calc((100vw - 1120px)/2 + 32px));height:150%}
- .hero .in{max-width:1120px;grid-template-columns:minmax(0,1fr) 500px;gap:64px;padding:56px 32px 16px}
+ .hero .in{max-width:1120px;grid-template-columns:minmax(0,1fr);gap:0;padding:0 32px 8px;text-align:center}
  .hero h1{font-size:76px;margin:6px 0 18px}
  .hero .kicker{font-size:17px}
- .hq{display:block}.hq p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 22px}
+ .hq .row{justify-content:center}.hq .lnk{color:var(--cream)}.hq{display:block}.hq p{font-size:19px;color:rgba(246,239,227,.9);max-width:34ch;margin:10px auto 22px}.hq .btn:not(.gold):not(.pri){color:var(--cream);border-color:rgba(246,239,227,.45)}
  /* hoje em duas colunas */
  #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
  #h-read{grid-column:1;grid-row:1;scroll-margin-top:84px}
@@ -364,7 +369,7 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <main>
 <!-- HOJE -->
 <section class="view" id="v-hoje">
- <header class="hero"><div class="brandbar"><i role="img" aria-label="Sopro do Espírito, Ruah"></i></div><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
+ <header class="hero"><div class="brandbar"><i role="img" aria-label="Sopro do Espírito, Ruah"></i></div><div class="in">
   <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">

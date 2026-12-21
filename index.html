@@ -149,7 +149,11 @@ dl.info dd{margin:4px 0 0;font-size:17px}
 /* plano */
 .ring{display:grid;grid-template-columns:124px minmax(0,1fr);gap:20px;align-items:center}
 .ring svg{width:124px;height:124px}
+.ring>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}.ring h2{margin:0}.ring .muted:empty{display:none}
 .mode{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+#p-top .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);padding:4px;border-radius:999px;margin:20px 0 8px}
+#p-top .mode .chip{border:0;justify-content:center;padding:0 8px;font-size:14.5px}
+#p-top .mode+.small{margin:0}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent}
 .chip.on{background:var(--tab);color:var(--on);border-color:transparent}
 .days{list-style:none;margin:0 0 10px;padding:0}
@@ -261,7 +265,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 @media(min-width:760px){.srcs{grid-template-columns:1fr 1fr}}
 .extra .trail{margin-top:8px}
 [hidden]{display:none!important}
-#l-seg{margin-bottom:0}
+#l-seg{margin-bottom:6px}
+.extra{margin-top:20px}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -331,7 +336,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .card,.say{padding:28px}
 .today{padding:0}.today .hd{padding:32px 30px 6px}.today .ft{padding:16px 30px 28px}.refs{padding:0 30px}
 .today::before,.say::before{content:"";position:absolute;top:0;right:30px;width:20px;height:56px;background:var(--tab,var(--navy2));clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:2}
-.btn,.chip,.tag,.acb,.seg,.seg button,.hmsg,.fld .in{border-radius:3px}
+.btn,.chip,.tag,.acb,.seg,#p-top .mode,.seg button,.hmsg,.fld .in{border-radius:3px}
 .cover{border-radius:2px 3px 3px 2px}
 .band::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:4px;border-top:1px solid color-mix(in srgb,var(--goldl) 80%,transparent);border-bottom:1px solid color-mix(in srgb,var(--goldl) 80%,transparent);pointer-events:none}
 #v-oracao .band{color:light-dark(var(--navy),var(--cream))}
@@ -339,7 +344,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .say .st,.jacb h2{color:var(--rub)}
 .say .st{font-style:italic}
 .trail>h2::after{content:"";display:block;height:9px;width:96px;margin-top:9px;background:linear-gradient(var(--gold),var(--gold)) left center/38px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right center/38px 1px no-repeat,radial-gradient(circle,var(--gold) 2.6px,transparent 3.4px) center/10px 9px no-repeat}
-.trail h2{flex-wrap:wrap}.trail h2::after{flex:none;width:96px;margin-right:100%}
+.trail h2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}.trail h2::after{grid-column:1/-1;width:96px}
 .s-ter>h2::after,.jacb>h2::after{display:none}
 .tx.dc::first-letter{font-family:"Cinzel Decorative",var(--serif);font-weight:700;font-size:3.3em;float:left;line-height:.8;padding:5px 10px 0 0;color:var(--rub)}
 .terc li{grid-template-columns:34px minmax(0,1fr)}
@@ -354,6 +359,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .sheet .pn{border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--fio)}
 .sheet .x{border-radius:3px}
 details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
+@media(min-width:760px){.extra .trail{display:block}.extra .trail>p{margin-bottom:18px}#x-canais .srcs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -640,7 +646,8 @@ function renderPlano(){
   <button class="btn ghost" id="p-go">Ir para o dia ${cur}</button></div></div>
   <div class="mode" role="radiogroup" aria-label="Como seguir o plano">
    <button class="chip${S.mode==="livre"?" on":""}" data-mode="livre" role="radio" aria-checked="${S.mode==="livre"}">No meu ritmo</button>
-   <button class="chip${S.mode==="grupo"?" on":""}" data-mode="grupo" role="radio" aria-checked="${S.mode==="grupo"}">Com o grupo, desde 1º/1/2027</button></div>
+   <button class="chip${S.mode==="grupo"?" on":""}" data-mode="grupo" role="radio" aria-checked="${S.mode==="grupo"}">Com o grupo</button></div>
+  <p class="muted small">No grupo, o dia 1 é 1º/1/2027.</p>
 `;
  const MN=[["Janeiro",31],["Fevereiro",28],["Março",31],["Abril",30],["Maio",31],["Junho",30],["Julho",31],["Agosto",31],["Setembro",30],["Outubro",31],["Novembro",30],["Dezembro",31]];
  let h="",st=1;

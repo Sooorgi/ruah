@@ -33,7 +33,7 @@ Tom de voz: direto e acolhedor, sem gíria, pouco texto. Cada topo de aba tem s�
 - Palavra: roxo `#593888`, creme
 - Crescimento: rosa `#A84E7C`, creme
 
-**Cor de cada aba**: Hoje = verde, Livros = rosa, Plano = roxo, Oração = azul-claro, Grupo = vermelho. A barra de navegação é preto (música). A variável `--tab` de cada seção carrega a cor; `--on` o texto por cima.
+**Cor de cada aba**: Hoje = verde, Livros = rosa, Plano = roxo, Oração = azul-claro, **Música = preto**, Grupo = vermelho. A barra de navegação também é preta (`--blk`), por isso o marcador da aba Música na barra é dourado, não preto. A variável `--tab` de cada seção carrega a cor; `--on` o texto por cima.
 
 **Tema**: segue o aparelho (`color-scheme: light dark`). Há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo. No escuro, as faixas ficam 28% mais apagadas.
 
@@ -65,7 +65,7 @@ Todas as abas abrem com uma **faixa** (`.band`) na cor da aba, com:
 3. **janela de vitral** em linha dourada (`.lead`, SVG de viewBox 200×260) à direita, **encostada no chão da faixa** (no celular `bottom:0`, 132px de largura; no computador, à direita e cortada pelo topo, apoiada no chão);
 4. **régua dupla dourada** na base.
 
-Janelas: Hoje = arco com três chamas (Pentecostes); Livros = arco gótico, duas lancetas e quadrifólio; Plano = rosácea de 12 raios; Oração = contas do terço em volta de uma cruz sobre treliça em losango; Grupo = arco redondo com três círculos e cruz (trifólio).
+Janelas: Música = arco com rosácea em cima e quatro tubos de órgão embaixo; Hoje = arco com três chamas (Pentecostes); Livros = arco gótico, duas lancetas e quadrifólio; Plano = rosácea de 12 raios; Oração = contas do terço em volta de uma cruz sobre treliça em losango; Grupo = arco redondo com três círculos e cruz (trifólio).
 
 Altura mínima da faixa no celular: 196px + área segura. Hoje e Grupo têm 30px de respiro embaixo. Na faixa de Hoje, no computador, entram também o resumo do dia e os botões ("Ler o dia", "Rezar o terço") em creme.
 
@@ -73,7 +73,7 @@ Regra: a linha do vitral vai até o fim da faixa, a logo nunca se sobrepõe ao t
 
 ## 6. Vitrais de fundo (`.vit`)
 
-Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/vitral-*.webp`): Hoje = Pentecostes, Livros = Cordeiro, Plano = Chi-Rô, Oração = Cálice e hóstia, Grupo = Pães e peixes (e as chaves de Pedro).
+Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/vitral-*.webp`): Hoje = Pentecostes, Livros = Cordeiro, Plano = Chi-Rô, Oração = Cálice e hóstia, Grupo = Pães e peixes (e as chaves de Pedro). **Música ainda não tem** (a gerar: um órgão de tubos ou um coro, em linha preta fina); enquanto isso a aba não tem `.vit`.
 - **Celular**: o desenho fica inteiro **no fim da aba**. Decisão final do Sorgi: não voltar ao fixo.
 - **Computador**: fixo ao lado, atrás dos cartões, começando logo abaixo da faixa e sumindo em degradê perto do topo.
 - Na aba Hoje não há decoração dentro da faixa além da janela; a pomba do cartaz saiu da página inicial (21/12).
@@ -87,13 +87,14 @@ Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/
 - **Clube de livros** (`.srcs`): cartões com nome em Fraunces, uma linha de texto e um link; uma coluna no celular, duas no computador. **Canais e sites**: lista com divisórias finas (sem cartões), no computador em linha: nome, descrição e link. O título fica acima, não ao lado.
 - **Plano**: anel de progresso (124px) com título e botão "Ir para o dia N" ao lado; abaixo, controle de duas opções "No meu ritmo" e "Com o grupo" e uma linha suave ("No grupo, o dia 1 é 1º/1/2027"). Os 365 dias ficam em 12 meses que abrem e fecham; abre o mês atual.
 - **Ministérios**: seis faixas de cor, cada uma com nome e @ do Instagram, moldura interna fina, sem fita.
+- **Música** (`#v-musica`): cartão de destaque escuro com filete dourado duplo ("Playlist do grupo", botão dourado "Ouvir no Spotify"; sem link mostra "Em breve"), controle segmentado por tipo (Todas, Atuais, Gregoriano; só aparece com 2 ou mais tipos) e lista com divisórias, sem cartões: título em Fraunces, autor, etiquetas de tipo (preta) e de momento (cinza), uma frase, rubrica vermelha "Exemplo provisório" e link "Ouvir". No computador o link vai para a direita. Os dados vêm de `conteudo/musicas.json` (carregado em tempo de execução) e se edita seguindo `conteudo/LEIA-ME-MUSICAS.md`. Sem vitral de fundo ainda (pendente de imagem).
 - **Mistérios do terço**: numeração romana vermelha.
 
 Raios: 12px (`--r`) nos cartões; botões, etiquetas e controles segmentados usam cantos quase retos de 3px (estilo de missal); capas de livro 2–3px.
 
 ## 8. Layout e comportamento
 
-- **Celular primeiro** (390px é a referência). Barra de abas fixa embaixo (Hoje, Livros, Plano, Oração, Grupo), com marcador na cor da aba ativa. Rolagem horizontal só nas prateleiras de livros.
+- **Celular primeiro** (390px é a referência). Barra de abas fixa embaixo (Hoje, Livros, Plano, Oração, Música, Grupo — seis colunas iguais), com marcador na cor da aba ativa. Rolagem horizontal só nas prateleiras de livros.
 - **≥760px**: prateleiras quebram linha, faixas ganham respiro, listas viram grades.
 - **≥1024px**: a barra de abas vai para o **topo** com a logo à esquerda; conteúdo até 1120px; Hoje em duas colunas (leitura e hábitos à esquerda, terço à direita).
 - `min-height: 100dvh`; nunca `100vh`. Áreas seguras (`env(safe-area-inset-*)`) respeitadas no topo e embaixo.

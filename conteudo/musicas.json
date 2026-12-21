@@ -1,0 +1,80 @@
+{
+  "spotify": {
+    "titulo": "Playlist do grupo",
+    "texto": "As músicas que o Ruah ouve e reza cantando.",
+    "link": ""
+  },
+  "tipos": {
+    "atual": "Católica atual",
+    "gregoriano": "Canto gregoriano"
+  },
+  "tipos_curtos": {
+    "atual": "Atuais",
+    "gregoriano": "Gregoriano"
+  },
+  "musicas": [
+    {
+      "titulo": "Veni Creator Spiritus",
+      "artista": "Hino atribuído a Rabano Mauro",
+      "tipo": "gregoriano",
+      "momento": "Antes de rezar",
+      "porque": "Hino ao Espírito Santo, o mesmo tema da oração-símbolo do grupo.",
+      "link": "https://www.youtube.com/results?search_query=Veni+Creator+Spiritus+canto+gregoriano",
+      "provisoria": true
+    },
+    {
+      "titulo": "Salve Regina",
+      "artista": "Antífona mariana",
+      "tipo": "gregoriano",
+      "momento": "Fim do terço",
+      "porque": "Canta-se a mesma Salve Rainha que o grupo reza.",
+      "link": "https://www.youtube.com/results?search_query=Salve+Regina+canto+gregoriano",
+      "provisoria": true
+    },
+    {
+      "titulo": "Ubi Caritas",
+      "artista": "Antífona da tradição da Igreja",
+      "tipo": "gregoriano",
+      "momento": "Encontro",
+      "porque": "\"Onde há caridade e amor, Deus aí está.\"",
+      "link": "https://www.youtube.com/results?search_query=Ubi+Caritas+canto+gregoriano",
+      "provisoria": true
+    },
+    {
+      "titulo": "Pange Lingua",
+      "artista": "São Tomás de Aquino",
+      "tipo": "gregoriano",
+      "momento": "Adoração",
+      "porque": "Hino da Eucaristia; as últimas estrofes formam o Tantum Ergo.",
+      "link": "https://www.youtube.com/results?search_query=Pange+Lingua+canto+gregoriano",
+      "provisoria": true
+    },
+    {
+      "titulo": "Adoro Te Devote",
+      "artista": "São Tomás de Aquino",
+      "tipo": "gregoriano",
+      "momento": "Adoração",
+      "porque": "Oração de adoração a Jesus na Eucaristia.",
+      "link": "https://www.youtube.com/results?search_query=Adoro+Te+Devote+canto+gregoriano",
+      "provisoria": true
+    },
+    {
+      "titulo": "Maria de Nazaré",
+      "artista": "Padre Zezinho",
+      "tipo": "atual",
+      "momento": "Maria",
+      "porque": "Exemplo para testar a lista. Troque por uma música que o grupo canta.",
+      "link": "https://www.youtube.com/results?search_query=Maria+de+Nazar%C3%A9+Padre+Zezinho",
+      "provisoria": true
+    },
+    {
+      "titulo": "Erguei as mãos",
+      "artista": "Padre Marcelo Rossi",
+      "tipo": "atual",
+      "momento": "Louvor",
+      "porque": "Exemplo para testar a lista. Troque por uma música que o grupo canta.",
+      "link": "https://www.youtube.com/results?search_query=Erguei+as+m%C3%A3os+Padre+Marcelo+Rossi",
+      "provisoria": true
+    }
+  ]
+}

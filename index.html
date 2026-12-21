@@ -61,7 +61,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .band .kicker{font-size:14.5px;opacity:.85}
 .band h1{margin:8px 0 10px;max-width:12ch;font-size:clamp(30px,7.5vw,44px)}
 .band p{opacity:.92;max-width:30ch;margin:0}
-@media(max-width:1023px){.band{min-height:calc(196px + env(safe-area-inset-top))}.band .lead{top:calc(62px + env(safe-area-inset-top));transform:none;height:auto;width:124px;right:-12px}.band h1,.band p{max-width:min(12ch,calc(100% - 110px))}.band p{max-width:calc(100% - 118px)}}
+@media(max-width:1023px){.band{min-height:calc(196px + env(safe-area-inset-top))}.band .lead{top:auto;bottom:0;transform:none;height:auto;width:132px;right:-12px}.band h1,.band p{max-width:min(12ch,calc(100% - 110px))}.band p{max-width:calc(100% - 118px)}}
 @media(min-width:760px){.band p{max-width:44ch}}
 
 /* hero da tela Hoje */
@@ -243,19 +243,23 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 #v-hoje{--vit:url(img/vitral-pentecostes.webp);--vr:0.702}#v-biblioteca{--vit:url(img/vitral-cordeiro.webp);--vr:0.737}#v-plano{--vit:url(img/vitral-chirho.webp);--vr:0.663}#v-oracao{--vit:url(img/vitral-calice.webp);--vr:0.653}#v-grupo{--vit:url(img/vitral-peixes.webp);--vr:0.66}@media(max-width:1023px){#v-grupo .vit2{display:none}}#v-grupo .vit2{--vit:url(img/vitral-chaves.webp);--vr:0.737;margin-top:0}
 .vit{background:light-dark(rgba(33,22,80,.12),rgba(239,231,214,.1));-webkit-mask:var(--vit) center/contain no-repeat;mask:var(--vit) center/contain no-repeat;width:min(72%,300px);aspect-ratio:var(--vr);margin:34px auto 6px;pointer-events:none}
 
-.logo{position:absolute;right:22px;top:calc(58px + env(safe-area-inset-top));width:88px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;pointer-events:none}
-@media(min-width:1024px){.logo{right:max(40px,calc((100vw - 1120px)/2 + 40px));top:50%;transform:translateY(-50%);width:130px}}
 
 /* logo em destaque: faixa no topo da aba Hoje, selo pequeno nas outras abas */
-.band:not(#v-grupo .band) .wrap::before{content:"";display:block;width:64px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
-#v-grupo .band .wrap::before{content:none}
-#v-hoje .band .wrap::before{width:112px!important;margin-bottom:14px;opacity:1}
+.band .wrap::before{content:"";display:block;width:64px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+#v-hoje .band .wrap::before,#v-grupo .band .wrap::before{width:112px!important;margin-bottom:14px;opacity:1}
 #v-hoje .band .hq .btn{background:var(--cream);color:var(--navy)}
-#v-hoje .band{padding-bottom:30px}
+#v-hoje .band,#v-grupo .band{padding-bottom:30px}
 #v-oracao .band .wrap::before{background:var(--navy)!important}
-#v-hoje .band h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#v-hoje .band h1,#v-grupo .band h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .min li.lt a{color:var(--navy)}
 .ck[style*="--sky"][aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23211650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.srcs li{background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:4px}
+.srcs b{font-family:var(--serif);font-size:19px}.srcs span{color:var(--soft)}
+.srcs .lnk{align-self:flex-start;margin-top:2px}
+@media(min-width:760px){.srcs{grid-template-columns:1fr 1fr}}
+.extra .trail{margin-top:8px}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -266,7 +270,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  nav.tabs .in{max-width:1120px;padding:0 32px;display:flex;align-items:center;gap:6px}
  nav.tabs .in::before{content:"";width:34px;height:44px;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;margin-right:auto}
  .band .wrap::before{content:none!important}
- #v-hoje .band .wrap::before{content:""!important;width:128px!important}
+ #v-hoje .band .wrap::before,#v-grupo .band .wrap::before{content:""!important;width:128px!important}
  .brandbar{padding:34px 0 18px}
  .brandbar i{width:110px}
  nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
@@ -385,6 +389,21 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
   <div class="wrap"><h1>Livros para crescer na fé</h1><p>Escolha por assunto.</p></div>
  </header>
  <div class="wrap" id="lib"></div>
+ <div class="wrap extra">
+  <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--grn)"/></svg> Clube de livros</h2><p>Todo mês chega um livro em casa. Veja preço e prazo no site.</p>
+   <ul class="srcs">
+    <li><b>Minha Biblioteca Católica</b><span>Um livro por mês, com audiolivros e cursos. Planos a partir de uns R$ 95 por mês, frete incluso.</span><a class="lnk" href="https://clube.bibliotecacatolica.com.br/clube" target="_blank" rel="noopener">Ver o clube</a></li>
+    <li><b>Clube Católico</b><span>Um box por mês: livro em capa dura, livreto e brindes. Cerca de R$ 95 por mês, frete grátis.</span><a class="lnk" href="https://clubecatolico.com/mensal" target="_blank" rel="noopener">Ver o clube</a></li>
+   </ul></div>
+  <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--sky)"/></svg> Sites e canais úteis</h2><p>Para aprender e rezar além dos livros.</p>
+   <ul class="srcs">
+    <li><b>Padre Paulo Ricardo</b><span>Aulas de doutrina e Bíblia.</span><a class="lnk" href="https://padrepauloricardo.org" target="_blank" rel="noopener">Abrir o site</a></li>
+    <li><b>Frei Gilson</b><span>Terço e oração ao vivo.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Frei+Gilson" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Canção Nova</b><span>TV, música e formação católica.</span><a class="lnk" href="https://www.cancaonova.com" target="_blank" rel="noopener">Abrir o site</a></li>
+    <li><b>Professor Felipe Aquino</b><span>Catequese e história da Igreja.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Professor+Felipe+Aquino" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Lucca Almeida</b><span>A fé católica explicada.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Lucca+Almeida" target="_blank" rel="noopener">Ver no YouTube</a></li>
+   </ul></div>
+ </div>
 <div class="vit" aria-hidden="true"></div>
 </section>
 
@@ -439,7 +458,7 @@ Na coluna do Catecismo, os números são os parágrafos do Catecismo da Igreja C
 
 <!-- GRUPO -->
 <section class="view" id="v-grupo">
- <header class="band"><div class="logo" role="img" aria-label="Sopro do Espírito, Ruah"></div>
+ <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V100A80 80 0 0 1 180 100V260"/><path d="M34 260V104A66 66 0 0 1 166 104V260" opacity=".6"/><circle cx="100" cy="76" r="22"/><circle cx="76" cy="118" r="22"/><circle cx="124" cy="118" r="22"/><path d="M100 54V98M78 76H122" opacity=".7"/><path d="M20 200H180M100 200V260M60 200V260M140 200V260" opacity=".75"/></g></svg>
   <div class="wrap"><h1>Ruah</h1><p>Grupo de jovens da Paróquia Sant'Ana.</p></div>
  </header>
  <div class="wrap">

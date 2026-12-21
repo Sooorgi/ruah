@@ -260,6 +260,8 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .srcs .lnk{align-self:flex-start;margin-top:2px}
 @media(min-width:760px){.srcs{grid-template-columns:1fr 1fr}}
 .extra .trail{margin-top:8px}
+[hidden]{display:none!important}
+#l-seg{margin-bottom:0}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -386,22 +388,25 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <!-- BIBLIOTECA -->
 <section class="view" id="v-biblioteca">
  <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V150A160 160 0 0 1 100 11.4A160 160 0 0 1 180 150V260"/><path d="M32 260V170A64 64 0 0 1 64 114.6A64 64 0 0 1 96 170V260M104 260V170A64 64 0 0 1 136 114.6A64 64 0 0 1 168 170V260"/><path d="M100 44A17 17 0 0 1 124 68A17 17 0 0 1 100 92A17 17 0 0 1 76 68A17 17 0 0 1 100 44Z"/><path d="M32 215H96M104 215H168M64 114.6V260M136 114.6V260" opacity=".7"/></g></svg>
-  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Escolha por assunto.</p></div>
+  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Livros, clubes e canais.</p></div>
  </header>
+ <div class="wrap"><div class="seg s3" id="l-seg" role="tablist"><button data-l="lib" class="on" role="tab" aria-selected="true">Livros</button><button data-l="x-clubes" role="tab" aria-selected="false">Clube de livros</button><button data-l="x-canais" role="tab" aria-selected="false">Canais e sites</button></div></div>
  <div class="wrap" id="lib"></div>
- <div class="wrap extra">
+ <div class="wrap extra" id="x-clubes" hidden>
   <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--grn)"/></svg> Clube de livros</h2><p>Todo mês chega um livro em casa. Veja preço e prazo no site.</p>
    <ul class="srcs">
     <li><b>Minha Biblioteca Católica</b><span>Um livro por mês, com audiolivros e cursos. Planos a partir de uns R$ 95 por mês, frete incluso.</span><a class="lnk" href="https://clube.bibliotecacatolica.com.br/clube" target="_blank" rel="noopener">Ver o clube</a></li>
     <li><b>Clube Católico</b><span>Um box por mês: livro em capa dura, livreto e brindes. Cerca de R$ 95 por mês, frete grátis.</span><a class="lnk" href="https://clubecatolico.com/mensal" target="_blank" rel="noopener">Ver o clube</a></li>
    </ul></div>
+ </div>
+ <div class="wrap extra" id="x-canais" hidden>
   <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--sky)"/></svg> Sites e canais úteis</h2><p>Para aprender e rezar além dos livros.</p>
    <ul class="srcs">
-    <li><b>Padre Paulo Ricardo</b><span>Aulas de doutrina e Bíblia.</span><a class="lnk" href="https://padrepauloricardo.org" target="_blank" rel="noopener">Abrir o site</a></li>
-    <li><b>Frei Gilson</b><span>Terço e oração ao vivo.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Frei+Gilson" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Canção Nova</b><span>TV, música e formação católica.</span><a class="lnk" href="https://www.cancaonova.com" target="_blank" rel="noopener">Abrir o site</a></li>
-    <li><b>Professor Felipe Aquino</b><span>Catequese e história da Igreja.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Professor+Felipe+Aquino" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Lucca Almeida</b><span>A fé católica explicada.</span><a class="lnk" href="https://www.youtube.com/results?search_query=Lucca+Almeida" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Padre Paulo Ricardo</b><span>Aulas de doutrina e Bíblia.</span><a class="lnk" href="https://www.youtube.com/@padrepauloricardo" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Frei Gilson</b><span>Terço e oração ao vivo.</span><a class="lnk" href="https://www.youtube.com/@FreiGilsonSomdoMonteOFICIAL" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Canção Nova</b><span>TV, música e formação católica.</span><a class="lnk" href="https://www.youtube.com/@cancaonova" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Professor Felipe Aquino</b><span>Catequese e história da Igreja.</span><a class="lnk" href="https://www.youtube.com/@editoracleofas" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Lucca Almeida</b><span>A fé católica explicada.</span><a class="lnk" href="https://www.youtube.com/@luccaqui_" target="_blank" rel="noopener">Ver no YouTube</a></li>
    </ul></div>
  </div>
 <div class="vit" aria-hidden="true"></div>
@@ -703,6 +708,7 @@ function renderKinds(){const m=MYS[WEEK[now.getDay()]];
 function setKind(k){TK=k;TS=rosarySteps(k);TI=0;renderKinds();drawBeads()}
 function step(d){if(TS[TI].end&&d>0){TI=0}else TI=Math.max(0,Math.min(TS.length-1,TI+d));drawBeads()}
 
+document.addEventListener("click",e=>{const b=e.target.closest("#l-seg button");if(!b)return;document.querySelectorAll("#l-seg button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});["lib","x-clubes","x-canais"].forEach(id=>{document.getElementById(id).hidden=id!==b.dataset.l});window.scrollTo({top:0})});
 function seg(name){document.querySelectorAll("#o-seg button").forEach(b=>{const on=b.dataset.s===name;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  ["terco","oracoes","jac","hab"].forEach(n=>$("#o-"+n).hidden=n!==name)}
 

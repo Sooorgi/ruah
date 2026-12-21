@@ -73,7 +73,7 @@ Regra: a linha do vitral vai até o fim da faixa, a logo nunca se sobrepõe ao t
 
 ## 6. Vitrais de fundo (`.vit`)
 
-Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/vitral-*.webp`): Hoje = Pentecostes, Livros = Cordeiro, Plano = Chi-Rô, Oração = Cálice e hóstia, Grupo = Pães e peixes (e as chaves de Pedro). **Música ainda não tem** (a gerar: um órgão de tubos ou um coro, em linha preta fina); enquanto isso a aba não tem `.vit`.
+Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/vitral-*.webp`): Hoje = Pentecostes, Livros = Cordeiro, Plano = Chi-Rô, Oração = Cálice e hóstia, Grupo = Pães e peixes (e as chaves de Pedro), Música = órgão com rosácea, lira e neumas (`img/vitral-musica.webp`, 660×990).
 - **Celular**: o desenho fica inteiro **no fim da aba**. Decisão final do Sorgi: não voltar ao fixo.
 - **Computador**: fixo ao lado, atrás dos cartões, começando logo abaixo da faixa e sumindo em degradê perto do topo.
 - Na aba Hoje não há decoração dentro da faixa além da janela; a pomba do cartaz saiu da página inicial (21/12).
@@ -87,7 +87,7 @@ Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/
 - **Clube de livros** (`.srcs`): cartões com nome em Fraunces, uma linha de texto e um link; uma coluna no celular, duas no computador. **Canais e sites**: lista com divisórias finas (sem cartões), no computador em linha: nome, descrição e link. O título fica acima, não ao lado.
 - **Plano**: anel de progresso (124px) com título e botão "Ir para o dia N" ao lado; abaixo, controle de duas opções "No meu ritmo" e "Com o grupo" e uma linha suave ("No grupo, o dia 1 é 1º/1/2027"). Os 365 dias ficam em 12 meses que abrem e fecham; abre o mês atual.
 - **Ministérios**: seis faixas de cor, cada uma com nome e @ do Instagram, moldura interna fina, sem fita.
-- **Música** (`#v-musica`): cartão de destaque escuro com filete dourado duplo ("Playlist do grupo", botão dourado "Ouvir no Spotify"; sem link mostra "Em breve"), controle segmentado por tipo (Todas, Atuais, Gregoriano; só aparece com 2 ou mais tipos) e lista com divisórias, sem cartões: título em Fraunces, autor, etiquetas de tipo (preta) e de momento (cinza), uma frase, rubrica vermelha "Exemplo provisório" e link "Ouvir". No computador o link vai para a direita. Os dados vêm de `conteudo/musicas.json` (carregado em tempo de execução) e se edita seguindo `conteudo/LEIA-ME-MUSICAS.md`. Sem vitral de fundo ainda (pendente de imagem).
+- **Música** (`#v-musica`): cartão de destaque escuro com filete dourado duplo ("Playlist do grupo", botão dourado "Ouvir no Spotify"; sem link mostra "Em breve"), controle segmentado por tipo (Todas, Atuais, Gregoriano; só aparece com 2 ou mais tipos) e lista com divisórias, sem cartões: título em Fraunces, autor, etiquetas de tipo (preta) e de momento (cinza), uma frase, rubrica vermelha "Exemplo provisório" e link "Ouvir". No computador o link vai para a direita. Os dados vêm de `conteudo/musicas.json` (carregado em tempo de execução) e se edita seguindo `conteudo/LEIA-ME-MUSICAS.md`.
 - **Mistérios do terço**: numeração romana vermelha.
 
 Raios: 12px (`--r`) nos cartões; botões, etiquetas e controles segmentados usam cantos quase retos de 3px (estilo de missal); capas de livro 2–3px.

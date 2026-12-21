@@ -1,89 +1,130 @@
-# Design System: Ruah — grupo de jovens da Paróquia Sant'Ana (Londrina, PR)
+# Design do site Ruah
 
-## 0. Dials
-VARIANCE: 5 | MOTION: 4 | DENSITY: 4
+Site do grupo de jovens Ruah (Paróquia Sant'Ana, Londrina, PR). Uso diário, quase sempre no celular, por adolescentes a partir de 14 anos. Calma e clareza valem mais que efeito. Este arquivo descreve o site **como está hoje**; quem mexer deve conferir aqui antes e atualizar depois.
 
-Site de uso diário no celular, para adolescentes a partir de 14 anos. Calma e clareza valem mais que efeito.
+Estado em 21/12/2026. Arquivo único `index.html` (CSS e JS dentro), mais `img/`, `capas/`, `conteudo/` e `planilha/`. Hospedado no GitHub Pages; tudo vai direto na `main`.
 
-## 1. Atmosfera
-Caminho escolhido em 16/12: o minimalismo limpo do Cartaz com o clima do Vitral. Fundo claro (creme de papel), poucos detalhes, campos de cor chapada e linhas douradas finas como o chumbo de um vitral. Tom de voz: meio-termo, direto e acolhedor, sem gíria.
+---
 
-## 1b. Elemento-assinatura
-**A janela do Sopro**: cada aba é um vidro de uma cor de ministério, com o desenho de uma janela de vitral em linha dourada fina por cima. Cada aba tem a sua janela: Livros (arco gótico, duas lancetas e quadrifólio), Plano (rosácea de 12 raios, os 12 meses), Oração (contas do terço em volta de uma cruz, treliça em losango), Grupo (arco redondo, três lancetas e trifólio). No celular a janela fica abaixo do botão de tema e à direita do texto, sem sobrepor.
-Camada: cor e ilustração. Vem do símbolo do grupo (a pomba, que aparece sobre as seis faixas na tela Hoje) e do vitral como imagem da Igreja.
-Aparece em: topo de cada aba, cor dos botões e marcações da aba, marcador da barra de navegação, lista de ministérios na aba Grupo.
+## 1. Ideia central
 
-## 2. Paleta e papéis
-Paleta refeita em 16/12: as seis cores dos ministérios são tons de joia da mesma família (mesma força, leve puxada para o frio do marinho), cada uma com um tom claro para fundos.
-- **Marinho Ruah** (#211650) — cor do grupo; campos cheios, navegação, títulos.
-- **Creme papel** (#F6EFE3, cartões #FCF8F0) — fundo de leitura. Justificativa: lembra o papel de missal e das capas da Minha Biblioteca Católica, referência do grupo. Um fundo lilás foi testado em 18/12 e o Sorgi pediu para voltar ao creme.
-- **Tinta** (#1C1838) — texto sobre creme (nunca #000).
-- **Dourado** (#CCA459 no escuro, #AA7D2D sobre creme) — ornamentos, contas, foco. Único acento.
-- Ministérios (cor · tom claro · cor do texto por cima):
-  - Promoção humana: vermelho #9D352F · #FFE0DB · creme
-  - Música: preto #22232E · #E3E6FF · creme
-  - Intercessão: azul-claro #589AC7 · #D4ECFD · marinho (creme não tem contraste)
-  - Pastoreio: verde #116E56 · #D2F0E4 · creme
-  - Palavra: roxo #593888 · #EBE3FC · creme
-  - Crescimento: rosa #A84E7C · #FBDFEB · creme
-- Cor de cada aba: Hoje = verde (pastoreio), Livros = rosa (crescimento), Plano = roxo (palavra), Oração = azul-claro (intercessão, texto marinho), Grupo = vermelho (promoção humana), barra de navegação = preto (música).
-- Tema claro e escuro: segue o aparelho. Escuro quase neutro (fundo #14131A, cartões #1D1C25) e topos das abas 28% mais apagados; botão temporário no canto para comparar (16/12). Decisão final pendente.
+Estética de **missal com vitrais**: papel creme, tinta marinho, ornamentos em linha dourada fina como o chumbo de um vitral, e seis cores de joia, uma por ministério. O símbolo é a **logo Ruah dourada** ("Sopro do / RU AH / Espírito" entre colchetes) e a **janela de vitral** que cada aba tem em linha dourada.
+
+Tom de voz: direto e acolhedor, sem gíria, pouco texto. Cada topo de aba tem só o título e no máximo uma frase curta. O nome no site é "Ruah" (ou "Sopro do Espírito"), nunca "Sopro do Ruah".
+
+## 2. Paleta
+
+| Papel | Valor |
+|---|---|
+| Marinho Ruah (navy) | `#211650` |
+| Creme papel (fundo) | `#F6EFE3` (escuro: `#14131A`) |
+| Cartão (paper) | `#FCF8F0` (escuro: `#1D1C25`) |
+| Tinta (texto) | `#1C1838` (escuro: `#EFE7D6`), nunca `#000` |
+| Texto suave | `#5C566E` (escuro: `#B3AFBD`) |
+| Dourado | `#CCA459` sobre cor escura, `#AA7D2D` sobre creme. Único acento |
+| Linha | marinho a 13% |
+
+**Ministérios** (cor, texto por cima):
+- Promoção humana: vermelho `#9D352F`, creme
+- Música: preto `#22232E`, creme
+- Intercessão: azul-claro `#589AC7`, **marinho** (creme não tem contraste)
+- Pastoreio: verde `#116E56`, creme
+- Palavra: roxo `#593888`, creme
+- Crescimento: rosa `#A84E7C`, creme
+
+**Cor de cada aba**: Hoje = verde, Livros = rosa, Plano = roxo, Oração = azul-claro, Grupo = vermelho. A barra de navegação é preto (música). A variável `--tab` de cada seção carrega a cor; `--on` o texto por cima.
+
+**Tema**: segue o aparelho (`color-scheme: light dark`). Há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo. No escuro, as faixas ficam 28% mais apagadas.
 
 ## 3. Tipografia
-- Títulos: Fraunces (serifada moderna, peso 600), tracking levemente fechado, 28–44px.
-- Texto: Source Sans 3 400/500, 17px, entrelinha 1.6, até 65 caracteres.
-- Números de dia e referências bíblicas: Source Sans 3 (zero sem corte, números claros).
-- Proibido: Inter, serifas genéricas (Times, Georgia) como display, Big Shoulders e outras letras condensadas de cartaz.
 
-## 4. Componentes
-- Botões: preenchidos em marinho, texto creme; `:active` com scale(0.98). Alvo mínimo 44px.
-- Cartões: só quando agrupam uma ação (leitura do dia, terço de hoje). Borda fina dourada a 30%, sem sombra pesada.
-- Listas longas (plano, orações): divisórias finas, sem cartões.
-- Estado vazio: hábitos sem escolha mostram como escolher, não "nada aqui".
-- Sem login, sem formulários de dados pessoais.
+- **Títulos**: Fraunces, peso 600, entrelinha 1,08, tracking −0,015em, `text-wrap: balance`. H1 `clamp(34px, 8.5vw, 52px)`; H2 `clamp(22px, 5vw, 27px)`; H3 19px.
+- **Texto**: Source Sans 3, 17px, entrelinha 1,6, `text-wrap: pretty`, linhas até uns 65 caracteres.
+- **Inicial decorada** (Cinzel Decorative, vermelho): só em orações com 350 caracteres ou mais (Credo, Salve Rainha, Vinde Espírito Santo).
+- **Rubricas** (itálico vermelho): só passos reais do terço ("Na cruz"). Escuro: salmão `#E58A80`.
+- Proibido: Inter, Times/Georgia como display, fontes condensadas de cartaz (Big Shoulders).
 
-## 5. Layout
-- Celular primeiro; barra de abas fixa embaixo (Hoje, Livros, Plano, Oração, Grupo).
-- Conteúdo até 720px centralizado no computador; nada de rolagem horizontal.
-- `min-height: 100dvh`, nunca `100vh`.
+## 4. Logo
 
-## 6. Movimento
-- Só CSS. Transições de opacidade e transform, 200–300ms.
-- Raios da conta atual giram devagar; desligado em `prefers-reduced-motion`.
+`img/logo-ruah.svg`, desenhada em traço único (`currentColor`). No site ela **nunca é um `<img>`**: é uma máscara CSS (`mask: url(img/logo-ruah.svg)`) pintada de `--goldl`, o que permite trocar a cor. Tem proporção 242:312.
 
-## 7. Proibido
-Emojis, Inter, #000, brilho neon, gradiente roxo, três cartões iguais em linha, textos de efeito ("Eleve", "Potencialize", "Desbloqueie", "Além disso", "Vale ressaltar"), dados inventados (depoimentos, números de membros), fotos de jovens sem autorização, capas ou ilustrações copiadas de editoras.
+Onde aparece:
+- **Hoje** e **Grupo**: grande, à esquerda da faixa (112px no celular, 128px no computador).
+- **Livros, Plano, Oração**: selo de 64px acima do título (no celular). Na Oração, fica marinho, porque o azul-claro não dá contraste com dourado.
+- **Computador (≥1024px)**: no menu superior, 34×44px, à esquerda. Os selos das faixas somem, menos Hoje e Grupo.
+- Ícones do navegador: `img/icone-32.png`, `img/icone-180.png`; imagem de compartilhamento `img/compartilhar.jpg`.
 
-## 8. Imagens (16/12)
-- Símbolo do grupo: uma pomba. O arquivo original ainda não existe; por ora usamos a pomba do cartaz (`imagens/cartaz-pomba-*`). Trocar quando o grupo tiver o arquivo.
-- Capas reais dos 10 livros em `capas/*.webp` (300x440). Fontes: loja e páginas da Minha Biblioteca Católica (6 livros) e Livraria Martins Fontes Paulista (Todos os Caminhos, Caminho Sulco e Forja, Banquete do Cordeiro, Catecismo Maior).
-- Três ilustrações geradas no ChatGPT, nas cores do grupo, em `imagens/`: vitral da pomba (opção Vitral e topo do protótipo), missal com seis fitas (opção Missal), cartaz da pomba sobre seis faixas (opção Cartaz).
-- Protótipo: a tela Hoje abre com o vitral; as outras abas usam o vitral desfocado no fundo da faixa marinho.
+Nas abas Hoje e Grupo o `<h1>` "Ruah" existe só para leitores de tela.
 
-## 9. Textos (17/12)
-- Nome no site: "Ruah" (não "Sopro do Ruah"). Alternativa aceita: "Sopro do Espírito".
-- Pouco texto: cada topo de aba tem só o título e no máximo uma frase curta. Nada de explicar o que o botão já diz. Sem gíria.
+## 5. Faixas por aba (o elemento-assinatura)
 
-## 10. Vitral de fundo (17/12)
-Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou máscara transparente) quase da cor do fundo: Hoje=Pentecostes, Livros=Cordeiro, Plano=Chi-Rô, Oração=Eucaristia, Grupo=Pães e peixes. Arquivos `img/vitral-*.webp`, aplicados por CSS mask (`.vit`). No celular fica inteiro no fim da aba (Sorgi preferiu assim, testado o fixo); no computador fica fixo ao lado, atrás dos cartões. Pendentes: chaves de Pedro (Grupo) e correções no cordeiro e nos peixes.
+Todas as abas abrem com uma **faixa** (`.band`) na cor da aba, com:
+1. logo (selo ou grande);
+2. título e frase curta, à esquerda;
+3. **janela de vitral** em linha dourada (`.lead`, SVG de viewBox 200×260) à direita, **encostada no chão da faixa** (no celular `bottom:0`, 132px de largura; no computador, à direita e cortada pelo topo, apoiada no chão);
+4. **régua dupla dourada** na base.
 
-## 11. Ajustes da auditoria antislop (18/12)
-- Fonte do texto: Source Sans 3 (desenhada para leitura longa em tela, com números claros). Troca do Outfit, que está na lista de padrões. Testei a Atkinson Hyperlegible, mas o zero cortado em datas e telefone ficou estranho.
-- Um raio só: 12px (`--r`) para cartões, folha do livro, faixas de ministério e campos. Totalmente redondo só em botões, etiquetas e controles segmentados. Capas de livro seguem o objeto real.
-- Um material só: cartões separados por preenchimento branco, sem borda e sem sombra. Sombra só nas capas dos livros (objeto físico). Filetes só dentro de listas.
-- Raios dourados só na pomba do cartaz e no halo da conta atual do terço. Saíram do anel do Plano.
-- Títulos com `text-wrap:balance` (sem palavra órfã).
-- Livros: 6 categorias, cada uma com a cor de um ministério (Doutrina=roxo, Escritura e História=vermelho, Oração=azul-claro, Meditação=verde, Testemunhos=rosa, Vidas=preto). A primeira capa de cada categoria é maior; só a primeira de todas leva "Comece por este". Edições de editoras comuns (Martins Fontes, Amazon); só História da Igreja, Padre Pio e Tesouro em Vaso de Barro são da Minha Biblioteca Católica.
-- Itálico vermelho só em rubricas de verdade (passos do terço, "Na cruz"); ornamento sob o título só nas categorias de livros; raio único de canto (--r).
-- Logo: palavra tipográfica "Sopro do / RU AH / Espírito" entre colchetes, em img/logo-ruah.svg, na aba Grupo; ícone do navegador em img/icone-*.png.
-- Logo em destaque (dourado): faixa `.brandbar` no topo da aba Hoje, selo pequeno no cabeçalho das outras abas (celular) e no menu superior (computador). Vitrais mantidos.
-- Faixas dos ministérios sem fita; ícones do menu: terço (Oração) e pessoas (Grupo).
-- Tema: botão flutuante saiu; agora há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo.
-- Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.
-- Pendente (imagens): ver /mnt/project-files/site-ruah/texturas/NOTAS-IMAGENS.md.
-- Plano: os 365 dias são agrupados por mês (Janeiro a Dezembro, dias 1 a 365 em 2027) em seções que abrem e fecham; abre só o mês do dia atual. (18/12)
+Janelas: Hoje = arco com três chamas (Pentecostes); Livros = arco gótico, duas lancetas e quadrifólio; Plano = rosácea de 12 raios; Oração = contas do terço em volta de uma cruz sobre treliça em losango; Grupo = arco redondo com três círculos e cruz (trifólio).
 
-## 12. Missal (18/12, opção A aprofundada)
-- Régua dupla dourada na base de cada faixa; fita marcadora na cor da aba nos cartões principais; moldura interna (filete duplo) em cartões, faixas de ministério e folha do livro; mistérios em romano vermelho; prateleira dourada sob as capas; ornamento (dois filetes e um ponto) sob os títulos de seção; legendas em itálico vermelho ("rubricas"); cantos de 4px; grão de papel bem fraco.
-- Inicial decorada (Cinzel Decorative, vermelho) só nas orações longas (a partir de 350 caracteres: Credo, Salve Rainha, Vinde Espírito Santo). Nunca em textos curtos, no terço, em listas ou em avisos.
-- Modo escuro: topo da aba Oração usa texto creme e filetes dourados (o marinho não tinha contraste); rubricas em salmão #E58A80.
+Altura mínima da faixa no celular: 196px + área segura. Hoje e Grupo têm 30px de respiro embaixo. Na faixa de Hoje, no computador, entram também o resumo do dia e os botões ("Ler o dia", "Rezar o terço") em creme.
+
+Regra: a linha do vitral vai até o fim da faixa, a logo nunca se sobrepõe ao texto, e o botão "Entrar" (fixo no canto superior direito) não cobre nada importante.
+
+## 6. Vitrais de fundo (`.vit`)
+
+Desenhos em linha fina, quase da cor do fundo, aplicados por máscara CSS (`img/vitral-*.webp`): Hoje = Pentecostes, Livros = Cordeiro, Plano = Chi-Rô, Oração = Cálice e hóstia, Grupo = Pães e peixes (e as chaves de Pedro).
+- **Celular**: o desenho fica inteiro **no fim da aba**. Decisão final do Sorgi: não voltar ao fixo.
+- **Computador**: fixo ao lado, atrás dos cartões, começando logo abaixo da faixa e sumindo em degradê perto do topo.
+- Na aba Hoje não há decoração dentro da faixa além da janela; a pomba do cartaz saiu da página inicial (21/12).
+
+## 7. Componentes
+
+- **Botões**: `.btn` preenchido; `.btn.gold`; `.btn.ghost`; `.lnk` (sublinhado dourado). Alvo mínimo 44px; `:active` com `scale(.98)`.
+- **Controle segmentado** (`.seg`): faixa cinza com a opção ativa em creme. Usado em Oração (Terço, Orações, Jaculatórias, Hábitos), Livros (Livros, Clube de livros, Canais e sites) e Aparência.
+- **Cartões** (`.card`): fundo `--paper`, raio 12px, sem sombra; moldura interna dupla dourada nos cartões principais; **fita marcadora** na cor da aba no canto superior direito do cartão de leitura.
+- **Categorias de livros** (`.trail`): título com **fita ao lado** (grade `auto 1fr`, nunca em cima do texto), ornamento (dois filetes e um ponto), descrição e **prateleira** horizontal de capas com filete duplo dourado embaixo. A primeira capa de cada categoria é maior. Cores: Doutrina e Liturgia = roxo, Escritura e História = vermelho, Oração = azul-claro, Meditação = verde, Testemunhos = rosa, Vidas = preto.
+- **Clube de livros e Canais** (`.srcs`): lista de cartões com nome em Fraunces, uma linha de texto e um link. Celular: uma coluna. Computador: 2 colunas (clubes) e 3 (canais). No computador o título fica acima dos cartões, não ao lado.
+- **Plano**: anel de progresso (124px) com título e botão "Ir para o dia N" ao lado; abaixo, controle de duas opções "No meu ritmo" e "Com o grupo" e uma linha suave ("No grupo, o dia 1 é 1º/1/2027"). Os 365 dias ficam em 12 meses que abrem e fecham; abre o mês atual.
+- **Ministérios**: seis faixas de cor, cada uma com nome e @ do Instagram, moldura interna fina, sem fita.
+- **Mistérios do terço**: numeração romana vermelha.
+
+Raios: 12px (`--r`) nos cartões; botões, etiquetas e controles segmentados usam cantos quase retos de 3px (estilo de missal); capas de livro 2–3px.
+
+## 8. Layout e comportamento
+
+- **Celular primeiro** (390px é a referência). Barra de abas fixa embaixo (Hoje, Livros, Plano, Oração, Grupo), com marcador na cor da aba ativa. Rolagem horizontal só nas prateleiras de livros.
+- **≥760px**: prateleiras quebram linha, faixas ganham respiro, listas viram grades.
+- **≥1024px**: a barra de abas vai para o **topo** com a logo à esquerda; conteúdo até 1120px; Hoje em duas colunas (leitura e hábitos à esquerda, terço à direita).
+- `min-height: 100dvh`; nunca `100vh`. Áreas seguras (`env(safe-area-inset-*)`) respeitadas no topo e embaixo.
+- Progresso salvo no aparelho (`localStorage`, chave `ruah.v1`). Conta opcional (@usuário e senha) grava numa planilha Google pelo Apps Script em `planilha/`.
+- Plano coletivo começa em **1º/1/2027**; cada pessoa pode seguir no próprio ritmo.
+- Movimento só em CSS, 200–300ms, em opacidade e transform; desligado com `prefers-reduced-motion`.
+
+## 9. Conteúdo
+
+- **Livros**: 6 categorias, 15 livros, capas em `capas/*.webp` (300×440). Links: Martins Fontes e Amazon na maioria; Minha Biblioteca Católica só quando o livro só existe lá (História da Igreja, Padre Pio, Tesouro em Vaso de Barro). A capa do Hora Santa é tipográfica feita por nós.
+- **Clube de livros**: Minha Biblioteca Católica e Clube Católico. Preço no site em "uns R$ 95 por mês" (verificado em 21/12/2026; muda com promoções, por isso sempre mandar conferir no site).
+- **Canais e sites**: Padre Paulo Ricardo (@padrepauloricardo), Frei Gilson (@FreiGilsonSomdoMonteOFICIAL), Canção Nova (@cancaonova), Professor Felipe Aquino (@editoracleofas, da Editora Cleofás), Lucca Almeida (@luccaqui_, a confirmar). Links verificados no YouTube em 21/12/2026.
+- **Orações e hábitos**: `conteudo/oracoes-e-habitos.md`, níveis Semente, Raiz e Fruto. Plano de 365 dias em `conteudo/plano-biblia-catecismo.json/.csv`.
+- Terços: Santo Terço e Terço do Amor (Consolata Betrone).
+
+## 10. Checklist antes de publicar
+
+Validar em **390px** e **1280px**, olhando como usuário:
+1. Faixa de cada aba: logo, título e vitral sem sobreposição; vitral toca a régua de baixo.
+2. Livros: fita ao lado do título (inclusive títulos longos em duas linhas); os três atalhos funcionam.
+3. Plano: anel, botão e controle de duas opções alinhados e sem sobras.
+4. Hoje, Grupo e Oração: nada cortado atrás da barra de abas.
+5. Modo escuro nas abas Oração e Plano.
+
+## 11. Proibido (não repetir)
+
+Emojis; `#000`; brilho neon; gradiente roxo; três cartões idênticos em fileira; textos de efeito ("Eleve", "Potencialize", "Além disso"); dados inventados (depoimentos, números de membros); fotos de jovens sem autorização; capas ou arte copiadas de editoras ou da Minha Biblioteca Católica; **pomba dentro de janela de vitral na aba Hoje** (testado, Sorgi preferiu sem); **voltar o vitral fixo no celular**; tema flutuante; fita nos ministérios; ornamento sob títulos fora das categorias de livros; raios de canto fora dos dois padrões acima; sombras (só nas capas dos livros).
+
+## 12. Histórico resumido das decisões
+
+- 16/12: base marinho + seis cores dos ministérios; fundo claro; estética "Missal" (opção A) escolhida em 18/12.
+- 17/12: no ar no GitHub Pages; vitrais de fundo; planilha de progresso.
+- 18/12: auditoria antislop (fonte Source Sans 3, raio único, creme de volta, plano por meses).
+- 20/12: 6 categorias e 15 livros; logo recriada em SVG.
+- 21/12: logo dourada em destaque nas faixas; pomba removida da página inicial; faixa de Hoje igual às outras; Grupo reorganizado; Livros ganhou Clube de livros e Canais e sites com atalhos; correção de posicionamento nas categorias, Clube/Canais e Plano.

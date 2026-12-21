@@ -18,7 +18,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F6EFE3,#14131A);--paper:light-dark(#FCF8F0,#1D1C25);--ink:light-dark(#1C1838,#EFE7D6);--soft:light-dark(#5C566E,#B3AFBD);
---navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#AA7D2D,#CCA459);--goldl:#CCA459;--cream:#F6EFE3;
+--navy:#211650;--night:#120E2D;--navy2:light-dark(#211650,#2C2A3D);--gold:light-dark(#8A6320,#CCA459);--goldl:#CCA459;--goldb:#EBD3A0;--cream:#F6EFE3;
 --line:light-dark(rgba(33,22,80,.13),rgba(239,231,214,.14));
 --red:#9D352F;--blk:#22232E;--sky:#589AC7;--grn:#116E56;--pur:#593888;--pink:#A84E7C;
 --serif:"Fraunces",ui-serif,serif;--sans:"Source Sans 3",system-ui,sans-serif;--r:12px}
@@ -249,7 +249,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 
 /* logo em destaque: faixa no topo da aba Hoje, selo pequeno nas outras abas */
-.band .wrap::before{content:"";display:block;width:64px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+.band .wrap::before{content:"";display:block;width:64px;aspect-ratio:242/312;background:var(--goldb);opacity:1;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
 #v-hoje .band .wrap::before,#v-grupo .band .wrap::before{width:112px!important;margin-bottom:14px;opacity:1}
 #v-hoje .band .hq .btn{background:var(--cream);color:var(--navy)}
 #v-hoje .band,#v-grupo .band{padding-bottom:30px}
@@ -264,12 +264,13 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .srcs .lnk{align-self:flex-start;margin-top:2px}
 @media(min-width:760px){.srcs{grid-template-columns:1fr 1fr}}
 .extra .trail{margin-top:8px}
+#x-canais .srcs{gap:0}#x-canais .srcs li{background:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0}#x-canais .srcs li:first-child{border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 #l-seg{margin-bottom:6px}
 .extra{margin-top:20px}
 
 /* ===== computador ===== */
-.hq{display:none}
+.hq{display:block}.hq .row{display:none}.hq p{margin:6px 0 0;color:rgba(246,239,227,.92);max-width:30ch}
 @media(min-width:1024px){
  body{padding-bottom:0;padding-top:64px}
  .wrap{max-width:1120px;padding:0 32px}
@@ -298,7 +299,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
  .hero h1{font-size:76px;margin:6px 0 18px}
  .hero .kicker{font-size:17px}
- .hq .row{justify-content:flex-start}.hq .lnk{color:var(--cream)}.hq{display:block}.hq p{font-size:19px;color:rgba(246,239,227,.92);max-width:34ch;margin:10px 0 22px}.hq .btn:not(.gold):not(.pri){color:var(--cream);border-color:rgba(246,239,227,.45)}
+ .hq .row{display:flex;justify-content:flex-start}.hq .lnk{color:var(--cream)}.hq{display:block}.hq p{font-size:19px;color:rgba(246,239,227,.92);max-width:34ch;margin:10px 0 22px}.hq .btn:not(.gold):not(.pri){color:var(--cream);border-color:rgba(246,239,227,.45)}
  /* hoje em duas colunas */
  #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
  #h-read{grid-column:1;grid-row:1;scroll-margin-top:84px}
@@ -359,7 +360,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .sheet .pn{border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 7px var(--fio)}
 .sheet .x{border-radius:3px}
 details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
-@media(min-width:760px){.extra .trail{display:block}.extra .trail>p{margin-bottom:18px}#x-canais .srcs{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.extra .trail{display:block}.extra .trail>p{margin-bottom:18px}#x-canais .srcs{grid-template-columns:1fr}#x-canais .srcs li{flex-direction:row;align-items:baseline;gap:20px}#x-canais .srcs b{flex:0 0 240px}#x-canais .srcs span{flex:1}#x-canais .srcs .lnk{align-self:center;margin:0}}
 </style>
 </head>
 <body>
@@ -394,25 +395,25 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <!-- BIBLIOTECA -->
 <section class="view" id="v-biblioteca">
  <header class="band"><svg class="lead" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 260V150A160 160 0 0 1 100 11.4A160 160 0 0 1 180 150V260"/><path d="M32 260V170A64 64 0 0 1 64 114.6A64 64 0 0 1 96 170V260M104 260V170A64 64 0 0 1 136 114.6A64 64 0 0 1 168 170V260"/><path d="M100 44A17 17 0 0 1 124 68A17 17 0 0 1 100 92A17 17 0 0 1 76 68A17 17 0 0 1 100 44Z"/><path d="M32 215H96M104 215H168M64 114.6V260M136 114.6V260" opacity=".7"/></g></svg>
-  <div class="wrap"><h1>Livros para crescer na fé</h1><p>Livros, clubes e canais.</p></div>
+  <div class="wrap"><h1>Livros para crescer na fé</h1></div>
  </header>
  <div class="wrap"><div class="seg s3" id="l-seg" role="tablist"><button data-l="lib" class="on" role="tab" aria-selected="true">Livros</button><button data-l="x-clubes" role="tab" aria-selected="false">Clube de livros</button><button data-l="x-canais" role="tab" aria-selected="false">Canais e sites</button></div></div>
  <div class="wrap" id="lib"></div>
  <div class="wrap extra" id="x-clubes" hidden>
   <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--grn)"/></svg> Clube de livros</h2><p>Todo mês chega um livro em casa. Veja preço e prazo no site.</p>
    <ul class="srcs">
-    <li><b>Minha Biblioteca Católica</b><span>Um livro por mês, com audiolivros e cursos. Planos a partir de uns R$ 95 por mês, frete incluso.</span><a class="lnk" href="https://clube.bibliotecacatolica.com.br/clube" target="_blank" rel="noopener">Ver o clube</a></li>
-    <li><b>Clube Católico</b><span>Um box por mês: livro em capa dura, livreto e brindes. Cerca de R$ 95 por mês, frete grátis.</span><a class="lnk" href="https://clubecatolico.com/mensal" target="_blank" rel="noopener">Ver o clube</a></li>
+    <li><b>Minha Biblioteca Católica</b><span>Um livro por mês, com audiolivros e cursos. Veja os planos no site.</span><a class="lnk" href="https://clube.bibliotecacatolica.com.br/clube" target="_blank" rel="noopener">Ver o clube</a></li>
+    <li><b>Clube Católico</b><span>Um box por mês: livro em capa dura, livreto e brindes. Veja o valor no site.</span><a class="lnk" href="https://clubecatolico.com/mensal" target="_blank" rel="noopener">Ver o clube</a></li>
    </ul></div>
  </div>
  <div class="wrap extra" id="x-canais" hidden>
   <div class="trail"><h2><svg viewBox="0 0 16 30" aria-hidden="true"><path d="M0 0h16v30l-8-6-8 6z" style="fill:var(--sky)"/></svg> Sites e canais úteis</h2><p>Para aprender e rezar além dos livros.</p>
    <ul class="srcs">
-    <li><b>Padre Paulo Ricardo</b><span>Aulas de doutrina e Bíblia.</span><a class="lnk" href="https://www.youtube.com/@padrepauloricardo" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Frei Gilson</b><span>Terço e oração ao vivo.</span><a class="lnk" href="https://www.youtube.com/@FreiGilsonSomdoMonteOFICIAL" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Canção Nova</b><span>TV, música e formação católica.</span><a class="lnk" href="https://www.youtube.com/@cancaonova" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Professor Felipe Aquino</b><span>Catequese e história da Igreja.</span><a class="lnk" href="https://www.youtube.com/@editoracleofas" target="_blank" rel="noopener">Ver no YouTube</a></li>
-    <li><b>Lucca Almeida</b><span>A fé católica explicada.</span><a class="lnk" href="https://www.youtube.com/@luccaqui_" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Padre Paulo Ricardo</b><span>Aulas e cursos de formação católica.</span><a class="lnk" href="https://www.youtube.com/@padrepauloricardo" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Frei Gilson</b><span>Oração diária e encontro com Deus.</span><a class="lnk" href="https://www.youtube.com/@FreiGilsonSomdoMonteOFICIAL" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Canção Nova</b><span>Comunidade católica de evangelização, fundada em 1978.</span><a class="lnk" href="https://www.youtube.com/@cancaonova" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Professor Felipe Aquino</b><span>Reflexões sobre a doutrina e a moral católica.</span><a class="lnk" href="https://www.youtube.com/@editoracleofas" target="_blank" rel="noopener">Ver no YouTube</a></li>
+    <li><b>Lucca Almeida</b><span>Fé católica e filosofia tradicional.</span><a class="lnk" href="https://www.youtube.com/@luccaqui_" target="_blank" rel="noopener">Ver no YouTube</a></li>
    </ul></div>
  </div>
 <div class="vit" aria-hidden="true"></div>

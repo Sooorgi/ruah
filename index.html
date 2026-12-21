@@ -245,6 +245,13 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
 .logo{position:absolute;right:22px;top:calc(58px + env(safe-area-inset-top));width:88px;aspect-ratio:242/312;background:var(--goldl);opacity:.92;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;pointer-events:none}
 @media(min-width:1024px){.logo{right:max(40px,calc((100vw - 1120px)/2 + 40px));top:50%;transform:translateY(-50%);width:130px}}
+
+/* logo em destaque: faixa no topo da aba Hoje, selo pequeno nas outras abas */
+.brandbar{background:var(--blk);padding:calc(22px + env(safe-area-inset-top)) 0 20px;display:flex;justify-content:center;border-bottom:1px solid rgba(204,164,89,.45)}
+.brandbar i{display:block;width:78px;aspect-ratio:242/312;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+.band:not(#v-grupo .band) .wrap::before{content:"";display:block;width:40px;aspect-ratio:242/312;background:var(--goldl);opacity:.9;margin-bottom:14px;-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat}
+#v-grupo .band .wrap::before{content:none}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .min li.lt a{color:var(--navy)}
 .ck[style*="--sky"][aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='%23211650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
@@ -255,7 +262,10 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
  .wrap{max-width:1120px;padding:0 32px}
  nav.tabs{top:0;bottom:auto;border-top:0;border-bottom:1px solid rgba(204,164,89,.3)}
  nav.tabs .in{max-width:1120px;padding:0 32px;display:flex;align-items:center;gap:6px}
- nav.tabs .in::before{content:"Ruah";font:600 24px/1 var(--serif);color:var(--cream);margin-right:auto}
+ nav.tabs .in::before{content:"";width:34px;height:44px;background:var(--goldl);-webkit-mask:url(img/logo-ruah.svg) center/contain no-repeat;mask:url(img/logo-ruah.svg) center/contain no-repeat;margin-right:auto}
+ .band .wrap::before{content:none!important}
+ .brandbar{padding:18px 0 16px}
+ .brandbar i{width:80px}
  nav.tabs a{flex-direction:row;gap:8px;min-height:64px;padding:0 16px;font-size:15px}
  nav.tabs a svg{width:20px;height:20px}
  nav.tabs a.on::before{top:auto;bottom:-1px;left:16px;right:16px;border-radius:3px 3px 0 0}
@@ -354,7 +364,7 @@ details.mes .mn{font-variant:small-caps;letter-spacing:.02em}
 <main>
 <!-- HOJE -->
 <section class="view" id="v-hoje">
- <header class="hero"><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
+ <header class="hero"><div class="brandbar"><i role="img" aria-label="Sopro do Espírito, Ruah"></i></div><div class="in"><img class="art" src="img/cartaz-pomba-1000.webp" alt="A pomba do Espírito Santo, de asas abertas, sobre seis faixas nas cores dos ministérios" width="1000" height="1000">
   <div class="wrap"><div class="kicker" id="h-date">Hoje</div><h1>Ruah</h1><div class="hq" id="h-quick"></div></div></div>
  </header>
  <div class="wrap">

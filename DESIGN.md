@@ -76,6 +76,7 @@ Cada aba tem um desenho em linha fina (gerado no ChatGPT, linha preta virou más
 - Livros: 6 categorias, cada uma com a cor de um ministério (Doutrina=roxo, Escritura e História=vermelho, Oração=azul-claro, Meditação=verde, Testemunhos=rosa, Vidas=preto). A primeira capa de cada categoria é maior; só a primeira de todas leva "Comece por este". Edições de editoras comuns (Martins Fontes, Amazon); só História da Igreja, Padre Pio e Tesouro em Vaso de Barro são da Minha Biblioteca Católica.
 - Itálico vermelho só em rubricas de verdade (passos do terço, "Na cruz"); ornamento sob o título só nas categorias de livros; raio único de canto (--r).
 - Logo: palavra tipográfica "Sopro do / RU AH / Espírito" entre colchetes, em img/logo-ruah.svg, na aba Grupo; ícone do navegador em img/icone-*.png.
+- Logo em destaque (dourado): faixa `.brandbar` no topo da aba Hoje, selo pequeno no cabeçalho das outras abas (celular) e no menu superior (computador). Vitrais mantidos.
 - Faixas dos ministérios sem fita; ícones do menu: terço (Oração) e pessoas (Grupo).
 - Tema: botão flutuante saiu; agora há "Aparência" (Automático, Claro, Escuro) no fim da aba Grupo.
 - Desenhos de fundo no computador: somem em degradê perto do topo, para não empilhar com a janela da faixa.

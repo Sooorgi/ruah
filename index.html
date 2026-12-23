@@ -59,6 +59,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #v-oracao .band .lead{color:light-dark(rgba(33,22,80,.35),rgba(204,164,89,.75));opacity:1}
 .band .wrap{position:relative}
 .band .kicker{font-size:14.5px;opacity:.85}
+.band #h-date{font-family:var(--serif);font-weight:500;font-size:20px;opacity:1;letter-spacing:.005em}
+.band #h-date .ini{font-family:"Cinzel Decorative",var(--serif);font-weight:700;font-size:1.55em;line-height:1;color:var(--goldb);margin-right:2px;vertical-align:-.06em}
 .band h1{margin:8px 0 10px;max-width:12ch;font-size:clamp(30px,7.5vw,44px)}
 .band p{opacity:.92;max-width:30ch;margin:0}
 @media(max-width:1023px){.band{min-height:calc(196px + env(safe-area-inset-top))}.band .lead{top:auto;bottom:0;transform:none;height:auto;width:132px;right:-12px}.band h1,.band p{max-width:min(12ch,calc(100% - 110px))}.band p{max-width:calc(100% - 118px)}}
@@ -173,6 +175,7 @@ details.mes[open] summary::after{content:"–"}
 .tick svg{width:20px;height:20px;opacity:0}
 .tick.on{background:var(--tab);border-color:transparent;color:var(--on)}
 .tick.on svg{opacity:1}
+.days .pt{font-size:13.5px;font-weight:600;color:light-dark(#8A6320,var(--goldb));margin-left:6px}
 .days li.mon{display:block;font-family:var(--serif);font-size:16px;color:var(--soft);padding:22px 0 6px;border-bottom:1px solid var(--line)}
 
 /* oração */
@@ -329,6 +332,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 
  .hero h1{font-size:76px;margin:6px 0 18px}
  .hero .kicker{font-size:17px}
+ .band #h-date{font-size:24px}
  .hq .row{display:flex;justify-content:flex-start}.hq .lnk{color:var(--cream)}.hq{display:block}.hq p{font-size:19px;color:rgba(246,239,227,.92);max-width:34ch;margin:10px 0 22px}.hq .btn:not(.gold):not(.pri){color:var(--cream);border-color:rgba(246,239,227,.45)}
  /* hoje em duas colunas */
  #v-hoje>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start;padding-bottom:48px}
@@ -661,7 +665,9 @@ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function readCount(){return Object.keys(S.read).length}
 function nextUnread(){for(let i=1;i<=365;i++)if(!S.read[i])return i;return 365}
 function groupDay(){const d=Math.floor((parse(TODAY)-parse(GROUP_START))/864e5)+1;return d}
-function currentDay(){if(S.mode==="grupo"){const g=groupDay();return g<1?1:Math.min(g,365)}const td=Object.keys(S.read).filter(k=>S.read[k]===TODAY).map(Number);return td.length?Math.max(...td):nextUnread()}
+function currentDay(){if(S.mode==="grupo"){const g=groupDay();return g<1?1:Math.min(g,365)}
+ if(!S.cd||S.cd.d!==TODAY){const td=Object.keys(S.read).filter(k=>S.read[k]===TODAY).map(Number);S.cd={d:TODAY,n:td.length?Math.max(...td):nextUnread()};store()}
+ return S.cd.n}
 function streak(){const ds=new Set(Object.values(S.read));let n=0,d=parse(TODAY);if(!ds.has(iso(d)))d.setDate(d.getDate()-1);while(ds.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
 function toggleRead(n){S.rp=S.rp||{};if(S.read[n]){delete S.read[n];delete S.rp[n]}else{S.read[n]=TODAY;S.rp[n]=[1,1,1,1]}S.seen=true;save();renderHoje();renderPlano()}
 function toggleLine(n,i){S.rp=S.rp||{};const a=S.read[n]?[1,1,1,1]:(S.rp[n]||[0,0,0,0]).slice();a[i]=a[i]?0:1;if(a.every(Boolean)){S.read[n]=TODAY;S.rp[n]=a}else{delete S.read[n];S.rp[n]=a}S.seen=true;save();renderHoje();renderPlano()}
@@ -672,7 +678,7 @@ function refsHTML(n){const r=PLAN[n-1],a=S.read[n]?[1,1,1,1]:((S.rp||{})[n]||[0,
 
 /* ---------- hoje ---------- */
 function renderHoje(){
- $("#h-date").textContent=WD[now.getDay()]+", "+now.getDate()+" de "+MONTHS[now.getMonth()];
+ {const w=WD[now.getDay()];$("#h-date").innerHTML=`<span class="ini">${esc(w[0].toUpperCase())}</span>${esc(w.slice(1))}, ${now.getDate()} de ${esc(MONTHS[now.getMonth()])}`}
  const n=currentDay(),done=!!S.read[n],st=streak();
  let pre="";
  if(S.mode==="grupo"&&groupDay()<1){const f=parse(GROUP_START);pre=`<p class="muted small">O grupo começa junto em ${f.getDate()} de ${MONTHS[f.getMonth()]}.</p>`}
@@ -720,7 +726,8 @@ function renderPlano(){
  let h="",st=1;
  MN.forEach(([nm,len],k)=>{const a=st,z=a+len-1;st=z+1;let rows="",lidos=0;
   for(let n=a;n<=z;n++){const r=PLAN[n-1];if(S.read[n])lidos++;
-   rows+=`<li id="d${n}" class="${n===cur?"cur":""}"><span class="n num">${n}</span><span class="r">${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}<br><em>Catecismo ${esc(r[3])}</em></span><button class="tick${S.read[n]?" on":""}" data-read="${n}" aria-pressed="${!!S.read[n]}" aria-label="Dia ${n} lido">${CHECK}</button></li>`}
+   const pk=S.read[n]?0:((S.rp||{})[n]||[]).filter(Boolean).length;
+   rows+=`<li id="d${n}" class="${n===cur?"cur":""}"><span class="n num">${n}</span><span class="r">${esc(r[0])} · ${esc(r[1])} · ${esc(r[2])}<br><em>Catecismo ${esc(r[3])}</em>${pk?` <b class="pt">${pk} de 4 feitos</b>`:""}</span><button class="tick${S.read[n]?" on":""}" data-read="${n}" aria-pressed="${!!S.read[n]}" aria-label="Dia ${n} lido">${CHECK}</button></li>`}
   const open=OPENM?OPENM.has(k):(cur>=a&&cur<=z);
   h+=`<details class="mes" data-m="${k}"${open?" open":""}><summary><span class="mn">${nm}</span><small class="num">dias ${a} a ${z} · ${lidos} lidos</small></summary><ul class="days">${rows}</ul></details>`});
  $("#p-days").innerHTML=h;
@@ -868,7 +875,7 @@ document.addEventListener("submit",e=>{if(e.target.id!=="acc-f")return;e.prevent
   S=merge(S,r.dados);rerender();save();push()}).catch(()=>{AMSG=ERR.rede;renderConta()})});
 document.addEventListener("click",e=>{if(e.target.id!=="acc-out")return;if(SY!=="ok")push();
  S={mode:"livre",read:{},rp:{},habits:[],log:{},seen:false};store();out("");rerender()});
-document.addEventListener("visibilitychange",()=>{if(!ACC)return;if(document.hidden){if(SY!=="ok")push()}else pull()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&iso(new Date())!==TODAY){if(ACC&&SY!=="ok")push();location.reload();return}if(!ACC)return;if(document.hidden){if(SY!=="ok")push()}else pull()});
 window.addEventListener("online",()=>{if(ACC&&SY==="off")push()});
 
 /* ---------- música ---------- */

@@ -139,3 +139,5 @@ Emojis; `#000`; brilho neon; gradiente roxo; três cartões idênticos em fileir
 - **Janela da faixa** (`.band .lead`) no computador: apoia na base da faixa, inteira, sem cortar o arco.
 - **Card "Ruah no Spotify"**: chamada "Conta oficial", título, frase, botão dourado "Abrir no Spotify" e um arco dourado com play no canto.
 - **Música**: sem subtítulo; o quadrado mostra o ano inteiro.
+- **Data da faixa (Hoje)**: Fraunces 20px (24px no computador), com a primeira letra em Cinzel Decorative dourado claro, maior que o resto.
+- **Leitura**: o dia mostrado em Hoje fica fixo durante o dia (`S.cd`), então desmarcar não volta um dia; o Plano mostra "N de 4 feitos" nos dias com leitura parcial; o site recarrega sozinho quando a data muda com o app aberto.

@@ -282,6 +282,7 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .songs .cv{width:72px;height:72px;border-radius:4px;overflow:hidden;background:var(--blk);position:relative;display:grid;place-items:center;color:var(--goldb);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gold) 55%,transparent)}
 .songs .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .songs .cv svg{width:30px;height:30px}
+.songs .cv .yr{font:600 30px/1 Fraunces,serif;color:var(--goldb);letter-spacing:-.01em}
 .songs .tx{display:grid;gap:2px;min-width:0}
 .songs h3{font-size:19px;overflow-wrap:anywhere}.songs .by{color:var(--soft);font-size:15.5px}
 .songs .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
@@ -869,14 +870,12 @@ function renderMusica(){
  const sp=$("#m-spot"),ls=$("#m-list"),sg=$("#m-seg");
  if(!MUS){ls.innerHTML=MF_?`<li><p>Não foi possível carregar a lista. Tente de novo mais tarde.</p></li>`:`<li><p class="muted">Carregando...</p></li>`;return}
  const s=MUS.spotify||{};
- sp.innerHTML=`<h2>${esc(s.titulo||"Playlist do grupo")}</h2><p>${esc(s.texto||"")}</p>`+(s.link?`<a class="btn gold" href="${esc(s.link)}" target="_blank" rel="noopener">Ouvir no Spotify</a>`:`<span class="soon">Em breve</span>`);
- const tipos=MUS.tipos||{},ms=MUS.musicas||[],usados=Object.keys(tipos).filter(k=>ms.some(m=>m.tipo===k));
- const cur=sg.dataset.cur||"todas";
- sg.hidden=usados.length<2;sg.classList.toggle("s3",usados.length===2);sg.style.gridTemplateColumns=`repeat(${usados.length+1},minmax(0,1fr))`;
- sg.innerHTML=[["todas","Todas"]].concat(usados.map(k=>[k,(MUS.tipos_curtos||{})[k]||tipos[k]])).map(([k,n])=>`<button data-m="${esc(k)}" role="tab" class="${k===cur?"on":""}" aria-selected="${k===cur}">${esc(n)}</button>`).join("");
- const vis=ms.filter(m=>cur==="todas"||m.tipo===cur);
- ls.innerHTML=vis.length?vis.map(m=>`<li><div class="cv">${m.capa?`<img src="${esc(m.capa)}" alt="" loading="lazy" onerror="this.remove()">`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div><div class="tx"><h3>${esc(m.titulo)}</h3><div class="by">${esc(m.artista||"")}</div><div class="tg"><span class="tag t">${esc(tipos[m.tipo]||m.tipo||"")}</span>${m.momento?`<span class="tag">${esc(m.momento)}</span>`:""}</div>${m.provisoria?`<span class="tmp">Exemplo provisório</span>`:""}</div><a class="play${m.link?"":" off"}" ${m.link?`href="${esc(m.link)}" target="_blank" rel="noopener"`:""} aria-label="Ouvir ${esc(m.titulo)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></a></li>`).join(""):`<li><p class="muted">Nenhuma música neste tipo ainda.</p></li>`;
- $("#m-note").textContent=ms.some(m=>m.provisoria)?"As músicas marcadas como provisórias são exemplos e serão trocadas.":"";
+ sp.innerHTML=`<h2>${esc(s.titulo||"Spotify do grupo")}</h2><p>${esc(s.texto||"")}</p>`+(s.link?`<a class="btn gold" href="${esc(s.link)}" target="_blank" rel="noopener">Ouvir no Spotify</a>`:`<span class="soon">Em breve</span>`);
+ sg.hidden=true;
+ const note=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`;
+ const pl=MUS.playlists||[];
+ ls.innerHTML=pl.length?pl.map(m=>`<li><div class="cv">${m.capa?`<img src="${esc(m.capa)}" alt="" loading="lazy" onerror="this.remove()">`:""}${m.ano?`<b class="yr">${esc(String(m.ano).slice(-2))}</b>`:note}</div><div class="tx"><h3>${esc(m.titulo)}</h3><div class="by">Playlist de encontro</div>${m.ano?`<div class="tg"><span class="tag t">${esc(m.ano)}</span></div>`:""}</div><a class="play${m.link?"":" off"}" ${m.link?`href="${esc(m.link)}" target="_blank" rel="noopener"`:""} aria-label="Ouvir ${esc(m.titulo)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></a></li>`).join(""):`<li><p class="muted">Em breve.</p></li>`;
+ $("#m-note").textContent="";
 }
 function loadMusica(){fetch("conteudo/musicas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{MUS=j;renderMusica()}).catch(()=>{MF_=1;renderMusica()})}
 document.addEventListener("click",e=>{const b=e.target.closest("#m-seg button");if(!b)return;$("#m-seg").dataset.cur=b.dataset.m;renderMusica()});

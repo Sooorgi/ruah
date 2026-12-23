@@ -1,80 +1,69 @@
 {
   "spotify": {
-    "titulo": "Playlist do grupo",
-    "texto": "As músicas que o Ruah ouve e reza cantando.",
-    "link": ""
+    "titulo": "Spotify do grupo",
+    "texto": "A conta do Ruah no Spotify. As playlists dos encontros ficam na lista abaixo.",
+    "link": "https://open.spotify.com/user/31lwpeqd3ux3uhhlefkrlbjxjtyi"
   },
-  "tipos": {
-    "atual": "Católica atual",
-    "gregoriano": "Canto gregoriano"
-  },
-  "tipos_curtos": {
-    "atual": "Atuais",
-    "gregoriano": "Gregoriano"
-  },
-  "musicas": [
+  "playlists": [
     {
-      "titulo": "Veni Creator Spiritus",
-      "artista": "Hino atribuído a Rabano Mauro",
-      "tipo": "gregoriano",
-      "momento": "Antes de rezar",
-      "porque": "Hino ao Espírito Santo, o mesmo tema da oração-símbolo do grupo.",
-      "link": "https://www.youtube.com/results?search_query=Veni+Creator+Spiritus+canto+gregoriano",
-      "provisoria": true
+      "titulo": "EMA 26",
+      "ano": "2026",
+      "link": "https://open.spotify.com/playlist/0P4xRVHPTh2TAG2DjkgufQ"
     },
     {
-      "titulo": "Salve Regina",
-      "artista": "Antífona mariana",
-      "tipo": "gregoriano",
-      "momento": "Fim do terço",
-      "porque": "Canta-se a mesma Salve Rainha que o grupo reza.",
-      "link": "https://www.youtube.com/results?search_query=Salve+Regina+canto+gregoriano",
-      "provisoria": true
+      "titulo": "Amoriza 26",
+      "ano": "2026",
+      "link": "https://open.spotify.com/playlist/2vJZCHBFzLXipUj1rhZYIl"
     },
     {
-      "titulo": "Ubi Caritas",
-      "artista": "Antífona da tradição da Igreja",
-      "tipo": "gregoriano",
-      "momento": "Encontro",
-      "porque": "\"Onde há caridade e amor, Deus aí está.\"",
-      "link": "https://www.youtube.com/results?search_query=Ubi+Caritas+canto+gregoriano",
-      "provisoria": true
+      "titulo": "Acampa 26",
+      "ano": "2026",
+      "link": "https://open.spotify.com/playlist/5icUA9cSzfLXGh3BEgvHRB"
     },
     {
-      "titulo": "Pange Lingua",
-      "artista": "São Tomás de Aquino",
-      "tipo": "gregoriano",
-      "momento": "Adoração",
-      "porque": "Hino da Eucaristia; as últimas estrofes formam o Tantum Ergo.",
-      "link": "https://www.youtube.com/results?search_query=Pange+Lingua+canto+gregoriano",
-      "provisoria": true
+      "titulo": "Santidade 26",
+      "ano": "2026",
+      "link": "https://open.spotify.com/playlist/2kXGYPOJ2EenQS1HP1s4B6"
     },
     {
-      "titulo": "Adoro Te Devote",
-      "artista": "São Tomás de Aquino",
-      "tipo": "gregoriano",
-      "momento": "Adoração",
-      "porque": "Oração de adoração a Jesus na Eucaristia.",
-      "link": "https://www.youtube.com/results?search_query=Adoro+Te+Devote+canto+gregoriano",
-      "provisoria": true
+      "titulo": "Dons 2025",
+      "ano": "2025",
+      "link": "https://open.spotify.com/playlist/4DVXTxAzGYv2LfePZzmlJP"
     },
     {
-      "titulo": "Maria de Nazaré",
-      "artista": "Padre Zezinho",
-      "tipo": "atual",
-      "momento": "Maria",
-      "porque": "Exemplo para testar a lista. Troque por uma música que o grupo canta.",
-      "link": "https://www.youtube.com/results?search_query=Maria+de+Nazar%C3%A9+Padre+Zezinho",
-      "provisoria": true
+      "titulo": "EMA - Ruah 24",
+      "ano": "2024",
+      "link": "https://open.spotify.com/playlist/7wUhkpM3AM7aC2eofgUdxM"
     },
     {
-      "titulo": "Erguei as mãos",
-      "artista": "Padre Marcelo Rossi",
-      "tipo": "atual",
-      "momento": "Louvor",
-      "porque": "Exemplo para testar a lista. Troque por uma música que o grupo canta.",
-      "link": "https://www.youtube.com/results?search_query=Erguei+as+m%C3%A3os+Padre+Marcelo+Rossi",
-      "provisoria": true
+      "titulo": "Amoriza 24",
+      "ano": "2024",
+      "link": "https://open.spotify.com/playlist/5m6TF35buu5Eb7LRc5xwWI"
+    },
+    {
+      "titulo": "Desperta 24",
+      "ano": "2024",
+      "link": "https://open.spotify.com/playlist/2AZBzOVz75YK5COXgY9YW9"
+    },
+    {
+      "titulo": "Desperta",
+      "ano": "",
+      "link": "https://open.spotify.com/playlist/54Zxg0r9osbsaVnQ3WTG16"
+    },
+    {
+      "titulo": "Acampa",
+      "ano": "",
+      "link": "https://open.spotify.com/playlist/73Yp7Ld3D9y0kOukWUyE7C"
+    },
+    {
+      "titulo": "Menos de mim, mais de Ti",
+      "ano": "",
+      "link": "https://open.spotify.com/playlist/2XzsBHISumntoCKIbnnSFU"
+    },
+    {
+      "titulo": "Cruz (✝️)",
+      "ano": "",
+      "link": "https://open.spotify.com/playlist/7fSYM3PysjpLS5MjmOA9Vu"
     }
   ]
 }

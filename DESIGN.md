@@ -130,3 +130,12 @@ Emojis; `#000`; brilho neon; gradiente roxo; três cartões idênticos em fileir
 - 18/12: auditoria antislop (fonte Source Sans 3, raio único, creme de volta, plano por meses).
 - 20/12: 6 categorias e 15 livros; logo recriada em SVG.
 - 21/12: logo dourada em destaque nas faixas; pomba removida da página inicial; faixa de Hoje igual às outras; Grupo reorganizado; Livros ganhou Clube de livros e Canais e sites com atalhos; correção de posicionamento nas categorias, Clube/Canais e Plano.
+
+---
+
+## Ajustes de 23/12/2026
+- **Botões** (`.btn`): retângulo de canto quase reto com filete interno fino (3px de cor + 1px de linha dourada, a mesma ideia do filete duplo dos cartões), rótulo em Fraunces 600. Variáveis `--bb` (fundo) e `--bl` (linha). Dourado e creme invertem a linha para marinho.
+- **Vitral de fundo** (`img/vitral-*.webp`): redesenhados a 2x com suavização do traço (sem serrilhado); no computador começam logo abaixo da faixa (variável `--bh` calculada em `setBH()`), com esmaecimento em cima e embaixo, em vez de ficar escondidos atrás da faixa.
+- **Janela da faixa** (`.band .lead`) no computador: apoia na base da faixa, inteira, sem cortar o arco.
+- **Card "Ruah no Spotify"**: chamada "Conta oficial", título, frase, botão dourado "Abrir no Spotify" e um arco dourado com play no canto.
+- **Música**: sem subtítulo; o quadrado mostra o ano inteiro.

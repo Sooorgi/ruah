@@ -1,7 +1,7 @@
 {
   "spotify": {
-    "titulo": "Spotify do grupo",
-    "texto": "A conta do Ruah no Spotify. As playlists dos encontros ficam na lista abaixo.",
+    "titulo": "Ruah no Spotify",
+    "texto": "A conta do grupo. As playlists de cada encontro, de 2024 até hoje, estão logo abaixo.",
     "link": "https://open.spotify.com/user/31lwpeqd3ux3uhhlefkrlbjxjtyi"
   },
   "playlists": [
@@ -31,6 +31,11 @@
       "link": "https://open.spotify.com/playlist/4DVXTxAzGYv2LfePZzmlJP"
     },
     {
+      "titulo": "Acampa",
+      "ano": "2025",
+      "link": "https://open.spotify.com/playlist/73Yp7Ld3D9y0kOukWUyE7C"
+    },
+    {
       "titulo": "EMA - Ruah 24",
       "ano": "2024",
       "link": "https://open.spotify.com/playlist/7wUhkpM3AM7aC2eofgUdxM"
@@ -46,22 +51,12 @@
       "link": "https://open.spotify.com/playlist/2AZBzOVz75YK5COXgY9YW9"
     },
     {
-      "titulo": "Desperta",
-      "ano": "",
-      "link": "https://open.spotify.com/playlist/54Zxg0r9osbsaVnQ3WTG16"
-    },
-    {
-      "titulo": "Acampa",
-      "ano": "",
-      "link": "https://open.spotify.com/playlist/73Yp7Ld3D9y0kOukWUyE7C"
-    },
-    {
       "titulo": "Menos de mim, mais de Ti",
       "ano": "",
       "link": "https://open.spotify.com/playlist/2XzsBHISumntoCKIbnnSFU"
     },
     {
-      "titulo": "Cruz (✝️)",
+      "titulo": "Cantos gregorianos",
       "ano": "",
       "link": "https://open.spotify.com/playlist/7fSYM3PysjpLS5MjmOA9Vu"
     }

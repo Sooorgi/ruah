@@ -12,8 +12,8 @@ Cada música é um bloco dentro de `"musicas"`:
 - `artista`: quem canta ou o autor (para canto gregoriano, o autor do hino ou "Antífona da tradição da Igreja").
 - `tipo`: `atual` (católica atual) ou `gregoriano`. Para criar outro tipo, acrescente em `"tipos"` (por exemplo `"mariana": "Mariana"`) e, se quiser, uma versão curta em `"tipos_curtos"`, e use o mesmo nome aqui.
 - `momento`: quando ouvir ou cantar (Antes de rezar, Adoração, Louvor, Fim do terço, Maria...).
-- `porque`: uma frase curta sobre por que o grupo gosta.
-- `link`: Spotify ou YouTube da música.
+- `capa`: endereço da imagem da capa do álbum (opcional). Sem ela, aparece um quadrado preto com uma nota dourada.
+- `link`: Spotify ou YouTube da música. É o botão de play ao lado de cada música.
 - `provisoria`: `true` mostra o aviso "Exemplo provisório". Apague a linha (ou use `false`) quando a música estiver confirmada.
 
 Atenção às vírgulas entre os blocos e às aspas. Se o site mostrar "Não foi possível carregar a lista", o arquivo está com algum erro de vírgula ou aspas.

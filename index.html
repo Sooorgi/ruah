@@ -277,16 +277,21 @@ details.pr .tx{padding:0 0 18px;white-space:pre-line;font-size:17px;line-height:
 .spot .btn{margin-left:4px}.spot .soon{display:inline-block;margin-left:4px;font-style:italic;color:var(--goldb)}
 #m-seg{margin:22px 0 4px}
 .songs{list-style:none;margin:8px 0 0;padding:0}
-.songs li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.songs li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:72px minmax(0,1fr) 48px;column-gap:14px;align-items:center}
 .songs li:first-child{border-top:1px solid var(--line)}
-.songs h3{font-size:20px}.songs .by{color:var(--soft)}
-.songs .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
-.songs .tag{font-size:13.5px;padding:2px 10px;border:1px solid var(--line);color:var(--soft);border-radius:3px}
+.songs .cv{width:72px;height:72px;border-radius:4px;overflow:hidden;background:var(--blk);position:relative;display:grid;place-items:center;color:var(--goldb);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gold) 55%,transparent)}
+.songs .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.songs .cv svg{width:30px;height:30px}
+.songs .tx{display:grid;gap:2px;min-width:0}
+.songs h3{font-size:19px;overflow-wrap:anywhere}.songs .by{color:var(--soft);font-size:15.5px}
+.songs .tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.songs .tag{font-size:13px;padding:1px 9px;border:1px solid var(--line);color:var(--soft);border-radius:3px}
 .songs .tag.t{background:var(--blk);border-color:var(--blk);color:var(--cream)}
-.songs .why{margin:2px 0 0}
-.songs .tmp{font-style:italic;color:light-dark(var(--red),#E58A80);font-size:14.5px}
-.songs .lnk{justify-self:start}.songs .tmp{grid-column:1}
-@media(min-width:760px){.songs li{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}.songs li .lnk{grid-column:2;grid-row:1/4}}
+.songs .tmp{font-style:italic;color:light-dark(var(--red),#E58A80);font-size:14px}
+.songs .play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blk);color:var(--goldb);box-shadow:0 0 0 1.5px var(--gold);text-decoration:none}
+.songs .play svg{width:20px;height:20px;margin-left:2px}
+.songs .play:hover,.songs .play:focus-visible{background:var(--gold);color:var(--blk)}
+.songs .play.off{opacity:.35;pointer-events:none}
 
 /* ===== computador ===== */
 .hq{display:none}
@@ -870,7 +875,7 @@ function renderMusica(){
  sg.hidden=usados.length<2;sg.classList.toggle("s3",usados.length===2);sg.style.gridTemplateColumns=`repeat(${usados.length+1},minmax(0,1fr))`;
  sg.innerHTML=[["todas","Todas"]].concat(usados.map(k=>[k,(MUS.tipos_curtos||{})[k]||tipos[k]])).map(([k,n])=>`<button data-m="${esc(k)}" role="tab" class="${k===cur?"on":""}" aria-selected="${k===cur}">${esc(n)}</button>`).join("");
  const vis=ms.filter(m=>cur==="todas"||m.tipo===cur);
- ls.innerHTML=vis.length?vis.map(m=>`<li><h3>${esc(m.titulo)}</h3><div class="by">${esc(m.artista||"")}</div><div class="tg"><span class="tag t">${esc(tipos[m.tipo]||m.tipo||"")}</span>${m.momento?`<span class="tag">${esc(m.momento)}</span>`:""}</div>${m.porque?`<p class="why">${esc(m.porque)}</p>`:""}${m.provisoria?`<span class="tmp">Exemplo provisório</span>`:""}${m.link?`<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">Ouvir</a>`:""}</li>`).join(""):`<li><p class="muted">Nenhuma música neste tipo ainda.</p></li>`;
+ ls.innerHTML=vis.length?vis.map(m=>`<li><div class="cv">${m.capa?`<img src="${esc(m.capa)}" alt="" loading="lazy" onerror="this.remove()">`:""}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div><div class="tx"><h3>${esc(m.titulo)}</h3><div class="by">${esc(m.artista||"")}</div><div class="tg"><span class="tag t">${esc(tipos[m.tipo]||m.tipo||"")}</span>${m.momento?`<span class="tag">${esc(m.momento)}</span>`:""}</div>${m.provisoria?`<span class="tmp">Exemplo provisório</span>`:""}</div><a class="play${m.link?"":" off"}" ${m.link?`href="${esc(m.link)}" target="_blank" rel="noopener"`:""} aria-label="Ouvir ${esc(m.titulo)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></a></li>`).join(""):`<li><p class="muted">Nenhuma música neste tipo ainda.</p></li>`;
  $("#m-note").textContent=ms.some(m=>m.provisoria)?"As músicas marcadas como provisórias são exemplos e serão trocadas.":"";
 }
 function loadMusica(){fetch("conteudo/musicas.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{MUS=j;renderMusica()}).catch(()=>{MF_=1;renderMusica()})}

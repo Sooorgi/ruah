@@ -141,3 +141,4 @@ Emojis; `#000`; brilho neon; gradiente roxo; três cartões idênticos em fileir
 - **Música**: sem subtítulo; o quadrado mostra o ano inteiro.
 - **Data da faixa (Hoje)**: Fraunces 20px (24px no computador), com a primeira letra em Cinzel Decorative dourado claro, maior que o resto.
 - **Leitura**: o dia mostrado em Hoje fica fixo durante o dia (`S.cd`), então desmarcar não volta um dia; o Plano mostra "N de 4 feitos" nos dias com leitura parcial; o site recarrega sozinho quando a data muda com o app aberto.
+- **Vitral da Música** (`img/vitral-musica.webp`): refeito no ChatGPT em 23/12 (arco duplo, rosácea com lira, órgão e notas), traço limpo e contínuo; alfa extraído do desenho em preto sobre branco. Proporção `--vr:0.660`.

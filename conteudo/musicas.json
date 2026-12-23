@@ -8,17 +8,20 @@
     {
       "titulo": "EMA 26",
       "ano": "2026",
-      "link": "https://open.spotify.com/playlist/0P4xRVHPTh2TAG2DjkgufQ"
+      "link": "https://open.spotify.com/playlist/0P4xRVHPTh2TAG2DjkgufQ",
+      "capa": "img/playlists/ema-26-2026.webp"
     },
     {
       "titulo": "Amoriza 26",
       "ano": "2026",
-      "link": "https://open.spotify.com/playlist/2vJZCHBFzLXipUj1rhZYIl"
+      "link": "https://open.spotify.com/playlist/2vJZCHBFzLXipUj1rhZYIl",
+      "capa": "img/playlists/amoriza-26-2026.webp"
     },
     {
       "titulo": "Acampa 26",
       "ano": "2026",
-      "link": "https://open.spotify.com/playlist/5icUA9cSzfLXGh3BEgvHRB"
+      "link": "https://open.spotify.com/playlist/5icUA9cSzfLXGh3BEgvHRB",
+      "capa": "img/playlists/acampa-26-2026.webp"
     },
     {
       "titulo": "Santidade 26",
@@ -28,37 +31,44 @@
     {
       "titulo": "Dons 2025",
       "ano": "2025",
-      "link": "https://open.spotify.com/playlist/4DVXTxAzGYv2LfePZzmlJP"
+      "link": "https://open.spotify.com/playlist/4DVXTxAzGYv2LfePZzmlJP",
+      "capa": "img/playlists/dons-2025-2025.webp"
     },
     {
       "titulo": "Acampa",
       "ano": "2025",
-      "link": "https://open.spotify.com/playlist/73Yp7Ld3D9y0kOukWUyE7C"
+      "link": "https://open.spotify.com/playlist/73Yp7Ld3D9y0kOukWUyE7C",
+      "capa": "img/playlists/acampa-2025.webp"
     },
     {
       "titulo": "EMA - Ruah 24",
       "ano": "2024",
-      "link": "https://open.spotify.com/playlist/7wUhkpM3AM7aC2eofgUdxM"
+      "link": "https://open.spotify.com/playlist/7wUhkpM3AM7aC2eofgUdxM",
+      "capa": "img/playlists/ema-ruah-24-2024.webp"
     },
     {
       "titulo": "Amoriza 24",
       "ano": "2024",
-      "link": "https://open.spotify.com/playlist/5m6TF35buu5Eb7LRc5xwWI"
+      "link": "https://open.spotify.com/playlist/5m6TF35buu5Eb7LRc5xwWI",
+      "capa": "img/playlists/amoriza-24-2024.webp"
     },
     {
       "titulo": "Desperta 24",
       "ano": "2024",
-      "link": "https://open.spotify.com/playlist/2AZBzOVz75YK5COXgY9YW9"
+      "link": "https://open.spotify.com/playlist/2AZBzOVz75YK5COXgY9YW9",
+      "capa": "img/playlists/desperta-24-2024.webp"
     },
     {
       "titulo": "Menos de mim, mais de Ti",
       "ano": "",
-      "link": "https://open.spotify.com/playlist/2XzsBHISumntoCKIbnnSFU"
+      "link": "https://open.spotify.com/playlist/2XzsBHISumntoCKIbnnSFU",
+      "capa": "img/playlists/menos-de-mim-mais-de-ti.webp"
     },
     {
       "titulo": "Cantos gregorianos",
       "ano": "",
-      "link": "https://open.spotify.com/playlist/7fSYM3PysjpLS5MjmOA9Vu"
+      "link": "https://open.spotify.com/playlist/7fSYM3PysjpLS5MjmOA9Vu",
+      "capa": "img/playlists/cantos-gregorianos.webp"
     }
   ]
 }

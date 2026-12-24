@@ -635,8 +635,8 @@ const JAC=[["Meu Jesus, eu confio em vós!"],["Jesus, manso e humilde de coraç�
 
 const HABITS=[
  ["of","Oferecimento do dia","Ao acordar","1 min","s"],["pl","Leitura do plano","Qualquer hora","30 min","s"],["dz","Uma dezena do terço","Qualquer hora","3 min","s"],["ex","Exame de consciência","Antes de dormir","3 min","s"],["ms","Missa aos domingos","Domingo","1 h","s"],
- ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["pr","Propósito do dia","Ao fim da oração","1 min","r"],["pd","Presença de Deus","Durante o dia","1 min","r"],["cf","Confissão","","","r"],
- ["mt","Mortificação","Sexta-feira","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
+ ["tc","Terço completo","Qualquer hora","20 min","r"],["an","Ângelus","Meio-dia · oração a Maria","2 min","r"],["si","Oração em silêncio","Qualquer hora","10 min","r"],["le","Leitura espiritual","Qualquer hora","10 min","r"],["vs","Visita ao Santíssimo","Na semana","10 min","r"],["pr","Propósito do dia","Ao fim da oração","1 min","r"],["pd","Presença de Deus","Durante o dia","1 min","r"],["cf","Confissão","","","r"],
+ ["mt","Mortificação","Sexta-feira · um pequeno sacrifício","","f"],["mw","Missa durante a semana","Na semana","40 min","f"],["mi","Terço da Misericórdia","15h","7 min","f"],["de","Direção espiritual","No mês","","f"]];
 
 const MYS={
  g:["Gozosos",["A Anunciação do Anjo a Maria","A visita de Maria a Isabel","O nascimento de Jesus em Belém","A apresentação de Jesus no Templo","Jesus perdido e encontrado no Templo"]],
@@ -677,7 +677,7 @@ function toggleRead(n){S.rp=S.rp||{};if(S.read[n]){delete S.read[n];delete S.rp[
 function toggleLine(n,i){S.rp=S.rp||{};const a=S.read[n]?[1,1,1,1]:(S.rp[n]||[0,0,0,0]).slice();a[i]=a[i]?0:1;if(a.every(Boolean)){S.read[n]=TODAY;S.rp[n]=a}else{delete S.read[n];S.rp[n]=a}S.seen=true;save();renderHoje();renderPlano()}
 
 function refsHTML(n){const r=PLAN[n-1],a=S.read[n]?[1,1,1,1]:((S.rp||{})[n]||[0,0,0,0]);
- const L=[["Antigo Testamento",r[0],"--red"],[/^Sl/.test(r[1])?"Salmo":"Sabedoria",r[1],"--pur"],["Novo Testamento",r[2],"--grn"],["Catecismo, §",r[3],"--sky"]];
+ const L=[["Antigo Testamento",r[0],"--red"],[/^Sl/.test(r[1])?"Salmo":"Sabedoria",r[1],"--pur"],["Novo Testamento",r[2],"--grn"],["Catecismo (§ = parágrafo)",r[3],"--sky"]];
  return `<ul class="refs">${L.map((x,k)=>`<li class="${a[k]?"ok":""}"><button type="button" class="ck" data-rp="${n},${k}" aria-pressed="${a[k]?"true":"false"}" aria-label="Concluir: ${esc(x[0])} ${esc(x[1])}" style="--c:var(${x[2]})"></button><span>${x[0]}</span><b${k===3?' class="num"':""}>${esc(x[1])}</b></li>`).join("")}</ul>`}
 
 /* ---------- hoje ---------- */
@@ -686,6 +686,7 @@ function renderHoje(){
  const n=currentDay(),done=!!S.read[n],st=streak();
  let pre="";
  if(S.mode==="grupo"&&groupDay()<1){const f=parse(GROUP_START);pre=`<p class="muted small">O grupo começa junto em ${f.getDate()} de ${MONTHS[f.getMonth()]}.</p>`}
+ else if(S.mode!=="grupo"&&groupDay()<1&&!readCount()){const f=parse(GROUP_START);pre=`<p class="muted small">Você começa no seu ritmo. O grupo começa junto em ${f.getDate()} de ${MONTHS[f.getMonth()]}.</p>`}
  $("#h-read").innerHTML=`<div class="hd"><div class="dn"><b class="num">${n}</b><small>${readCount()} de 365</small></div><div><h2>Leitura do dia ${n}</h2>${done?`<p class="muted small" style="margin:4px 0 0">Feito! Amanhã tem o dia ${n+1}.</p>`:""}${pre}</div></div>${refsHTML(n)}
  <div class="ft"><button class="btn${done?" ghost":""}" data-read="${n}">${done?"Lido. Desmarcar":"Marcar como lido"}</button>
  <span class="streak">${st?`<b class="num">${st}</b> ${st===1?"dia seguido":"dias seguidos"}`:""}</span></div>`;
@@ -724,7 +725,7 @@ function renderPlano(){
   <div class="mode" role="radiogroup" aria-label="Como seguir o plano">
    <button class="chip${S.mode==="livre"?" on":""}" data-mode="livre" role="radio" aria-checked="${S.mode==="livre"}">No meu ritmo</button>
    <button class="chip${S.mode==="grupo"?" on":""}" data-mode="grupo" role="radio" aria-checked="${S.mode==="grupo"}">Com o grupo</button></div>
-  <p class="muted small">No grupo, o dia 1 é 1º/1/2027.</p>
+  <p class="muted small">${S.mode==="grupo"?(groupDay()<1?"Todos começam juntos em 1º/1/2027. Até lá, o plano espera.":"Você segue o mesmo dia que o grupo."):"Você escolhe quando começar e vai no seu passo. O grupo começa em 1º/1/2027."}</p>
 `;
  const MN=[["Janeiro",31],["Fevereiro",28],["Março",31],["Abril",30],["Maio",31],["Junho",30],["Julho",31],["Agosto",31],["Setembro",30],["Outubro",31],["Novembro",30],["Dezembro",31]];
  let h="",st=1;
@@ -746,8 +747,8 @@ function renderOracoes(){
 let HM=false;
 function renderHab(){
  $("#o-hab").innerHTML=`<h2>Meus hábitos</h2><p class="muted">Escolha até 3. Eles aparecem na tela Hoje.</p>`+(HM?`<p class="hmsg" id="hab-msg" role="status">Você já tem 3. Tire um para escolher outro.</p>`:"")+
- `<div class="lvl"><h3>Obrigatórios</h3></div>`+OBR.map(id=>HABITS.find(h=>h[0]===id)).map(h=>`<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><span class="muted small">Sempre em Hoje</span>${HWD(h[0])}</div>`).join("")+
- Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3></div>`+HABITS.filter(h=>h[4]===k&&!OBR.includes(h[0])).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button>${HWD(h[0])}</div>`}).join("")).join("")+
+ `<div class="lvl"><h3>Do grupo</h3><small>todo mundo faz</small></div>`+OBR.map(id=>HABITS.find(h=>h[0]===id)).map(h=>`<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><span class="muted small">Sempre em Hoje</span>${HWD(h[0])}</div>`).join("")+
+ Object.keys(LV).map(k=>`<div class="lvl"><h3>${LV[k][0]}</h3><small>${LV[k][1]}</small></div>`+HABITS.filter(h=>h[4]===k&&!OBR.includes(h[0])).map(h=>{const on=S.habits.includes(h[0]);return `<div class="hb"><span>${esc(h[1])}</span><small>${esc(h[2])}${h[3]?" · "+esc(h[3]):""}</small><button class="chip${on?" on":""}" data-hab="${h[0]}" aria-pressed="${on}">${on?"Escolhido":"Escolher"}</button>${HWD(h[0])}</div>`}).join("")).join("")+
  `<div class="sec ex"><h2>Exame de consciência rápido</h2><ol><li>Agradeça: o que de bom aconteceu hoje?</li><li>Peça luz: "Vinde, Espírito Santo, mostrai-me o meu dia como vós o vedes."</li><li>Reveja o dia: com Deus (rezei?), com os outros (como tratei minha família e meus amigos?), comigo (o que vi, o que disse, como usei o tempo e o celular?).</li><li>Peça perdão com o ato de contrição.</li><li>Proponha uma coisa só para amanhã.</li></ol><p class="muted" style="margin-top:14px">Se quiser ir mais fundo, pergunte-se:</p><ul><li>Quando me lembrei de Deus durante o dia?</li><li>O que fiz por obrigação e o que fiz por amor?</li><li>Cumpri o propósito de hoje?</li><li>Onde a preguiça ou o celular me levaram?</li></ul></div>`;
 }
 
